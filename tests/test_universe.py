@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from universe import embeddings, engine, ledger, personas
+from universe import embeddings, engine, ledger, personas, streams
 
 
 class TestUniverseWithinUniverse(unittest.TestCase):
@@ -64,7 +64,7 @@ class TestUniverseWithinUniverse(unittest.TestCase):
             ddir = Path(tmp)
             state = {}
             for _ in range(4):
-                state = engine.run_tick(ddir)
+                state = engine.run_tick(ddir, stream_mode="simulated")
 
             self.assertEqual(state["tick"], 4)
             self.assertTrue(state["ledger"]["verified"])
@@ -72,6 +72,36 @@ class TestUniverseWithinUniverse(unittest.TestCase):
             self.assertGreaterEqual(state["metrics"]["total_remixes"], 1)
             self.assertTrue((ddir / "universe_state.json").exists())
             self.assertTrue((ddir / "memory_graph.json").exists())
+
+    def test_realtime_stream_ingestion_and_deduplication(self) -> None:
+        def fake_json(url: str):
+            if "topstories" in url:
+                return [101, 102]
+            if "item/101" in url:
+                return {"id": 101, "title": "AI agents build protocol", "by": "alice", "score": 42, "url": "https://ex.com/101"}
+            if "item/102" in url:
+                return {"id": 102, "title": "Old seen story", "by": "bob", "score": 10}
+            return None
+
+        def fake_text(url: str) -> str:
+            return (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<feed xmlns="http://www.w3.org/2005/Atom">'
+                "<entry><id>https://arxiv.org/abs/2611.99999</id><title>Emergent Memory Graphs</title>"
+                "<summary>Synthetic agents verify ledgers.</summary><author><name>Dr. Rao</name></author></entry>"
+                "</feed>"
+            )
+
+        polled = streams.poll_realtime_streams({"hn:102"}, fetch_json=fake_json, fetch_text=fake_text)
+        self.assertEqual([x["external_key"] for x in polled], ["hn:101", "arxiv:2611.99999"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ddir = Path(tmp)
+            s1 = engine.run_tick(ddir, stream_mode="live", prefetched_stream=polled)
+            s2 = engine.run_tick(ddir, stream_mode="live", prefetched_stream=polled)
+            self.assertEqual(s1["metrics"]["external_live_items"], 1)
+            self.assertEqual(s2["metrics"]["external_live_items"], 2)
+            self.assertTrue(s2["ledger"]["verified"])
 
 
 if __name__ == "__main__":

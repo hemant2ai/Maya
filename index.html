@@ -141,6 +141,7 @@
 
     <div class="chips" id="stream-chips">
       <button class="chip active" data-filter="all">All Stream Artifacts</button>
+      <button class="chip" data-filter="LIVE">Live External Streams (HN / arXiv)</button>
       <button class="chip" data-filter="EMERGENT_CASCADE">Emergent Cascades</button>
       <button class="chip" data-filter="REMIX">Memetic Remixes Only</button>
       <button class="chip" data-filter="POLARIZED_SCHISM">Polarized Schisms</button>
@@ -259,6 +260,7 @@ function renderVecBarcode(vec) {
 function renderStream() {
   const items = (state.media || []).filter(m => {
     if (streamFilter === "all") return true;
+    if (streamFilter === "LIVE") return Boolean(m.external_key);
     if (streamFilter === "REMIX") return Boolean(m.parent_id);
     return m.trend_state === streamFilter;
   });
@@ -268,17 +270,21 @@ function renderStream() {
         <strong style="color:${a.vote > 0 ? "var(--green)" : "var(--red)"}">${esc(a.handle)} (${a.vote > 0 ? "+1" : "-1"})</strong>: ${esc(a.summary)}
       </div>`
     ).join("");
+    const srcBadge = m.external_key
+      ? `<span class="pill p-rising">${esc(m.source_stream || "live")}</span>`
+      : (m.parent_id ? `<span class="pill p-remix">Remix Gen ${m.depth}</span>` : `<span class="pill p-gray">Tick #${m.tick} Seed</span>`);
+    const srcLink = m.source_url ? ` • <a href="${esc(m.source_url)}" target="_blank" style="color:var(--cyan)">Source ↗</a>` : "";
     return `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
           <div>
             <span class="pill ${trendPill(m.trend_state)}">${esc(m.trend_state)}</span>
-            ${m.parent_id ? `<span class="pill p-remix">Remix Gen ${m.depth}</span>` : `<span class="pill p-gray">Tick #${m.tick} Seed</span>`}
+            ${srcBadge}
           </div>
           <strong style="color:var(--gold);font-size:0.82rem">Virality ${m.virality_score}</strong>
         </div>
         <h3 style="margin:8px 0 4px;font-size:0.98rem">${esc(m.title)}</h3>
-        <div class="small-sub">${esc(m.text)}</div>
+        <div class="small-sub">${esc(m.text)}${srcLink}</div>
         ${renderVecBarcode(m.embedding_preview)}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:0.77rem;color:var(--muted)">
           <span>By <code>${esc(m.author_id)}</code> • Concepts: ${(m.concepts || []).map(c => `<code>${esc(c)}</code>`).join(", ")}</span>
@@ -421,7 +427,7 @@ fetch("data/universe_state.json")
     state = d;
     document.getElementById("kpi-tick").textContent = `#${d.tick || 0}`;
     document.getElementById("kpi-events").textContent = `${d.ledger?.total_events || 0} ${d.ledger?.verified ? "✓" : "!"}`;
-    document.getElementById("kpi-artifacts").textContent = `${d.metrics?.total_artifacts || 0} (${d.metrics?.total_remixes || 0} rx)`;
+    document.getElementById("kpi-artifacts").textContent = `${d.metrics?.total_artifacts || 0} (${d.metrics?.external_live_items || 0} live)`;
     document.getElementById("kpi-cascades").textContent = d.metrics?.emergent_cascades || 0;
     document.getElementById("kpi-schisms").textContent = d.metrics?.polarized_schisms || 0;
     document.getElementById("kpi-peak").textContent = d.metrics?.peak_virality || 0;

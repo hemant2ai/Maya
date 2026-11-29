@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - name: Advance Autonomous Ecosystem & Verify Ledger
         run: |
-          python run_simulation.py --ticks "${{ github.event.inputs.ticks || '1' }}"
+          python run_simulation.py --ticks "${{ github.event.inputs.ticks || '2' }}" --stream live
           python run_simulation.py --verify-ledger
           python -m unittest discover -s tests -v
       - name: Commit Persistent State Ledger & Observatory Snapshot

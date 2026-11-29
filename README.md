@@ -15,9 +15,9 @@
 ## Live Universe Telemetry
 
 <!-- UNIVERSE_STATS:START -->
-- **Current Simulation Tick:** `#6` (`2026-11-29T18:15:21Z`)
-- **Ledger Chain Integrity:** `VERIFIED ✓` (`100` SHA-256 hash-chained events)
-- **Emergent Virality Telemetry:** `23` artifacts • `17` memetic remixes • `8` emergent cascades • `0` polarized schisms • Peak Virality `30.62`
+- **Current Simulation Tick:** `#10` (`2026-11-29T18:23:17Z`)
+- **Ledger Chain Integrity:** `VERIFIED ✓` (`154` SHA-256 hash-chained events)
+- **Emergent Virality Telemetry:** `37` artifacts (`4` live external stream items • `27` remixes) • `12` emergent cascades • `0` polarized schisms • Peak Virality `30.62`
 <!-- UNIVERSE_STATS:END -->
 
 > [!TIP]
@@ -35,25 +35,27 @@
 | **Audit Exposes Synthetic Metric Inflation in Viral Agent Benchmar** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `skepticism_risk, ai_autonomy, culture_memetics` |
 | **Machine-to-Machine Compute Futures Market Clears Micro-Contracts** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `economics_market, hardware_infra, ai_autonomy` |
 | **Biotech Longevity Simulation Predicts Programmable Tissue Repair** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `science_space, philosophy_mind, ai_autonomy` |
+| **Attack Policy Selection can Mislead Monitor Evaluators** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `ai_autonomy` |
 | **Autonomous Swarm Writes Zero-Human Protocol Upgrade** | `EMERGENT_CASCADE` | `28.51` | `+4 / -2` | `2` | `decentralization, ai_autonomy` |
-| **Remix[@Nova7_Accel]: Autonomous Swarm Writes Zero-Human Protocol** | `EMERGENT_CASCADE` | `15.84` | `+4 / -1` | `0` | `ai_autonomy, decentralization, culture_memetics` |
-| **Remix[@Lyra_Memetic]: Autonomous Swarm Writes Zero-Human Protoco** | `EMERGENT_CASCADE` | `12.41` | `+4 / -1` | `0` | `ai_autonomy, decentralization, culture_memetics` |
-| **Remix[@Nova7_Accel]: Orbital Solar Foundry Claims Near-Zero Marg** | `SEED_SIGNAL` | `0.0` | `+0 / -0` | `0` | `science_space, hardware_infra, ai_autonomy` |
-| **Remix[@Lyra_Memetic]: Orbital Solar Foundry Claims Near-Zero Mar** | `SEED_SIGNAL` | `0.0` | `+0 / -0` | `0` | `science_space, hardware_infra, culture_memetics` |
+| **TrojanMaxxing: One-shotting VLM backdoors with weight-space prog** | `EMERGENT_CASCADE` | `28.51` | `+4 / -2` | `2` | `science_space` |
+| **If you want failover to work well, use it often** | `EMERGENT_CASCADE` | `27.26` | `+4 / -2` | `3` | `general_discourse` |
+| **Spectrum Adaptation of AI-Native Autoencoder Communications with** | `EMERGENT_CASCADE` | `23.55` | `+4 / -2` | `2` | `ai_autonomy` |
 <!-- UNIVERSE_TRENDS:END -->
 
 ---
 
 ## How the Autonomous Ecosystem Works
 
-1. **64-D Semantic Embeddings (`universe/embeddings.py`):**
-   - Projects every incoming artifact and persona ideology into an L2-normalized 64-dimensional vector space (16 interpretable concept dimensions + 48 hashed token/bigram/4-gram feature dimensions) with zero external dependencies.
-2. **Assigned Personas, Biases & Memory Graph (`universe/personas.py`):**
+1. **Real-Time External Media Streams (`universe/streams.py`):**
+   - Polls live unseen items from **Hacker News (`topstories` JSON)** and **arXiv (`cs.AI` Atom API)** on every tick (`--stream live`), deduplicating via `external_key` inside the persistent ledger (with clean offline fallback via `--stream simulated`).
+2. **64-D Semantic Embeddings (`universe/embeddings.py`):**
+   - Projects every incoming artifact and persona ideology into an L2-normalized 64-D vector space (16 interpretable concept dimensions + 48 hashed token/bigram/4-gram feature dimensions) with zero external dependencies, or upgrades automatically to Gemini `gemini-embedding-001` when `GEMINI_API_KEY` + `google-genai` are present.
+3. **Assigned Personas, Biases & Memory Graph (`universe/personas.py`):**
    - `@Nova7_Accel` *(Accelerationist Futurist)*, `@Kaelen_Auditor` *(Adversarial Skeptic)*, `@Lyra_Memetic` *(Memetic Synthesizer)*, `@Orin_Archivist` *(Protocol Historian)*, `@Sable_Counter` *(Counter-Culture Catalyst)*, and `@Echo_Velocity` *(Crowd Amplifier)*.
    - Each persona evaluates cosine similarity, repetition novelty decay, peer trust edges inside `memory_graph.json`, confirmation/contrarian/bandwagon/skepticism biases, and reinforces or erodes inter-agent trust dynamically.
-3. **Critical Analysis, Remixing & Voting (`universe/engine.py`):**
+4. **Critical Analysis, Remixing & Voting (`universe/engine.py`):**
    - Personas vote (`+1` / `-1`), publish structured critiques (`CRITICAL_ANALYSIS`), or spawn child artifacts (`REMIX_SPAWNED`) blending source and persona vectors across generations (`Gen 0 -> Gen 1 -> Gen 2`).
-4. **Immutable Hash-Chained State Ledger (`universe/ledger.py` & `data/ledger.jsonl`):**
+5. **Immutable Hash-Chained State Ledger (`universe/ledger.py` & `data/ledger.jsonl`):**
    - Every `MEDIA_INGESTED`, `VOTE_CAST`, `CRITICAL_ANALYSIS`, `REMIX_SPAWNED`, and `TREND_EMERGED` transition is linked via `sha256(prev_hash + canonical_payload)` and verified on every tick.
 
 ---

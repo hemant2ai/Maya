@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .embeddings import blend_vectors, dominant_concepts, embed_text
+from .embeddings import blend_vectors, dominant_concepts, embed_text_auto
 from .ledger import append_event, read_ledger, verify_ledger
 from .personas import (
     DEFAULT_PERSONAS,
@@ -18,6 +18,7 @@ from .personas import (
     synthesize_critique,
     synthesize_remix,
 )
+from .streams import poll_realtime_streams
 
 SEED_STIMULI: list[dict[str, str]] = [
     {
@@ -78,12 +79,15 @@ def _create_media_node(
     title: str,
     text: str,
     author_id: str,
+    external_key: str = "",
+    source_stream: str = "seed-stream",
+    source_url: str = "",
     parent_id: str | None = None,
     depth: int = 0,
     parent_vec: list[float] | None = None,
     actor_vec: list[float] | None = None,
 ) -> dict[str, Any]:
-    raw_vec = embed_text(f"{title} {text}")
+    raw_vec = embed_text_auto(f"{title} {text}")
     if parent_vec and actor_vec:
         vec = blend_vectors(blend_vectors(parent_vec, raw_vec, 0.55), actor_vec, 0.25)
     else:
@@ -96,6 +100,9 @@ def _create_media_node(
         "title": title,
         "text": text,
         "author_id": author_id,
+        "external_key": external_key,
+        "source_stream": source_stream,
+        "source_url": source_url,
         "parent_id": parent_id,
         "depth": depth,
         "concepts": concepts,
@@ -238,6 +245,7 @@ def _build_public_state(
         },
         "metrics": {
             "total_artifacts": len(media_list),
+            "external_live_items": sum(1 for m in media_list if m.get("external_key")),
             "emergent_cascades": sum(1 for m in media_list if m["trend_state"] == "EMERGENT_CASCADE"),
             "polarized_schisms": sum(1 for m in media_list if m["trend_state"] == "POLARIZED_SCHISM"),
             "total_remixes": sum(1 for m in media_list if m.get("parent_id")),
@@ -257,8 +265,10 @@ def run_tick(
     *,
     inject: dict[str, str] | None = None,
     personas: list[PersonaProfile] | None = None,
+    stream_mode: str = "live",
+    prefetched_stream: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    """Execute one autonomous ecosystem tick across embeddings, persona evaluations & ledger."""
+    """Execute one autonomous ecosystem tick across live streams/seeds, embeddings, personas & ledger."""
     data_dir.mkdir(parents=True, exist_ok=True)
     ledger_path = data_dir / "ledger.jsonl"
     memory_path = data_dir / "memory_graph.json"
@@ -273,18 +283,33 @@ def run_tick(
     memory_graph: dict[str, Any] = _load_json(memory_path, {})
     media_list: list[dict[str, Any]] = _load_json(media_store_path, [])
     media_by_id: dict[str, dict[str, Any]] = {m["id"]: m for m in media_list}
+    seen_external = {str(m.get("external_key") or "") for m in media_list if m.get("external_key")}
 
-    # 1. Determine incoming stimulus (user injection -> seed stream -> autonomous synthesis)
+    # 1. Determine incoming stimulus (user injection -> live external streams -> seeds/autonomous synthesis)
+    stim: dict[str, str] | None = None
     if inject and inject.get("title"):
         stim = {
             "title": str(inject["title"]).strip(),
             "text": str(inject.get("text") or inject["title"]).strip(),
             "author_id": str(inject.get("author_id") or "external-seed").strip(),
+            "source_stream": "manual-inject",
+            "external_key": "",
+            "source_url": "",
         }
-    elif tick <= len(SEED_STIMULI):
-        stim = SEED_STIMULI[tick - 1]
-    else:
-        stim = _synthesize_autonomous_stimulus(tick, media_list)
+    elif stream_mode == "live":
+        candidates = (
+            [x for x in prefetched_stream if x.get("external_key") not in seen_external]
+            if prefetched_stream is not None
+            else poll_realtime_streams(seen_external)
+        )
+        if candidates:
+            stim = candidates[0]
+
+    if stim is None:
+        if tick <= len(SEED_STIMULI):
+            stim = {**SEED_STIMULI[tick - 1], "source_stream": "seed-stream", "external_key": "", "source_url": ""}
+        else:
+            stim = {**_synthesize_autonomous_stimulus(tick, media_list), "source_stream": "universe-generator", "external_key": "", "source_url": ""}
 
     root_id = f"m-t{tick}-{_slug(stim['title'])}"
     if root_id in media_by_id:
@@ -296,6 +321,9 @@ def run_tick(
         title=stim["title"],
         text=stim["text"],
         author_id=stim["author_id"],
+        external_key=stim.get("external_key", ""),
+        source_stream=stim.get("source_stream", "seed-stream"),
+        source_url=stim.get("source_url", ""),
     )
     media_list.append(root_media)
     media_by_id[root_id] = root_media
@@ -306,7 +334,12 @@ def run_tick(
         event_type="MEDIA_INGESTED",
         actor_id=stim["author_id"],
         target_id=root_id,
-        data={"title": root_media["title"], "concepts": root_media["concepts"]},
+        data={
+            "title": root_media["title"],
+            "concepts": root_media["concepts"],
+            "source_stream": root_media["source_stream"],
+            "external_key": root_media["external_key"],
+        },
     )
 
     # 2. Pick up to 3 artifacts with unevaluated personas (always includes the newly ingested item)
@@ -351,6 +384,7 @@ def run_tick(
                     title=r_title,
                     text=r_text,
                     author_id=persona.persona_id,
+                    source_stream=f"remix:{persona.persona_id}",
                     parent_id=target["id"],
                     depth=int(target.get("depth") or 0) + 1,
                     parent_vec=target.get("embedding"),

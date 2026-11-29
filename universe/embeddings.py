@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 from typing import Iterable
 
@@ -97,3 +98,21 @@ def dominant_concepts(text: str, top_k: int = 3) -> list[str]:
             scored.append((hits, axis))
     scored.sort(reverse=True)
     return [axis for _, axis in scored[:top_k]] or ["general_discourse"]
+
+
+def embed_text_auto(text: str, dim: int = DIM) -> list[float]:
+    """Use Gemini `gemini-embedding-001` via google-genai if GEMINI_API_KEY is configured, else 64-D local vector."""
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            from google import genai  # type: ignore
+
+            client = genai.Client()
+            resp = client.models.embed_content(model="gemini-embedding-001", contents=text)
+            vals = list(resp.embeddings[0].values)[:dim]
+            if vals:
+                if len(vals) < dim:
+                    vals.extend([0.0] * (dim - len(vals)))
+                return normalize(vals)
+        except Exception:
+            pass
+    return embed_text(text, dim=dim)

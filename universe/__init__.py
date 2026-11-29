@@ -2,4 +2,4 @@
 
 from __future__ import annotations
 
-__all__ = ["embeddings", "personas", "ledger", "engine"]
+__all__ = ["embeddings", "personas", "ledger", "streams", "engine"]
