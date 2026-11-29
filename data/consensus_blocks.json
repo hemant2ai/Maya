@@ -54,5 +54,19 @@
     "timestamp": "2026-11-29T18:53:38Z",
     "dag_message": "Sharded DAG integrity & acyclicity verified",
     "ledger_message": "Ledger SHA-256 chain intact"
+  },
+  {
+    "tick": 17,
+    "prev_state_root": "49e97b2940d3a9cede1853979a52ac75be0a0a26f9820f996308ca3dd5edd3e3",
+    "consensus_root": "4e63963b317eaad68c77136f60e895c319ff8436351c9c4104c3090dc9deae91",
+    "dag_nodes": 35,
+    "dag_edges": 73,
+    "ledger_events": 252,
+    "finalized_certs": 7,
+    "hooks_passed": true,
+    "block_root": "d3c7aa74c2e47cc19f02b6d6ba1887036e696860ff92705c6fe7dc5fcd89c90d",
+    "timestamp": "2026-11-29T18:54:48Z",
+    "dag_message": "Sharded DAG integrity & acyclicity verified",
+    "ledger_message": "Ledger SHA-256 chain intact"
   }
 ]

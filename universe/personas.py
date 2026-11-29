@@ -171,12 +171,14 @@ def _topic_phrase(media: dict[str, Any]) -> str:
 def synthesize_critique(persona: PersonaProfile, media: dict[str, Any], eval_res: dict[str, Any]) -> str:
     topic = _topic_phrase(media)
     pid = persona.persona_id
-    if eval_res["vote"] < 0 or persona.biases.get("skepticism", 0) >= 0.7:
+    if eval_res["vote"] < 0:
         if pid == "kaelen-vex":
             return f'Holding back on "{topic}" — where is the independent proof before we treat this as a real trend?'
         if pid == "sable-drift":
             return f'Too much mainstream hype around "{topic}". Worth questioning who benefits if everyone repeats it.'
         return f'Not convinced yet by "{topic}" — needs stronger evidence before gaining wider trust.'
+    if persona.biases.get("skepticism", 0) >= 0.7:
+        return f'Cautiously backing "{topic}" — lines up with trusted peers so far, though still watching for hard evidence.'
     if pid == "orin-ledger":
         return f'"{topic}" fits long-term historical patterns well; marking it credible in memory.'
     if pid == "nova-7":

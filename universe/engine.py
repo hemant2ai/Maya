@@ -172,6 +172,10 @@ def _synthesize_autonomous_stimulus(tick: int, media_list: list[dict[str, Any]])
     return {"title": title, "text": text, "author_id": "universe-generator"}
 
 
+def _plain_thought(raw: str) -> str:
+    return re.sub(r"^\[[^\]]+\][^:]*:\s*", "", str(raw or "")).strip()
+
+
 def _build_public_state(
     *,
     tick: int,
@@ -275,7 +279,7 @@ def _build_public_state(
                 break
             hit = next((a for a in (m.get("analyses") or []) if a.get("persona_id") == p.persona_id), None)
             if hit:
-                latest_thought = hit["summary"]
+                latest_thought = _plain_thought(hit["summary"])
                 latest_topic = m["title"]
                 break
 
@@ -327,7 +331,7 @@ def _build_public_state(
                     "agent": aname,
                     "persona_id": a.get("persona_id"),
                     "stance": "Liked" if a.get("vote", 0) > 0 else "Questioned",
-                    "say": a.get("summary", ""),
+                    "say": _plain_thought(a.get("summary", "")),
                 }
             )
         plain_status = (

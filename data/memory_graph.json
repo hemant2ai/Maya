@@ -17,7 +17,8 @@
       "m-t13-google-antigravity-acp-using",
       "m-t14-diverse-alternative-reasonin",
       "m-t15-salesforce-turning-a-freesca",
-      "m-t16-borland-s-dos-compilers-rebu"
+      "m-t16-borland-s-dos-compilers-rebu",
+      "m-t17-nvidia-seeded-pirated-books-"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -31,7 +32,8 @@
       "hn:bloopernova": 0.56,
       "arxiv:Lukas Aichberger": 0.56,
       "hn:wanderingjew": 0.45,
-      "hn:frostbyte7": 0.45
+      "hn:frostbyte7": 0.45,
+      "hn:DeepLogin": 0.56
     },
     "concept_hits": {
       "decentralization": 3,
@@ -42,7 +44,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 6
+      "general_discourse": 7
     }
   },
   "kaelen-vex": {
@@ -64,7 +66,8 @@
       "m-t13-google-antigravity-acp-using",
       "m-t14-diverse-alternative-reasonin",
       "m-t15-salesforce-turning-a-freesca",
-      "m-t16-borland-s-dos-compilers-rebu"
+      "m-t16-borland-s-dos-compilers-rebu",
+      "m-t17-nvidia-seeded-pirated-books-"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -79,7 +82,8 @@
       "hn:bloopernova": 0.56,
       "arxiv:Lukas Aichberger": 0.45,
       "hn:wanderingjew": 0.56,
-      "hn:frostbyte7": 0.56
+      "hn:frostbyte7": 0.56,
+      "hn:DeepLogin": 0.45
     },
     "concept_hits": {
       "decentralization": 4,
@@ -90,7 +94,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 6
+      "general_discourse": 7
     }
   },
   "lyra-remix": {
@@ -111,7 +115,8 @@
       "m-t13-google-antigravity-acp-using",
       "m-t14-diverse-alternative-reasonin",
       "m-t15-salesforce-turning-a-freesca",
-      "m-t16-borland-s-dos-compilers-rebu"
+      "m-t16-borland-s-dos-compilers-rebu",
+      "m-t17-nvidia-seeded-pirated-books-"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -125,7 +130,8 @@
       "hn:bloopernova": 0.56,
       "arxiv:Lukas Aichberger": 0.56,
       "hn:wanderingjew": 0.56,
-      "hn:frostbyte7": 0.56
+      "hn:frostbyte7": 0.56,
+      "hn:DeepLogin": 0.56
     },
     "concept_hits": {
       "decentralization": 3,
@@ -136,7 +142,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 6
+      "general_discourse": 7
     }
   },
   "orin-ledger": {
@@ -158,7 +164,8 @@
       "m-t13-google-antigravity-acp-using",
       "m-t14-diverse-alternative-reasonin",
       "m-t15-salesforce-turning-a-freesca",
-      "m-t16-borland-s-dos-compilers-rebu"
+      "m-t16-borland-s-dos-compilers-rebu",
+      "m-t17-nvidia-seeded-pirated-books-"
     ],
     "trust": {
       "seed-stream": 0.75,
@@ -173,7 +180,8 @@
       "hn:bloopernova": 0.56,
       "arxiv:Lukas Aichberger": 0.45,
       "hn:wanderingjew": 0.56,
-      "hn:frostbyte7": 0.56
+      "hn:frostbyte7": 0.56,
+      "hn:DeepLogin": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -184,7 +192,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 6
+      "general_discourse": 7
     }
   },
   "sable-drift": {
@@ -206,7 +214,8 @@
       "m-t13-google-antigravity-acp-using",
       "m-t14-diverse-alternative-reasonin",
       "m-t15-salesforce-turning-a-freesca",
-      "m-t16-borland-s-dos-compilers-rebu"
+      "m-t16-borland-s-dos-compilers-rebu",
+      "m-t17-nvidia-seeded-pirated-books-"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -221,7 +230,8 @@
       "hn:bloopernova": 0.56,
       "arxiv:Lukas Aichberger": 0.45,
       "hn:wanderingjew": 0.45,
-      "hn:frostbyte7": 0.56
+      "hn:frostbyte7": 0.56,
+      "hn:DeepLogin": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -232,7 +242,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 6
+      "general_discourse": 7
     }
   },
   "echo-pulse": {
@@ -254,7 +264,8 @@
       "m-t13-google-antigravity-acp-using",
       "m-t14-diverse-alternative-reasonin",
       "m-t15-salesforce-turning-a-freesca",
-      "m-t16-borland-s-dos-compilers-rebu"
+      "m-t16-borland-s-dos-compilers-rebu",
+      "m-t17-nvidia-seeded-pirated-books-"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -269,7 +280,8 @@
       "hn:bloopernova": 0.45,
       "arxiv:Lukas Aichberger": 0.56,
       "hn:wanderingjew": 0.56,
-      "hn:frostbyte7": 0.56
+      "hn:frostbyte7": 0.56,
+      "hn:DeepLogin": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -280,7 +292,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 6
+      "general_discourse": 7
     }
   }
 }
