@@ -1,0 +1,28 @@
+{
+  "run_id": "run-0001",
+  "seed": 90210,
+  "num_agents": 40,
+  "ticks": 96,
+  "mode": "normal",
+  "intervention": {
+    "tick": 32,
+    "type": "salinity_relief_and_revelation",
+    "settlement": "Saltmarsh",
+    "aid_water": 3.5,
+    "text": "Sakshi Observer external bulletin: downstream conductivity telemetry flags Saltmarsh brackish rise."
+  },
+  "model_families": {
+    "routine": "family-a/flash-local",
+    "reasoning": "family-b/pro-local",
+    "mid": "family-c/balanced-local"
+  },
+  "execution_mode": "offline-causal-3family+cassette",
+  "final_state_hash": "sha256:b16f0927c630a0676ae71300262216a8b4888a806b012ff4dc4525982ecc0f98",
+  "latent_commitment_hash": "sha256:2d914899cc046f8aaf59f33464eccab54dee00ec5562d651ac7c84271c02c6df",
+  "commit_reveal_verified": true,
+  "external_anchors": {
+    "git_tag": "maya/run-0001/t96",
+    "latest_merkle_root": "sha256:935bfa1a16f20edd24a72c095ca1793f3992b5a09a72c7713de35c0871665eb5",
+    "anchor_tick": 96
+  }
+}

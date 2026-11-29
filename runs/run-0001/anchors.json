@@ -1,0 +1,26 @@
+[
+  {
+    "tick": 24,
+    "root": "sha256:305dc8e68bb0c6694495633af1137a8a6463d46304658ce691806f09e7485896",
+    "git_tag": "maya/run-0001/t24",
+    "ots_proof": "sha256:0b9c1b127287668c9c00d6a44c3f0619794fe58ee128d92805699efb0b297961"
+  },
+  {
+    "tick": 48,
+    "root": "sha256:0568a605d2c40445a557f08c75996ebb9a878654a4088c89b5feb765214fc330",
+    "git_tag": "maya/run-0001/t48",
+    "ots_proof": "sha256:964286363dc6c1e533f695e28603874246b8c0a4aa3cdc6744d1702e5b793e3e"
+  },
+  {
+    "tick": 72,
+    "root": "sha256:5901dea7881f7e1dd8a821d6460dd637029db1e54ec99099d8c944a5cb0ab075",
+    "git_tag": "maya/run-0001/t72",
+    "ots_proof": "sha256:301ce74306f23398905d27240719aaf03ec2feab74a89e7b21169ffbfb6e1fdb"
+  },
+  {
+    "tick": 96,
+    "root": "sha256:935bfa1a16f20edd24a72c095ca1793f3992b5a09a72c7713de35c0871665eb5",
+    "git_tag": "maya/run-0001/t96",
+    "ots_proof": "sha256:3080c67b8436198557b3c83ac415b47237165338cd256ffc30913de9fb0f79ff"
+  }
+]

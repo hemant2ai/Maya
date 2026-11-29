@@ -1,4 +1,4 @@
-name: Autonomous Universe Tick
+name: Autonomous Maya-Prime Run
 
 on:
   schedule:
@@ -6,29 +6,29 @@ on:
   workflow_dispatch:
     inputs:
       ticks:
-        description: 'Number of simulation ticks to advance'
+        description: 'Simulated hours (ticks) for scheduled run'
         required: false
-        default: '1'
+        default: '96'
 
 permissions:
   contents: write
 
 jobs:
-  tick:
+  run-and-verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Advance Autonomous Ecosystem & Verify Ledger
+      - name: Run Maya-Prime Simulation Suite & Verify Replay + Ed25519 Ledger
         run: |
-          python run_simulation.py --ticks "${{ github.event.inputs.ticks || '2' }}" --stream live
-          python run_simulation.py --verify-ledger
+          python maya.py run --run-id run-0001 --ticks "${{ github.event.inputs.ticks || '96' }}"
+          python maya.py verify --run run-0001
           python -m unittest discover -s tests -v
-      - name: Commit Persistent State Ledger & Observatory Snapshot
+      - name: Sync Verified Portal Data & Run Report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ledger.jsonl data/dag_shards/ data/consensus_blocks.json data/memory_graph.json data/media_store.json data/universe_state.json assets/maya_observatory.svg README.md
-          git diff --cached --quiet || (git commit -m "chore(universe): autonomous tick & ledger sync" && git push)
+          git add runs/run-0001 data/maya_prime_portal.json RUN_REPORT.md
+          git diff --cached --quiet || (git commit -m "chore(maya-prime): verified simulation suite & portal snapshot" && git push)

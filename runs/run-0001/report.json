@@ -1,0 +1,398 @@
+{
+  "metadata": {
+    "run_id": "run-0001",
+    "seed": 90210,
+    "ticks": 96,
+    "num_agents": 40,
+    "settlements_count": 6,
+    "model_families": {
+      "routine": "family-a/flash-local",
+      "reasoning": "family-b/pro-local",
+      "mid": "family-c/balanced-local"
+    },
+    "execution_mode": "offline-causal-3family+cassette",
+    "final_state_hash": "sha256:b16f0927c630a0676ae71300262216a8b4888a806b012ff4dc4525982ecc0f98",
+    "latent_commitment_hash": "sha256:2d914899cc046f8aaf59f33464eccab54dee00ec5562d651ac7c84271c02c6df",
+    "commit_reveal_verified": true,
+    "replay_verified": true
+  },
+  "ledger_integrity": {
+    "verified": true,
+    "ledger_ok": true,
+    "verified_events": 902,
+    "signature_failures": 0,
+    "detail": "Ledger hash chain, Ed25519 signatures & tick Merkle roots verified",
+    "commit_reveal_verified": true,
+    "replay_verified": true,
+    "final_state_hash": "sha256:b16f0927c630a0676ae71300262216a8b4888a806b012ff4dc4525982ecc0f98",
+    "replayed_state_hash": "sha256:b16f0927c630a0676ae71300262216a8b4888a806b012ff4dc4525982ecc0f98",
+    "external_anchors": {
+      "git_tag": "maya/run-0001/t96",
+      "latest_merkle_root": "sha256:935bfa1a16f20edd24a72c095ca1793f3992b5a09a72c7713de35c0871665eb5",
+      "anchor_tick": 96
+    }
+  },
+  "emergence_declarations": {
+    "epistemic_accuracy": {
+      "primary_value": 0.9592,
+      "sibling_mean": 0.9454,
+      "sibling_prevalence_above_null": 1.0,
+      "label": "emergent",
+      "is_emergent": true,
+      "nulls": {
+        "N0": {
+          "null_mean": 0.8898,
+          "null_median": 0.8976,
+          "cliffs_delta": 0.995,
+          "ci_low": 0.98,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N1": {
+          "null_mean": 0.7017,
+          "null_median": 0.7082,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N2": {
+          "null_mean": 0.8995,
+          "null_median": 0.9046,
+          "cliffs_delta": 0.975,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N3": {
+          "null_mean": 0.7906,
+          "null_median": 0.786,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        }
+      }
+    },
+    "norm_adoption": {
+      "primary_value": 0.9708,
+      "sibling_mean": 0.9627,
+      "sibling_prevalence_above_null": 0.4,
+      "label": "observed, not distinguished from null",
+      "is_emergent": false,
+      "nulls": {
+        "N0": {
+          "null_mean": 0.8415,
+          "null_median": 0.9664,
+          "cliffs_delta": 0.0375,
+          "ci_low": -0.325,
+          "ci_high": 0.4275,
+          "passed": false
+        },
+        "N1": {
+          "null_mean": 0.3356,
+          "null_median": 0.3359,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N2": {
+          "null_mean": 0.3341,
+          "null_median": 0.3351,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N3": {
+          "null_mean": 0.2803,
+          "null_median": 0.2812,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        }
+      }
+    },
+    "institution_count": {
+      "primary_value": 1.0,
+      "sibling_mean": 1.0,
+      "sibling_prevalence_above_null": 0.0,
+      "label": "observed, not distinguished from null",
+      "is_emergent": false,
+      "nulls": {
+        "N0": {
+          "null_mean": 0.8,
+          "null_median": 1.0,
+          "cliffs_delta": 0.2,
+          "ci_low": 0.05,
+          "ci_high": 0.4,
+          "passed": false
+        },
+        "N1": {
+          "null_mean": 0.0,
+          "null_median": 0.0,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N2": {
+          "null_mean": 0.0,
+          "null_median": 0.0,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N3": {
+          "null_mean": 0.0,
+          "null_median": 0.0,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        }
+      }
+    },
+    "idea_lineage_depth": {
+      "primary_value": 7.0,
+      "sibling_mean": 8.85,
+      "sibling_prevalence_above_null": 0.5,
+      "label": "observed, not distinguished from null",
+      "is_emergent": false,
+      "nulls": {
+        "N0": {
+          "null_mean": 7.65,
+          "null_median": 7.0,
+          "cliffs_delta": 0.3775,
+          "ci_low": 0.0375,
+          "ci_high": 0.7,
+          "passed": false
+        },
+        "N1": {
+          "null_mean": 8.8,
+          "null_median": 8.0,
+          "cliffs_delta": 0.0,
+          "ci_low": -0.3475,
+          "ci_high": 0.3575,
+          "passed": false
+        },
+        "N2": {
+          "null_mean": 8.45,
+          "null_median": 8.0,
+          "cliffs_delta": 0.095,
+          "ci_low": -0.225,
+          "ci_high": 0.47,
+          "passed": false
+        },
+        "N3": {
+          "null_mean": 1.0,
+          "null_median": 1.0,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        }
+      }
+    },
+    "largest_cascade": {
+      "primary_value": 19.0,
+      "sibling_mean": 19.8,
+      "sibling_prevalence_above_null": 0.0,
+      "label": "observed, not distinguished from null",
+      "is_emergent": false,
+      "nulls": {
+        "N0": {
+          "null_mean": 37.15,
+          "null_median": 38.0,
+          "cliffs_delta": -1.0,
+          "ci_low": -1.0,
+          "ci_high": -1.0,
+          "passed": false
+        },
+        "N1": {
+          "null_mean": 19.75,
+          "null_median": 19.0,
+          "cliffs_delta": 0.0325,
+          "ci_low": -0.3375,
+          "ci_high": 0.3825,
+          "passed": false
+        },
+        "N2": {
+          "null_mean": 19.3,
+          "null_median": 19.0,
+          "cliffs_delta": 0.1425,
+          "ci_low": -0.2,
+          "ci_high": 0.5025,
+          "passed": false
+        },
+        "N3": {
+          "null_mean": 31.65,
+          "null_median": 32.0,
+          "cliffs_delta": -1.0,
+          "ci_low": -1.0,
+          "ci_high": -1.0,
+          "passed": false
+        }
+      }
+    },
+    "polarization": {
+      "primary_value": 0.6634,
+      "sibling_mean": 0.5816,
+      "sibling_prevalence_above_null": 0.85,
+      "label": "emergent",
+      "is_emergent": true,
+      "nulls": {
+        "N0": {
+          "null_mean": 0.5135,
+          "null_median": 0.5085,
+          "cliffs_delta": 0.56,
+          "ci_low": 0.25,
+          "ci_high": 0.835,
+          "passed": true
+        },
+        "N1": {
+          "null_mean": 0.3579,
+          "null_median": 0.3514,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        },
+        "N2": {
+          "null_mean": 0.4878,
+          "null_median": 0.4896,
+          "cliffs_delta": 0.75,
+          "ci_low": 0.51,
+          "ci_high": 0.97,
+          "passed": true
+        },
+        "N3": {
+          "null_mean": 0.3481,
+          "null_median": 0.3477,
+          "cliffs_delta": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "passed": true
+        }
+      }
+    },
+    "reputation_gini": {
+      "primary_value": 0.0507,
+      "sibling_mean": 0.0487,
+      "sibling_prevalence_above_null": 0.1,
+      "label": "observed, not distinguished from null",
+      "is_emergent": false,
+      "nulls": {
+        "N0": {
+          "null_mean": 0.0493,
+          "null_median": 0.0494,
+          "cliffs_delta": -0.0825,
+          "ci_low": -0.42,
+          "ci_high": 0.3575,
+          "passed": false
+        },
+        "N1": {
+          "null_mean": 0.0493,
+          "null_median": 0.0494,
+          "cliffs_delta": -0.0725,
+          "ci_low": -0.3925,
+          "ci_high": 0.32,
+          "passed": false
+        },
+        "N2": {
+          "null_mean": 0.0495,
+          "null_median": 0.0503,
+          "cliffs_delta": -0.145,
+          "ci_low": -0.48,
+          "ci_high": 0.26,
+          "passed": false
+        },
+        "N3": {
+          "null_mean": 0.0569,
+          "null_median": 0.0568,
+          "cliffs_delta": -0.72,
+          "ci_low": -0.92,
+          "ci_high": -0.41,
+          "passed": false
+        }
+      }
+    }
+  },
+  "institutions": [
+    {
+      "name": "Delta Water Verification Guild",
+      "founded_tick": 10,
+      "rule_id": "require_sample_on_water_claim",
+      "rule_spec": {
+        "fine_credit": 2.0,
+        "description": "Water salinity claims require obs-ID or [rumor] tag."
+      },
+      "members": [
+        "agent-33",
+        "agent-34",
+        "agent-36",
+        "agent-37",
+        "agent-38"
+      ]
+    }
+  ],
+  "counterfactual_forks": {
+    "intervention": {
+      "tick": 32,
+      "type": "salinity_relief_and_revelation",
+      "settlement": "Saltmarsh",
+      "aid_water": 3.5,
+      "text": "Sakshi Observer external bulletin: downstream conductivity telemetry flags Saltmarsh brackish rise."
+    },
+    "forks_per_arm": 20,
+    "metrics": {
+      "epistemic_accuracy": {
+        "with_mean": 0.9453,
+        "without_mean": 0.9422,
+        "mean_diff": 0.0031,
+        "cliffs_delta": 0.1375,
+        "ci_low": -0.215,
+        "ci_high": 0.505,
+        "statistically_significant": false
+      },
+      "norm_adoption": {
+        "with_mean": 0.9651,
+        "without_mean": 0.9648,
+        "mean_diff": 0.0003,
+        "cliffs_delta": 0.0275,
+        "ci_low": -0.3075,
+        "ci_high": 0.425,
+        "statistically_significant": false
+      },
+      "institution_count": {
+        "with_mean": 1.0,
+        "without_mean": 1.0,
+        "mean_diff": 0.0,
+        "cliffs_delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "statistically_significant": false
+      },
+      "largest_cascade": {
+        "with_mean": 19.0,
+        "without_mean": 19.3,
+        "mean_diff": -0.3,
+        "cliffs_delta": -0.085,
+        "ci_low": -0.4675,
+        "ci_high": 0.2625,
+        "statistically_significant": false
+      }
+    }
+  },
+  "fidelity_audit": {
+    "critique_action_consistency": 1.0,
+    "self_bleu_4": 0.0535,
+    "distinct_3": 0.7594,
+    "hallucinated_evidence_rate": 0.0,
+    "persona_drift": 0.2643,
+    "decision_count": 768
+  }
+}

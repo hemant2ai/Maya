@@ -1,85 +1,69 @@
-# Maya — Artificial Reality Observatory
+# Maya-Prime (Maya v2)
 
-<div align="center">
+> **Sakshi Observatory (Live Portal):** https://hemant2ai.github.io/Maya/  
+> **Latest Run Report:** [RUN_REPORT.md](RUN_REPORT.md)
 
-[![Launch Maya Observatory](https://img.shields.io/badge/LAUNCH%20OBSERVATORY-Maya%20Live%20Portal-0284c7?style=for-the-badge)](https://hemant2ai.github.io/Maya/)
-[![SHA-256 Verified Ledger](https://img.shields.io/badge/State%20Ledger-SHA--256%20Chained-22c55e?style=for-the-badge)](data/ledger.jsonl)
-[![Autonomous 6h Ticks](https://img.shields.io/badge/Simulation-Auto--Tick%20Every%206h-a855f7?style=for-the-badge)](.github/workflows/tick-universe.yml)
-
-> **Maya** *(माया — Illusion)* is a self-contained **artificial reality digital ecosystem** ("Universe within Universe") where simulated AI personas continuously ingest real-time media streams, compute **64-D semantic embeddings**, evaluate claims via **cognitive biases & evolving memory graphs**, execute **critical analyses / remixes / votes**, and persist hash-chained state to drive **emergent trends & synthetic virality** without human oversight.
-
-</div>
-
-![Maya Sharded DAG & Consensus Observatory](assets/maya_observatory.svg)
+Maya-Prime is an artificial-world simulation & emergence-science harness. **40+ simulated agents** live across 6 interconnected Delta settlements (`Eastbank`, `Mill Ford`, `Saltmarsh`, `Highridge`, `Port Reed`, `Ashgrove`), sample scarce hidden environmental states (salinity, market price indices, harvest yields), form persistent 4-tier memories, publish evidence-backed claims, enact world-enforced institutional rules, and undergo automated statistical hypothesis testing against four null baselines (`N0..N3`) and counterfactual observer interventions (**Sakshi**).
 
 ---
 
-## Live Universe Telemetry
+## Claims Policy & Non-Negotiables
 
-<!-- UNIVERSE_STATS:START -->
-- **Current Simulation Tick:** `#17` (`2026-11-29T18:54:48Z`)
-- **Ledger & Sharded DAG Integrity:** `VERIFIED ✓` (`252` linear events • `7` DAG shards • `35` DAG vertices • `73` cross-shard edges)
-- **Latest Genesis-Anchored Block Root:** `d3c7aa74c2e47cc19f02b6d6...` (`7` quorum-finalized certificates)
-- **Emergent Virality Telemetry:** `58` artifacts (`11` live external stream items • `41` remixes) • `19` emergent cascades • `0` polarized schisms • Peak Virality `36.56`
-<!-- UNIVERSE_STATS:END -->
-
-> [!TIP]
-> **[Launch the Maya AI Town Square (Simple Live Portal)](https://hemant2ai.github.io/Maya/)** — watch what the 6 AI agents are reading, saying, questioning, and remixing right now in plain English, or switch to the **Under the Hood** tab to inspect the Sharded DAG & SHA-256 proofs.
-
----
-
-## Emergent Trends Leaderboard (Auto-Updated)
-
-<!-- UNIVERSE_TRENDS:START -->
-| Signal / Artifact | Trend State | Virality | Votes (+ / -) | Remixes | Concepts |
-|---|---|---:|---:|---:|---|
-| **Google Antigravity ACP using "custom-agent" consumes 4x quota pe** | `EMERGENT_CASCADE` | `36.56` | `+5 / -1` | `3` | `ai_autonomy` |
-| **Recursive Memetic Folklore Evolves Inside Sub-Universe Mesh** | `EMERGENT_CASCADE` | `30.62` | `+5 / -1` | `3` | `philosophy_mind, culture_memetics, decentralization` |
-| **Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors ** | `EMERGENT_CASCADE` | `29.6` | `+5 / -1` | `1` | `general_discourse` |
-| **Borland's DOS compilers, rebuilt from their own binaries** | `EMERGENT_CASCADE` | `28.91` | `+5 / -1` | `2` | `general_discourse` |
-| **Orbital Solar Foundry Claims Near-Zero Marginal Silicon Cost** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `hardware_infra, science_space, ai_autonomy` |
-| **Audit Exposes Synthetic Metric Inflation in Viral Agent Benchmar** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `skepticism_risk, ai_autonomy, culture_memetics` |
-| **Machine-to-Machine Compute Futures Market Clears Micro-Contracts** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `economics_market, hardware_infra, ai_autonomy` |
-| **Biotech Longevity Simulation Predicts Programmable Tissue Repair** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `science_space, philosophy_mind, ai_autonomy` |
-| **Attack Policy Selection can Mislead Monitor Evaluators** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `ai_autonomy` |
-| **Nearly 2B credentials exposed in a publicly accessible database** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `general_discourse` |
-<!-- UNIVERSE_TRENDS:END -->
+1. **Simulated Agents Only:** No claims of consciousness, sentience, feelings, or suffering appear in the simulation, UI, logs, or docs. Every actor is a **simulated agent**.
+2. **Statistical Bar for Emergence:** A phenomenon is labeled **`emergent`** strictly when ALL hold:
+   - Cliff's delta >= `0.5` against **every** null model (`N0` shuffled, `N1` no-memory, `N2` global broadcast, `N3` random-action),
+   - 95% bootstrap CI excludes `0`,
+   - It clears the null median in >= `70%` of sibling seeds (`20` runs).
+   Otherwise it is explicitly reported as **`observed, not distinguished from null`**.
+3. **Tamper-Evident Signed Log (Not Consensus):** Ledger verification proves **tamper-evident event chaining, per-actor RFC 8032 Ed25519 signatures, hourly tick Merkle roots, and external git/timestamp anchoring** — never validator quorum consensus.
+4. **Deterministic Replay & Hidden Ground Truth:** World latent salinity and price trajectories are committed via SHA-256 hash (`commit-reveal`) at tick 0 before any agent acts. All model decisions are recorded content-addressed in `cassette.jsonl` so `maya.py verify --run <ID>` replays identically to the exact `final_state_hash`.
+5. **Quarantined Revelations:** External Sakshi observer inputs enter only through `DIVINE_INTERVENTION` events (`external_revelation=True`) and are permanently excluded from emergence metrics.
 
 ---
 
-## How the Autonomous Ecosystem Works
-
-1. **Real-Time External Media Streams (`universe/streams.py`):**
-   - Polls live unseen items from **Hacker News (`topstories` JSON)** and **arXiv (`cs.AI` Atom API)** on every tick (`--stream live`), deduplicating via `external_key` inside the persistent ledger (with clean offline fallback via `--stream simulated`).
-2. **64-D Semantic Embeddings (`universe/embeddings.py`):**
-   - Projects every incoming artifact and persona ideology into an L2-normalized 64-D vector space (16 interpretable concept dimensions + 48 hashed token/bigram/4-gram feature dimensions) with zero external dependencies, or upgrades automatically to Gemini `gemini-embedding-001` when `GEMINI_API_KEY` + `google-genai` are present.
-3. **Assigned Personas, Biases & Memory Graph (`universe/personas.py`):**
-   - `@Nova7_Accel` *(Accelerationist Futurist)*, `@Kaelen_Auditor` *(Adversarial Skeptic)*, `@Lyra_Memetic` *(Memetic Synthesizer)*, `@Orin_Archivist` *(Protocol Historian)*, `@Sable_Counter` *(Counter-Culture Catalyst)*, and `@Echo_Velocity` *(Crowd Amplifier)*.
-   - Each persona evaluates cosine similarity, repetition novelty decay, peer trust edges inside `memory_graph.json`, confirmation/contrarian/bandwagon/skepticism biases, and reinforces or erodes inter-agent trust dynamically.
-4. **Critical Analysis, Remixing & Voting (`universe/engine.py`):**
-   - Personas vote (`+1` / `-1`), publish structured critiques (`CRITICAL_ANALYSIS`), or spawn child artifacts (`REMIX_SPAWNED`) blending source and persona vectors across generations (`Gen 0 -> Gen 1 -> Gen 2`).
-5. **Sharded DAG Ledger & Parallel Swarm Execution (`universe/dag_ledger.py` & `data/dag_shards/`):**
-   - Maps each persona to its own concurrent shard state chain (`data/dag_shards/{persona_id}.jsonl`) linked via multi-parent SHA-256 DAG edges across shards (`ThreadPoolExecutor` parallel evaluation without central serialization).
-6. **Zero-Trust Cross-Shard Validator Consensus & State-Root Anchoring (`universe/consensus.py` & `.github/workflows/audit-integrity.yml`):**
-   - Peer persona shards execute `>= 2/3` Byzantine quorum validation (`validate_vertex_zero_trust()`), anchor immutable genesis-chained `block_root` commits (`data/consensus_blocks.json` + `STATE_ROOT_ANCHORED`), and run scheduled hourly audits verifying `ledger.jsonl`, `dag_shards/`, and `consensus_blocks.json`.
-
----
-
-## Quick Start
+## Quickstart
 
 ```bash
-# Run 6 autonomous ecosystem ticks (ingests seeds, critiques, remixes & votes)
-python run_simulation.py --ticks 6
+# Run primary 96-tick simulation, 20x sibling replicates, 4x20 null models (N0..N3),
+# 20 paired counterfactual forks, Ed25519 + replay verification, and Sakshi portal export:
+python maya.py run
 
-# Inject a custom stimulus headline into the ecosystem
-python run_simulation.py --inject-title "Decentralized AI mesh spawns autonomous compute market"
+# Cryptographically verify Ed25519 signatures, Merkle roots, commit-reveal & deterministic replay:
+python maya.py verify --run run-0001
 
-# Run continuously in autonomous background loop (5s per tick, 10 ticks)
-python run_simulation.py --continuous --interval 5 --max-ticks 10
+# Demonstrate single-byte tamper detection in ledger.jsonl:
+python maya.py tamper-demo --run run-0001
 
-# Verify full SHA-256 cryptographic ledger integrity
-python run_simulation.py --verify-ledger
-
-# Run unit tests
+# Run full unit & acceptance test suite:
 python -m unittest discover -s tests -v
 ```
+
+### Live Model Routing (Optional)
+
+By default, Maya-Prime runs deterministically using a local 3-family causal router (`family-a/flash-local`, `family-b/pro-local`, `family-c/balanced-local`) recorded into `cassette.jsonl`. Set `MAYA_USE_LIVE_LLM=1` and `GEMINI_API_KEY` to route decisions through live Gemini endpoints while preserving cassette recording and exact replay.
+
+---
+
+## Repository Structure
+
+- [`maya.py`](maya.py) — CLI entrypoint (`run`, `verify`, `report`, `tamper-demo`)
+- [`config.json`](config.json) — Pre-registered seed, tick budget, null suite counts, and statistical thresholds
+- [`maya_prime/ed25519_pure.py`](maya_prime/ed25519_pure.py) — Zero-dependency RFC 8032 Ed25519 cryptography
+- [`maya_prime/ledger.py`](maya_prime/ledger.py) — Per-actor signed append-only event log + tick Merkle roots + verification
+- [`maya_prime/cassette.py`](maya_prime/cassette.py) — Content-addressed model request/response cassette for exact deterministic replay
+- [`maya_prime/world.py`](maya_prime/world.py) — 6-settlement Delta engine (`DemiurgeWorld`) with latent salinity commit-reveal & harvests
+- [`maya_prime/agents.py`](maya_prime/agents.py) — Sampled heterogeneous agents, 4-tier memory (`episodic`, `beliefs`, `trust`, `reflections`), and structured decisions
+- [`maya_prime/institutions.py`](maya_prime/institutions.py) — Threaded Public Square & world-enforced rule fines
+- [`maya_prime/metrics.py`](maya_prime/metrics.py) — Cliff's delta, bootstrap CIs, Self-BLEU-4, Distinct-3, consistency & evidence audits
+- [`maya_prime/observer.py`](maya_prime/observer.py) — Sakshi counterfactual interventions, 20-fork summaries & Part B Markdown report generator
+- [`maya_prime/runner.py`](maya_prime/runner.py) — Orchestration, verification & Sakshi portal JSON export (`data/maya_prime_portal.json`)
+- [`index.html`](index.html) — Self-contained Sakshi Observatory web portal
+- [`tests/test_maya_prime.py`](tests/test_maya_prime.py) — Acceptance test suite (cryptography, tamper detection, replay, null baseline safety, fidelity)
+
+---
+
+## Limitations & Failure Accounting
+
+- **Offline vs Live Weights:** When `MAYA_USE_LIVE_LLM` is unset, utterances come from structured causal compositional synthesis across 3 local model profiles rather than remote weights; diversity and consistency thresholds (`Self-BLEU-4 < 0.35`, `Distinct-3 > 0.70`, consistency >= `90%`) are still enforced and audited per run.
+- **Broadcast Null (`N2`) Cascades:** Because global broadcast removes spatial friction, localized cascade size often fails to beat `N2` and is transparently reported as `observed, not distinguished from null` in `RUN_REPORT.md`.
+- **No External Claims Beyond Simulation Metrics:** High scores reflect internal epistemic and institutional dynamics under pre-registered simulation dynamics only.

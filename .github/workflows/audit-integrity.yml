@@ -1,4 +1,4 @@
-name: Continuous Cryptographic Audit
+name: Continuous Maya-Prime Ledger & Replay Audit
 
 on:
   schedule:
@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Audit Linear Ledger, Sharded DAG & Genesis State-Root Blocks
+      - name: Verify Signed Ledger, Tick Merkle Roots, Commit-Reveal & Replay + Unit Tests
         run: |
-          python run_simulation.py --verify-ledger
+          python maya.py verify --run run-0001
+          python maya.py tamper-demo --run run-0001
           python -m unittest discover -s tests -v
