@@ -1,0 +1,160 @@
+{
+  "nova-7": {
+    "seen_ids": [
+      "m-t1-autonomous-swarm-writes-zero",
+      "m-t2-orbital-solar-foundry-claims",
+      "rx-t1-lyra-remix-3",
+      "m-t3-audit-exposes-synthetic-metr",
+      "m-t4-recursive-memetic-folklore-e",
+      "m-t5-machine-to-machine-compute-f",
+      "m-t6-biotech-longevity-simulation"
+    ],
+    "trust": {
+      "seed-stream": 0.86,
+      "lyra-remix": 0.56
+    },
+    "concept_hits": {
+      "decentralization": 3,
+      "ai_autonomy": 6,
+      "hardware_infra": 2,
+      "science_space": 2,
+      "culture_memetics": 3,
+      "skepticism_risk": 1,
+      "philosophy_mind": 2,
+      "economics_market": 1
+    }
+  },
+  "kaelen-vex": {
+    "seen_ids": [
+      "m-t1-autonomous-swarm-writes-zero",
+      "m-t2-orbital-solar-foundry-claims",
+      "rx-t1-nova-7-2",
+      "rx-t1-lyra-remix-3",
+      "m-t3-audit-exposes-synthetic-metr",
+      "m-t4-recursive-memetic-folklore-e",
+      "m-t5-machine-to-machine-compute-f",
+      "m-t6-biotech-longevity-simulation"
+    ],
+    "trust": {
+      "seed-stream": 0.31,
+      "nova-7": 0.56,
+      "lyra-remix": 0.45
+    },
+    "concept_hits": {
+      "decentralization": 4,
+      "ai_autonomy": 7,
+      "hardware_infra": 2,
+      "science_space": 2,
+      "culture_memetics": 4,
+      "skepticism_risk": 1,
+      "philosophy_mind": 2,
+      "economics_market": 1
+    }
+  },
+  "lyra-remix": {
+    "seen_ids": [
+      "m-t1-autonomous-swarm-writes-zero",
+      "m-t2-orbital-solar-foundry-claims",
+      "rx-t1-nova-7-2",
+      "m-t3-audit-exposes-synthetic-metr",
+      "m-t4-recursive-memetic-folklore-e",
+      "m-t5-machine-to-machine-compute-f",
+      "m-t6-biotech-longevity-simulation"
+    ],
+    "trust": {
+      "seed-stream": 0.86,
+      "nova-7": 0.56
+    },
+    "concept_hits": {
+      "decentralization": 3,
+      "ai_autonomy": 6,
+      "hardware_infra": 2,
+      "science_space": 2,
+      "culture_memetics": 3,
+      "skepticism_risk": 1,
+      "philosophy_mind": 2,
+      "economics_market": 1
+    }
+  },
+  "orin-ledger": {
+    "seen_ids": [
+      "m-t1-autonomous-swarm-writes-zero",
+      "m-t2-orbital-solar-foundry-claims",
+      "rx-t1-nova-7-2",
+      "rx-t1-lyra-remix-3",
+      "m-t3-audit-exposes-synthetic-metr",
+      "m-t4-recursive-memetic-folklore-e",
+      "m-t5-machine-to-machine-compute-f",
+      "m-t6-biotech-longevity-simulation"
+    ],
+    "trust": {
+      "seed-stream": 0.75,
+      "nova-7": 0.56,
+      "lyra-remix": 0.56
+    },
+    "concept_hits": {
+      "decentralization": 4,
+      "ai_autonomy": 7,
+      "hardware_infra": 2,
+      "science_space": 2,
+      "culture_memetics": 4,
+      "skepticism_risk": 1,
+      "philosophy_mind": 2,
+      "economics_market": 1
+    }
+  },
+  "sable-drift": {
+    "seen_ids": [
+      "m-t1-autonomous-swarm-writes-zero",
+      "m-t2-orbital-solar-foundry-claims",
+      "rx-t1-nova-7-2",
+      "rx-t1-lyra-remix-3",
+      "m-t3-audit-exposes-synthetic-metr",
+      "m-t4-recursive-memetic-folklore-e",
+      "m-t5-machine-to-machine-compute-f",
+      "m-t6-biotech-longevity-simulation"
+    ],
+    "trust": {
+      "seed-stream": 0.31,
+      "nova-7": 0.45,
+      "lyra-remix": 0.56
+    },
+    "concept_hits": {
+      "decentralization": 4,
+      "ai_autonomy": 7,
+      "hardware_infra": 2,
+      "science_space": 2,
+      "culture_memetics": 4,
+      "skepticism_risk": 1,
+      "philosophy_mind": 2,
+      "economics_market": 1
+    }
+  },
+  "echo-pulse": {
+    "seen_ids": [
+      "m-t1-autonomous-swarm-writes-zero",
+      "m-t2-orbital-solar-foundry-claims",
+      "rx-t1-nova-7-2",
+      "rx-t1-lyra-remix-3",
+      "m-t3-audit-exposes-synthetic-metr",
+      "m-t4-recursive-memetic-folklore-e",
+      "m-t5-machine-to-machine-compute-f",
+      "m-t6-biotech-longevity-simulation"
+    ],
+    "trust": {
+      "seed-stream": 0.86,
+      "nova-7": 0.56,
+      "lyra-remix": 0.56
+    },
+    "concept_hits": {
+      "decentralization": 4,
+      "ai_autonomy": 7,
+      "hardware_infra": 2,
+      "science_space": 2,
+      "culture_memetics": 4,
+      "skepticism_risk": 1,
+      "philosophy_mind": 2,
+      "economics_market": 1
+    }
+  }
+}

@@ -1,0 +1,34 @@
+name: Autonomous Universe Tick
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      ticks:
+        description: 'Number of simulation ticks to advance'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Advance Autonomous Ecosystem & Verify Ledger
+        run: |
+          python run_simulation.py --ticks "${{ github.event.inputs.ticks || '1' }}"
+          python run_simulation.py --verify-ledger
+          python -m unittest discover -s tests -v
+      - name: Commit Persistent State Ledger & Observatory Snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ledger.jsonl data/memory_graph.json data/media_store.json data/universe_state.json README.md
+          git diff --cached --quiet || (git commit -m "chore(universe): autonomous tick & ledger sync" && git push)
