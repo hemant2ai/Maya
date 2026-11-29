@@ -161,41 +161,38 @@ def evaluate_against_persona(
     }
 
 
+def _topic_phrase(media: dict[str, Any]) -> str:
+    raw = str(media.get("title") or "").strip()
+    if raw.lower().startswith("remix["):
+        raw = raw.split(":", 1)[-1].strip()
+    return raw[:72] if len(raw) > 72 else raw
+
+
 def synthesize_critique(persona: PersonaProfile, media: dict[str, Any], eval_res: dict[str, Any]) -> str:
-    concepts = ", ".join(media.get("concepts") or ["discourse"])
-    sim = eval_res["cosine_sim"]
-    res = eval_res["resonance"]
+    topic = _topic_phrase(media)
+    pid = persona.persona_id
     if eval_res["vote"] < 0 or persona.biases.get("skepticism", 0) >= 0.7:
-        return (
-            f"[{persona.archetype}] Audited [{concepts}] (cos={sim:+.2f}, res={res:+.2f}): "
-            f"Flags confirmation risk & unverified assumptions in \"{media['title'][:58]}\"; demands empirical replication before amplification."
-        )
-    return (
-        f"[{persona.archetype}] Evaluated [{concepts}] (cos={sim:+.2f}, res={res:+.2f}): "
-        f"High structural alignment via memory trust ({eval_res['author_trust']:.2f}); reinforces downstream cascade."
-    )
+        if pid == "kaelen-vex":
+            return f'Holding back on "{topic}" — where is the independent proof before we treat this as a real trend?'
+        if pid == "sable-drift":
+            return f'Too much mainstream hype around "{topic}". Worth questioning who benefits if everyone repeats it.'
+        return f'Not convinced yet by "{topic}" — needs stronger evidence before gaining wider trust.'
+    if pid == "orin-ledger":
+        return f'"{topic}" fits long-term historical patterns well; marking it credible in memory.'
+    if pid == "nova-7":
+        return f'"{topic}" signals real momentum — worth pushing forward and building on.'
+    return f'Backing "{topic}" — strong fit with what trusted peers have highlighted recently.'
 
 
 def synthesize_remix(persona: PersonaProfile, media: dict[str, Any], eval_res: dict[str, Any]) -> tuple[str, str]:
-    concepts = " + ".join(media.get("concepts") or ["synthetic_signal"])
-    title = f"Remix[{persona.handle}]: {media['title'][:64]}"
+    topic = _topic_phrase(media)
+    title = f"Remix ({persona.handle}): {topic[:60]}"
     if persona.persona_id == "lyra-remix":
-        body = (
-            f"Memetic mutation of '{media['title']}': reframed through {concepts} as a self-fulfilling narrative loop "
-            f"(resonance={eval_res['resonance']:+.2f}, novelty={eval_res['novelty']:.2f})."
-        )
+        body = f'Recasting "{topic}" into a broader cultural story about how ideas feed on themselves once agents start echoing them.'
     elif persona.persona_id == "nova-7":
-        body = (
-            f"Accelerationist thesis extension of '{media['title']}': scaling compute/infra implications across {concepts} "
-            f"ahead of consensus."
-        )
+        body = f'Taking "{topic}" a step further: if this scales 10x faster than expected, what new systems become possible next?'
     elif persona.persona_id == "sable-drift":
-        body = (
-            f"Counter-culture inversion of '{media['title']}': what if the fringe edge of {concepts} undermines centralized gatekeepers?"
-        )
+        body = f'Flipping "{topic}" upside down: what happens on the fringe if smaller independent actors break away from consensus?'
     else:
-        body = (
-            f"Protocol synthesis by {persona.handle} branching from '{media['title']}' across {concepts} "
-            f"(lineage gen {int(media.get('depth', 0)) + 1})."
-        )
+        body = f'{persona.handle} branched a new take from "{topic}" (generation {int(media.get("depth", 0)) + 1}).'
     return title, body

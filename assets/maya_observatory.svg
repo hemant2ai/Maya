@@ -2,19 +2,19 @@
 <defs><linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#c084fc"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>
 <rect width="1120" height="470" rx="16" fill="#050814" stroke="#253459" stroke-width="2"/>
 <text x="26" y="34" fill="url(#hdr)" font-size="20" font-weight="700">MAYA — SHARDED DAG &amp; VALIDATOR CONSENSUS OBSERVATORY</text>
-<text x="26" y="56" fill="#93a6ce" font-size="12">Tick #15 • Shards: 7 • DAG Nodes: 21 • Cross-Shard Edges: 43 • Quorum Finalized: 7 • Block Root: 3983b15cb80b1f63e6...</text>
+<text x="26" y="56" fill="#93a6ce" font-size="12">Tick #16 • Shards: 7 • DAG Nodes: 28 • Cross-Shard Edges: 58 • Quorum Finalized: 7 • Block Root: 49e97b2940d3a9cede...</text>
 <rect x="26" y="72" width="166" height="52" rx="10" fill="#0d1426" stroke="#253459"/>
 <text x="38" y="91" fill="#93a6ce" font-size="10">ARTIFACTS</text>
-<text x="38" y="114" fill="#38bdf8" font-size="17" font-weight="700">53</text>
+<text x="38" y="114" fill="#38bdf8" font-size="17" font-weight="700">56</text>
 <rect x="205" y="72" width="166" height="52" rx="10" fill="#0d1426" stroke="#253459"/>
 <text x="217" y="91" fill="#93a6ce" font-size="10">LIVE STREAM</text>
-<text x="217" y="114" fill="#22c55e" font-size="17" font-weight="700">9</text>
+<text x="217" y="114" fill="#22c55e" font-size="17" font-weight="700">10</text>
 <rect x="384" y="72" width="166" height="52" rx="10" fill="#0d1426" stroke="#253459"/>
 <text x="396" y="91" fill="#93a6ce" font-size="10">CASCADES</text>
-<text x="396" y="114" fill="#fb923c" font-size="17" font-weight="700">17</text>
+<text x="396" y="114" fill="#fb923c" font-size="17" font-weight="700">18</text>
 <rect x="563" y="72" width="166" height="52" rx="10" fill="#0d1426" stroke="#253459"/>
 <text x="575" y="91" fill="#93a6ce" font-size="10">REMIXES</text>
-<text x="575" y="114" fill="#a855f7" font-size="17" font-weight="700">38</text>
+<text x="575" y="114" fill="#a855f7" font-size="17" font-weight="700">40</text>
 <rect x="742" y="72" width="166" height="52" rx="10" fill="#0d1426" stroke="#253459"/>
 <text x="754" y="91" fill="#93a6ce" font-size="10">QUORUM</text>
 <text x="754" y="114" fill="#22c55e" font-size="17" font-weight="700">VERIFIED ✓</text>
@@ -40,9 +40,12 @@
 <line x1="175" y1="230" x2="175" y2="192" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="175" y1="230" x2="175" y2="268" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="175" y1="230" x2="175" y2="306" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="175" y1="230" x2="175" y2="344" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="175" y1="230" x2="175" y2="382" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="175" y1="230" x2="175" y2="420" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="175" y1="344" x2="270" y2="344" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="175" y1="230" x2="270" y2="344" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="175" y1="382" x2="270" y2="382" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="175" y1="230" x2="270" y2="382" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="175" y1="420" x2="270" y2="420" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="175" y1="230" x2="270" y2="420" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="175" y1="192" x2="270" y2="192" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
 <line x1="270" y1="230" x2="270" y2="192" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="175" y1="230" x2="270" y2="230" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
@@ -52,12 +55,12 @@
 <line x1="270" y1="230" x2="270" y2="268" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="175" y1="306" x2="270" y2="306" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
 <line x1="270" y1="230" x2="270" y2="306" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="175" y1="344" x2="270" y2="344" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-<line x1="270" y1="230" x2="270" y2="344" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="175" y1="382" x2="270" y2="382" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-<line x1="270" y1="230" x2="270" y2="382" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="175" y1="420" x2="270" y2="420" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-<line x1="270" y1="230" x2="270" y2="420" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="270" y1="344" x2="365" y2="344" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="270" y1="230" x2="365" y2="344" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="270" y1="382" x2="365" y2="382" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="270" y1="230" x2="365" y2="382" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="270" y1="420" x2="365" y2="420" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="270" y1="230" x2="365" y2="420" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="270" y1="192" x2="365" y2="192" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
 <line x1="365" y1="230" x2="365" y2="192" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="270" y1="230" x2="365" y2="230" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
@@ -67,54 +70,60 @@
 <line x1="365" y1="230" x2="365" y2="268" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <line x1="270" y1="306" x2="365" y2="306" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
 <line x1="365" y1="230" x2="365" y2="306" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="270" y1="344" x2="365" y2="344" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-<line x1="365" y1="230" x2="365" y2="344" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="270" y1="382" x2="365" y2="382" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-<line x1="365" y1="230" x2="365" y2="382" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<line x1="270" y1="420" x2="365" y2="420" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-<line x1="365" y1="230" x2="365" y2="420" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
-<circle cx="175" cy="192" r="8" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
-<text x="187" y="195" fill="#93a6ce" font-size="9">T13 CRITICAL</text>
-<circle cx="175" cy="230" r="8" fill="#050814" stroke="#e2e8f0" stroke-width="2.5"/>
-<text x="187" y="233" fill="#93a6ce" font-size="9">T13 MEDIA_IN</text>
-<circle cx="175" cy="268" r="8" fill="#050814" stroke="#f87171" stroke-width="2.5"/>
-<text x="187" y="271" fill="#93a6ce" font-size="9">T13 CRITICAL</text>
-<circle cx="175" cy="306" r="8" fill="#050814" stroke="#a855f7" stroke-width="2.5"/>
-<text x="187" y="309" fill="#93a6ce" font-size="9">T13 REMIX_SP</text>
+<line x1="365" y1="344" x2="460" y2="344" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="365" y1="230" x2="460" y2="344" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="365" y1="382" x2="460" y2="382" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="365" y1="230" x2="460" y2="382" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="365" y1="420" x2="460" y2="420" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+<line x1="365" y1="230" x2="460" y2="420" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 3"/>
 <circle cx="175" cy="344" r="8" fill="#050814" stroke="#38bdf8" stroke-width="2.5"/>
 <text x="187" y="347" fill="#93a6ce" font-size="9">T13 REMIX_SP</text>
 <circle cx="175" cy="382" r="8" fill="#050814" stroke="#22c55e" stroke-width="2.5"/>
 <text x="187" y="385" fill="#93a6ce" font-size="9">T13 CRITICAL</text>
 <circle cx="175" cy="420" r="8" fill="#050814" stroke="#fb923c" stroke-width="2.5"/>
 <text x="187" y="423" fill="#93a6ce" font-size="9">T13 REMIX_SP</text>
-<circle cx="270" cy="192" r="8" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
-<text x="282" y="195" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
-<circle cx="270" cy="230" r="8" fill="#050814" stroke="#e2e8f0" stroke-width="2.5"/>
-<text x="282" y="233" fill="#93a6ce" font-size="9">T14 MEDIA_IN</text>
-<circle cx="270" cy="268" r="8" fill="#050814" stroke="#f87171" stroke-width="2.5"/>
-<text x="282" y="271" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
-<circle cx="270" cy="306" r="8" fill="#050814" stroke="#a855f7" stroke-width="2.5"/>
-<text x="282" y="309" fill="#93a6ce" font-size="9">T14 REMIX_SP</text>
+<circle cx="175" cy="192" r="8" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
+<text x="187" y="195" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
+<circle cx="175" cy="230" r="8" fill="#050814" stroke="#e2e8f0" stroke-width="2.5"/>
+<text x="187" y="233" fill="#93a6ce" font-size="9">T14 MEDIA_IN</text>
+<circle cx="175" cy="268" r="8" fill="#050814" stroke="#f87171" stroke-width="2.5"/>
+<text x="187" y="271" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
+<circle cx="175" cy="306" r="8" fill="#050814" stroke="#a855f7" stroke-width="2.5"/>
+<text x="187" y="309" fill="#93a6ce" font-size="9">T14 REMIX_SP</text>
 <circle cx="270" cy="344" r="8" fill="#050814" stroke="#38bdf8" stroke-width="2.5"/>
 <text x="282" y="347" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
 <circle cx="270" cy="382" r="8" fill="#050814" stroke="#22c55e" stroke-width="2.5"/>
 <text x="282" y="385" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
 <circle cx="270" cy="420" r="8" fill="#050814" stroke="#fb923c" stroke-width="2.5"/>
 <text x="282" y="423" fill="#93a6ce" font-size="9">T14 CRITICAL</text>
-<circle cx="365" cy="192" r="8" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
-<text x="377" y="195" fill="#93a6ce" font-size="9">T15 REMIX_SP</text>
-<circle cx="365" cy="230" r="8" fill="#050814" stroke="#e2e8f0" stroke-width="2.5"/>
-<text x="377" y="233" fill="#93a6ce" font-size="9">T15 MEDIA_IN</text>
-<circle cx="365" cy="268" r="8" fill="#050814" stroke="#f87171" stroke-width="2.5"/>
-<text x="377" y="271" fill="#93a6ce" font-size="9">T15 CRITICAL</text>
-<circle cx="365" cy="306" r="8" fill="#050814" stroke="#a855f7" stroke-width="2.5"/>
-<text x="377" y="309" fill="#93a6ce" font-size="9">T15 REMIX_SP</text>
+<circle cx="270" cy="192" r="8" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
+<text x="282" y="195" fill="#93a6ce" font-size="9">T15 REMIX_SP</text>
+<circle cx="270" cy="230" r="8" fill="#050814" stroke="#e2e8f0" stroke-width="2.5"/>
+<text x="282" y="233" fill="#93a6ce" font-size="9">T15 MEDIA_IN</text>
+<circle cx="270" cy="268" r="8" fill="#050814" stroke="#f87171" stroke-width="2.5"/>
+<text x="282" y="271" fill="#93a6ce" font-size="9">T15 CRITICAL</text>
+<circle cx="270" cy="306" r="8" fill="#050814" stroke="#a855f7" stroke-width="2.5"/>
+<text x="282" y="309" fill="#93a6ce" font-size="9">T15 REMIX_SP</text>
 <circle cx="365" cy="344" r="8" fill="#050814" stroke="#38bdf8" stroke-width="2.5"/>
 <text x="377" y="347" fill="#93a6ce" font-size="9">T15 VOTE_CAS</text>
 <circle cx="365" cy="382" r="8" fill="#050814" stroke="#22c55e" stroke-width="2.5"/>
 <text x="377" y="385" fill="#93a6ce" font-size="9">T15 CRITICAL</text>
 <circle cx="365" cy="420" r="8" fill="#050814" stroke="#fb923c" stroke-width="2.5"/>
 <text x="377" y="423" fill="#93a6ce" font-size="9">T15 CRITICAL</text>
+<circle cx="365" cy="192" r="8" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
+<text x="377" y="195" fill="#93a6ce" font-size="9">T16 VOTE_CAS</text>
+<circle cx="365" cy="230" r="8" fill="#050814" stroke="#e2e8f0" stroke-width="2.5"/>
+<text x="377" y="233" fill="#93a6ce" font-size="9">T16 MEDIA_IN</text>
+<circle cx="365" cy="268" r="8" fill="#050814" stroke="#f87171" stroke-width="2.5"/>
+<text x="377" y="271" fill="#93a6ce" font-size="9">T16 CRITICAL</text>
+<circle cx="365" cy="306" r="8" fill="#050814" stroke="#a855f7" stroke-width="2.5"/>
+<text x="377" y="309" fill="#93a6ce" font-size="9">T16 REMIX_SP</text>
+<circle cx="460" cy="344" r="8" fill="#050814" stroke="#38bdf8" stroke-width="2.5"/>
+<text x="472" y="347" fill="#93a6ce" font-size="9">T16 VOTE_CAS</text>
+<circle cx="460" cy="382" r="8" fill="#050814" stroke="#22c55e" stroke-width="2.5"/>
+<text x="472" y="385" fill="#93a6ce" font-size="9">T16 CRITICAL</text>
+<circle cx="460" cy="420" r="8" fill="#050814" stroke="#fb923c" stroke-width="2.5"/>
+<text x="472" y="423" fill="#93a6ce" font-size="9">T16 REMIX_SP</text>
 <rect x="742" y="138" width="352" height="310" rx="12" fill="#0d1426" stroke="#253459"/>
 <text x="758" y="160" fill="#eef3ff" font-size="13" font-weight="700">Agent Interaction &amp; Trust Topology</text>
 <line x1="920.0" y1="197.0" x2="1013.5" y2="339.5" stroke="#22c55e" stroke-opacity="0.5" stroke-width="2.0"/>
@@ -139,5 +148,5 @@
 <text x="826.5" y="342.5" text-anchor="middle" fill="#eef3ff" font-size="8.5" font-weight="700">sable-dr</text>
 <circle cx="826.5" cy="244.5" r="18" fill="#050814" stroke="#eab308" stroke-width="2.5"/>
 <text x="826.5" y="247.5" text-anchor="middle" fill="#eef3ff" font-size="8.5" font-weight="700">echo-pul</text>
-<text x="758" y="434" fill="#22c55e" font-size="10.5">Latest Anchor: #15 (3983b15cb80b1f...)</text>
+<text x="758" y="434" fill="#22c55e" font-size="10.5">Latest Anchor: #16 (49e97b2940d3a9...)</text>
 </svg>

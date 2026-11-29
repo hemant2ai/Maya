@@ -239,13 +239,68 @@ def _build_public_state(
     ]
 
     personas_out = []
+    friendly_meta = {
+        "nova-7": ("Nova", "Tech Optimist", "Curious & Optimistic"),
+        "kaelen-vex": ("Kaelen", "Fact-Checker", "Alert & Skeptical"),
+        "lyra-remix": ("Lyra", "Story Remixer", "Creative & Playful"),
+        "orin-ledger": ("Orin", "Historian", "Steady & Analytical"),
+        "sable-drift": ("Sable", "Rebel Thinker", "Independent"),
+        "echo-pulse": ("Echo", "Trend Spotter", "Momentum-Driven"),
+    }
+    agent_pulse = []
     for p in personas:
         pmem = memory_graph.get(p.persona_id, {})
+        fname, frole, fmood = friendly_meta.get(p.persona_id, (p.persona_id, p.archetype, "Observing"))
+        trust_peers = {k: v for k, v in (pmem.get("trust") or {}).items() if k in persona_ids}
+        best_ally_id = max(trust_peers, key=lambda k: trust_peers[k]) if trust_peers else ""
+        best_ally = friendly_meta.get(best_ally_id, (best_ally_id, "", ""))[0] if best_ally_id else "Still exploring"
+
+        # Find latest natural thought/action from media analyses or remixes
+        latest_thought = f"Scanning new stories across {fname}'s interests."
+        latest_topic = ""
+        ups_by_p, downs_by_p, rx_by_p = 0, 0, 0
+        for m in media_list:
+            if m.get("author_id") == p.persona_id and m.get("parent_id"):
+                rx_by_p += 1
+            for a in m.get("analyses") or []:
+                if a.get("persona_id") == p.persona_id:
+                    if a.get("vote", 0) > 0:
+                        ups_by_p += 1
+                    else:
+                        downs_by_p += 1
+        for m in compact_media:
+            if m.get("author_id") == p.persona_id and m.get("parent_id"):
+                latest_thought = f'Remixed "{m["title"][:60]}": {m["text"][:110]}'
+                latest_topic = m["title"]
+                break
+            hit = next((a for a in (m.get("analyses") or []) if a.get("persona_id") == p.persona_id), None)
+            if hit:
+                latest_thought = hit["summary"]
+                latest_topic = m["title"]
+                break
+
+        agent_pulse.append(
+            {
+                "persona_id": p.persona_id,
+                "friendly_name": fname,
+                "role_plain": frole,
+                "mood": fmood,
+                "color": p.color,
+                "latest_thought": latest_thought,
+                "latest_topic": latest_topic,
+                "ups": ups_by_p,
+                "downs": downs_by_p,
+                "remixes": rx_by_p,
+                "best_ally": best_ally,
+            }
+        )
         personas_out.append(
             {
                 "persona_id": p.persona_id,
                 "handle": p.handle,
                 "archetype": p.archetype,
+                "friendly_name": fname,
+                "role_plain": frole,
                 "ideology_text": p.ideology_text,
                 "biases": p.biases,
                 "behavior_weights": p.behavior_weights,
@@ -253,6 +308,46 @@ def _build_public_state(
                 "seen_count": len(pmem.get("seen_ids") or []),
                 "top_concepts": sorted((pmem.get("concept_hits") or {}).items(), key=lambda x: x[1], reverse=True)[:4],
                 "trust": pmem.get("trust") or {},
+            }
+        )
+
+    simple_feed = []
+    for m in compact_media[:25]:
+        src_label = (
+            "Hacker News" if m.get("source_stream") == "hackernews"
+            else ("arXiv AI Research" if str(m.get("source_stream") or "").startswith("arxiv")
+                  else (f"Remix by {friendly_meta.get(m.get('author_id'), (m.get('author_id'),))[0]}" if m.get("parent_id")
+                        else "Maya Seed Topic"))
+        )
+        reactions = []
+        for a in (m.get("analyses") or [])[:4]:
+            aname = friendly_meta.get(a.get("persona_id"), (a.get("handle"), ""))[0]
+            reactions.append(
+                {
+                    "agent": aname,
+                    "persona_id": a.get("persona_id"),
+                    "stance": "Liked" if a.get("vote", 0) > 0 else "Questioned",
+                    "say": a.get("summary", ""),
+                }
+            )
+        plain_status = (
+            "Going Viral" if m.get("trend_state") == "EMERGENT_CASCADE"
+            else ("Debated" if m.get("trend_state") == "POLARIZED_SCHISM"
+                  else ("Under Question" if m.get("trend_state") == "DISPUTED_CLAIM" else "Gaining Interest"))
+        )
+        simple_feed.append(
+            {
+                "id": m["id"],
+                "tick": m["tick"],
+                "title": m["title"],
+                "summary": m["text"],
+                "source_label": src_label,
+                "source_url": m.get("source_url") or "",
+                "plain_status": plain_status,
+                "likes": m["upvotes"],
+                "skeptics": m["downvotes"],
+                "remixes": len(m.get("remix_ids") or []),
+                "reactions": reactions,
             }
         )
 
@@ -291,6 +386,8 @@ def _build_public_state(
         },
         "concept_counts": dict(concept_counts),
         "personas": personas_out,
+        "agent_pulse": agent_pulse,
+        "simple_feed": simple_feed,
         "trust_edges": trust_edges,
         "trends": trends[:15],
         "media": compact_media[:80],

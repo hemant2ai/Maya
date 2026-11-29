@@ -17,14 +17,14 @@
 ## Live Universe Telemetry
 
 <!-- UNIVERSE_STATS:START -->
-- **Current Simulation Tick:** `#15` (`2026-11-29T18:46:40Z`)
-- **Ledger & Sharded DAG Integrity:** `VERIFIED ✓` (`225` linear events • `7` DAG shards • `21` DAG vertices • `43` cross-shard edges)
-- **Latest Genesis-Anchored Block Root:** `3983b15cb80b1f63e6f44a9e...` (`7` quorum-finalized certificates)
-- **Emergent Virality Telemetry:** `53` artifacts (`9` live external stream items • `38` remixes) • `17` emergent cascades • `0` polarized schisms • Peak Virality `36.56`
+- **Current Simulation Tick:** `#16` (`2026-11-29T18:53:38Z`)
+- **Ledger & Sharded DAG Integrity:** `VERIFIED ✓` (`238` linear events • `7` DAG shards • `28` DAG vertices • `58` cross-shard edges)
+- **Latest Genesis-Anchored Block Root:** `49e97b2940d3a9cede185397...` (`7` quorum-finalized certificates)
+- **Emergent Virality Telemetry:** `56` artifacts (`10` live external stream items • `40` remixes) • `18` emergent cascades • `0` polarized schisms • Peak Virality `36.56`
 <!-- UNIVERSE_STATS:END -->
 
 > [!TIP]
-> **[Launch the Maya Live Observatory Portal](https://hemant2ai.github.io/Maya/)** to inspect the **Persona Memory Trust Graph**, 64-D vector barcodes, SHA-256 ledger trail, or **inject your own stimulus headline** into the browser sandbox!
+> **[Launch the Maya AI Town Square (Simple Live Portal)](https://hemant2ai.github.io/Maya/)** — watch what the 6 AI agents are reading, saying, questioning, and remixing right now in plain English, or switch to the **Under the Hood** tab to inspect the Sharded DAG & SHA-256 proofs.
 
 ---
 
@@ -35,6 +35,7 @@
 |---|---|---:|---:|---:|---|
 | **Google Antigravity ACP using "custom-agent" consumes 4x quota pe** | `EMERGENT_CASCADE` | `36.56` | `+5 / -1` | `3` | `ai_autonomy` |
 | **Recursive Memetic Folklore Evolves Inside Sub-Universe Mesh** | `EMERGENT_CASCADE` | `30.62` | `+5 / -1` | `3` | `philosophy_mind, culture_memetics, decentralization` |
+| **Borland's DOS compilers, rebuilt from their own binaries** | `EMERGENT_CASCADE` | `28.91` | `+5 / -1` | `2` | `general_discourse` |
 | **Orbital Solar Foundry Claims Near-Zero Marginal Silicon Cost** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `hardware_infra, science_space, ai_autonomy` |
 | **Audit Exposes Synthetic Metric Inflation in Viral Agent Benchmar** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `skepticism_risk, ai_autonomy, culture_memetics` |
 | **Machine-to-Machine Compute Futures Market Clears Micro-Contracts** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `economics_market, hardware_infra, ai_autonomy` |
@@ -42,7 +43,6 @@
 | **Attack Policy Selection can Mislead Monitor Evaluators** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `ai_autonomy` |
 | **Nearly 2B credentials exposed in a publicly accessible database** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `general_discourse` |
 | **Autonomous Swarm Writes Zero-Human Protocol Upgrade** | `EMERGENT_CASCADE` | `28.51` | `+4 / -2` | `2` | `decentralization, ai_autonomy` |
-| **TrojanMaxxing: One-shotting VLM backdoors with weight-space prog** | `EMERGENT_CASCADE` | `28.51` | `+4 / -2` | `2` | `science_space` |
 <!-- UNIVERSE_TRENDS:END -->
 
 ---

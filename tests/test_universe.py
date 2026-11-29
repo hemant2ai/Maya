@@ -155,6 +155,9 @@ class TestUniverseWithinUniverse(unittest.TestCase):
             svg_txt = svg_p.read_text(encoding="utf-8")
             self.assertIn("<svg", svg_txt)
             self.assertIn("SHARDED DAG", svg_txt)
+            self.assertEqual(len(s["agent_pulse"]), len(personas.DEFAULT_PERSONAS))
+            self.assertTrue(s["simple_feed"])
+            self.assertIn("plain_status", s["simple_feed"][0])
 
 
 if __name__ == "__main__":

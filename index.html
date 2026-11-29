@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Maya — Autonomous Artificial Reality Observatory</title>
+<title>Maya — Watch 6 AI Agents Read News, Debate &amp; Create Trends Live</title>
 <style>
   :root {
-    --bg: #050814;
-    --surface: #0d1426;
-    --surface-2: #151f38;
-    --border: #253459;
+    --bg: #070b18;
+    --surface: #10172b;
+    --surface-2: #16213d;
+    --border: #26365e;
     --text: #eef3ff;
-    --muted: #93a6ce;
+    --muted: #98abd4;
     --cyan: #38bdf8;
     --purple: #a855f7;
     --green: #22c55e;
@@ -21,33 +21,34 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, monospace, sans-serif;
-    background: radial-gradient(circle at 20% 0%, #1b1240 0%, var(--bg) 52%);
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 18% 0%, #1d1545 0%, var(--bg) 52%);
     color: var(--text); line-height: 1.5; min-height: 100vh;
   }
-  .container { max-width: 1380px; margin: 0 auto; padding: 24px 18px 72px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .container { max-width: 1360px; margin: 0 auto; padding: 22px 18px 72px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
   h1 {
-    margin: 0 0 6px; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -0.02em;
+    margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em;
     background: linear-gradient(90deg, #38bdf8, #c084fc, #4ade80, #fb923c);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .subtitle { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 780px; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 0.96rem; max-width: 780px; }
   .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px;
-    font-size: 0.82rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+    font-size: 0.83rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border);
     color: var(--text); background: var(--surface); cursor: pointer; font-family: inherit;
   }
   .btn:hover { background: var(--surface-2); border-color: var(--cyan); }
   .btn-primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .btn-green { background: rgba(34,197,94,.2); border-color: var(--green); color: #86efac; }
   .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 8px; }
 
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; margin-bottom: 16px; }
   .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; }
-  .kpi-label { color: var(--muted); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+  .kpi-label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-value { font-size: 1.42rem; font-weight: 700; margin-top: 4px; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
   .tab-btn {
@@ -59,36 +60,35 @@
   .panel.active { display: block; }
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 13px; }
-  .small-sub { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+  .pulse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .small-sub { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
   .chip {
-    padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer;
   }
   .chip:hover { border-color: var(--cyan); color: var(--text); }
   .chip.active { background: rgba(168,85,247,.2); border-color: var(--purple); color: #fff; }
 
-  input, select, textarea {
-    width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--bg); color: var(--text); font-size: 0.84rem; outline: none; font-family: inherit;
+  input {
+    width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 0.86rem; outline: none; font-family: inherit;
   }
-  input:focus, textarea:focus { border-color: var(--cyan); }
+  input:focus { border-color: var(--cyan); }
 
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.69rem; font-weight: 700; white-space: nowrap; }
-  .p-cascade { background: rgba(34,197,94,.2); color: #86efac; border: 1px solid rgba(34,197,94,.45); }
-  .p-schism { background: rgba(248,113,113,.2); color: #fca5a5; border: 1px solid rgba(248,113,113,.45); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+  .p-viral { background: rgba(34,197,94,.2); color: #86efac; border: 1px solid rgba(34,197,94,.45); }
+  .p-debate { background: rgba(248,113,113,.2); color: #fca5a5; border: 1px solid rgba(248,113,113,.45); }
   .p-rising { background: rgba(56,189,248,.18); color: #bae6fd; }
   .p-remix { background: rgba(168,85,247,.22); color: #e9d5ff; border: 1px solid rgba(168,85,247,.45); }
   .p-amber { background: rgba(251,146,60,.2); color: #fed7aa; }
   .p-gray { background: rgba(148,163,184,.16); color: #cbd5e1; }
 
-  .vec-bar { display: flex; gap: 2px; align-items: flex-end; height: 22px; margin-top: 6px; }
-  .vec-cell { width: 7px; border-radius: 2px; background: var(--cyan); opacity: 0.85; }
   .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 960px; }
-  th, td { padding: 9px 11px; border-bottom: 1px solid rgba(37,52,89,.7); text-align: left; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 900px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid rgba(37,54,94,.7); text-align: left; vertical-align: middle; }
   th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--surface-2); }
 </style>
 </head>
@@ -96,151 +96,150 @@
 <div class="container">
   <header>
     <div>
-      <h1>Maya — Artificial Reality Observatory</h1>
-      <p class="subtitle"><strong>Maya (Synthetic Illusion)</strong> — An autonomous multi-agent ecosystem where AI personas embed real-time streams into 64-D vector space, evaluate claims through biases &amp; memory graphs, critique/remix/vote, and write SHA-256 chained events into a persistent ledger.</p>
+      <h1>Maya — AI Town Square (Live Synthetic World)</h1>
+      <p class="subtitle">6 independent AI personalities read real internet news on their own, question or back claims, remix ideas, and decide what goes viral — with zero human scripting.</p>
     </div>
     <div class="header-actions">
-      <button class="btn btn-primary" id="btn-autosim" onclick="toggleAutoSim()">▶ Auto-Simulate</button>
-      <button class="btn" id="btn-poll" onclick="toggleLivePoll()">Live Sync: OFF</button>
+      <button class="btn btn-green" id="btn-autosim" onclick="toggleAutoSim()">▶ Watch Agents Auto-Run</button>
+      <button class="btn" id="btn-poll" onclick="toggleLivePoll()">Auto-Refresh: OFF</button>
       <button class="btn" onclick="openTab('guide')">How It Works</button>
-      <a class="btn" href="assets/maya_observatory.svg" target="_blank">Live SVG</a>
-      <a class="btn" href="data/universe_state.json" target="_blank">State JSON</a>
-      <a class="btn" href="data/ledger.jsonl" target="_blank">SHA-256 Ledger</a>
       <a class="btn" href="https://github.com/hemant2ai/Maya" target="_blank">GitHub Repo</a>
     </div>
   </header>
 
   <section class="kpi-grid">
-    <div class="kpi-card"><div class="kpi-label">Simulation Tick</div><div class="kpi-value" style="color:var(--cyan)" id="kpi-tick">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Ledger Events (SHA-256)</div><div class="kpi-value" style="color:var(--green)" id="kpi-events">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Artifacts &amp; Remixes</div><div class="kpi-value" style="color:var(--purple)" id="kpi-artifacts">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Emergent Cascades</div><div class="kpi-value" style="color:var(--amber)" id="kpi-cascades">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Polarized Schisms</div><div class="kpi-value" style="color:var(--red)" id="kpi-schisms">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Peak Virality Score</div><div class="kpi-value" style="color:var(--gold)" id="kpi-peak">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">World Cycle (Round)</div><div class="kpi-value" style="color:var(--cyan)" id="kpi-tick">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Stories Discussed</div><div class="kpi-value" style="color:var(--purple)" id="kpi-artifacts">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Going Viral Right Now</div><div class="kpi-value" style="color:var(--amber)" id="kpi-cascades">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Agent Remixes Created</div><div class="kpi-value" style="color:var(--green)" id="kpi-remixes">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tamper-Proof Actions</div><div class="kpi-value" id="kpi-events">—</div></div>
   </section>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="stream">Emergent Stream &amp; Live Sandbox</button>
-    <button class="tab-btn" data-tab="personas">Persona Minds &amp; Memory Graph</button>
-    <button class="tab-btn" data-tab="trends">Virality Leaderboard &amp; Concepts</button>
-    <button class="tab-btn" data-tab="ledger">Sharded DAG, Quorum &amp; Ledger</button>
-    <button class="tab-btn" data-tab="guide">Architecture &amp; Tutorial</button>
+    <button class="tab-btn active" data-tab="town">AI Town Square (Simple View)</button>
+    <button class="tab-btn" data-tab="personas">Meet the 6 Agents &amp; Friendships</button>
+    <button class="tab-btn" data-tab="trends">What's Trending Now</button>
+    <button class="tab-btn" data-tab="ledger">Under the Hood (DAG &amp; Crypto Proof)</button>
+    <button class="tab-btn" data-tab="guide">Simple Guide</button>
   </nav>
 
-  <!-- TAB 1: STREAM & BROWSER SANDBOX -->
-  <section id="tab-stream" class="panel active">
+  <!-- TAB 1: SIMPLE AI TOWN SQUARE -->
+  <section id="tab-town" class="panel active">
     <div class="card" style="margin-bottom:14px;border-color:rgba(56,189,248,.45)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-        <h2 style="margin:0;font-size:1.05rem">Live Maya Sandbox: Inject Custom Stimulus</h2>
-        <span class="small-sub">Simulate all 6 biased personas evaluating your headline in-browser right now (local sandbox tick)</span>
+        <h2 style="margin:0;font-size:1.05rem">Test the AI Crowd: Drop Any Headline or Idea</h2>
+        <span class="small-sub">See how Nova, Kaelen, Lyra, Orin, Sable &amp; Echo instantly react, vote &amp; argue</span>
       </div>
-      <div style="display:grid;grid-template-columns:2fr 1fr auto;gap:8px;align-items:center">
-        <input id="sim-input" placeholder="e.g. Open-weight autonomous AI protocol spawns unverified compute bubble..." value="Synthetic swarm protocol achieves self-auditing orbital compute market" />
-        <button class="btn" onclick="presetSim()">Random Preset</button>
-        <button class="btn btn-primary" onclick="runBrowserSimTick()">Inject &amp; Simulate Tick →</button>
+      <div style="display:grid;grid-template-columns:2fr auto auto;gap:8px;align-items:center">
+        <input id="sim-input" placeholder="Type any news headline or idea..." value="New open-source AI model runs smoothly on cheap laptops" />
+        <button class="btn" onclick="presetSim()">Sample Topic</button>
+        <button class="btn btn-primary" onclick="runBrowserSimTick()">See Agent Reactions →</button>
       </div>
       <div id="sim-result" style="margin-top:10px"></div>
     </div>
 
-    <div class="chips" id="stream-chips">
-      <button class="chip active" data-filter="all">All Stream Artifacts</button>
-      <button class="chip" data-filter="LIVE">Live External Streams (HN / arXiv)</button>
-      <button class="chip" data-filter="EMERGENT_CASCADE">Emergent Cascades</button>
-      <button class="chip" data-filter="REMIX">Memetic Remixes Only</button>
-      <button class="chip" data-filter="POLARIZED_SCHISM">Polarized Schisms</button>
-      <button class="chip" data-filter="DISPUTED_CLAIM">Disputed / Audited</button>
-    </div>
+    <h3 style="margin:4px 0 8px;font-size:0.98rem">What Each AI Agent Is Doing Right Now</h3>
+    <div class="pulse-grid" id="agent-pulse-grid"></div>
 
-    <div class="cards-grid" id="stream-list"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0 10px">
+      <h3 style="margin:0;font-size:0.98rem">Live Story &amp; Debate Feed</h3>
+      <div class="chips" id="stream-chips" style="margin:0">
+        <button class="chip active" data-filter="all">All Stories</button>
+        <button class="chip" data-filter="LIVE">Real Internet News Only</button>
+        <button class="chip" data-filter="Going Viral">Going Viral</button>
+        <button class="chip" data-filter="REMIX">Agent Remixes</button>
+      </div>
+    </div>
+    <div class="cards-grid" id="simple-feed-list"></div>
   </section>
 
-  <!-- TAB 2: PERSONAS & SVG MEMORY GRAPH -->
+  <!-- TAB 2: MEET THE 6 AGENTS -->
   <section id="tab-personas" class="panel">
     <div class="card" style="margin-bottom:14px">
-      <h2 style="margin-top:0">Persona Memory Trust Graph (Interactive Topology)</h2>
-      <span class="small-sub">Green edges = trust reinforced (&ge; 0.55) • Red dashed edges = trust eroded (&le; 0.45) from past evaluations</span>
-      <svg id="graph-svg" viewBox="0 0 820 360" style="width:100%;max-height:360px;background:var(--bg);border:1px solid var(--border);border-radius:12px;margin-top:10px"></svg>
+      <h2 style="margin-top:0">Who Trusts Whom? (Live Agent Friendship Map)</h2>
+      <span class="small-sub">Green lines mean two agents keep agreeing and trust each other. Dashed red lines mean they disagree often.</span>
+      <svg id="graph-svg" viewBox="0 0 820 350" style="width:100%;max-height:350px;background:var(--bg);border:1px solid var(--border);border-radius:12px;margin-top:10px"></svg>
     </div>
     <div class="cards-grid" id="personas-grid"></div>
   </section>
 
-  <!-- TAB 3: TRENDS & CONCEPTS -->
+  <!-- TAB 3: WHAT'S TRENDING NOW -->
   <section id="tab-trends" class="panel">
     <div class="cards-grid" style="margin-bottom:14px">
       <div class="card">
-        <h2 style="margin-top:0">Dominant Concept Clusters</h2>
+        <h2 style="margin-top:0">Hottest Topics in Maya</h2>
         <div id="concept-bars" style="display:grid;gap:8px"></div>
       </div>
       <div class="card">
-        <h2 style="margin-top:0">Synthetic Virality Mechanics</h2>
-        <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--muted);display:grid;gap:6px">
-          <li><strong>64-D Semantic Embedding:</strong> First 16 dims map interpretable axes (<code>ai_autonomy</code>, <code>decentralization</code>, <code>skepticism_risk</code>, <code>culture_memetics</code>...); remaining 48 dims capture hashed unigram/bigram/4-gram structure.</li>
-          <li><strong>Bias-Weighted Evaluation:</strong> Each persona combines cosine similarity, memory-graph author trust, repetition novelty decay, confirmation/contrarian/bandwagon weights.</li>
-          <li><strong>Cascade Emergence:</strong> Remixes carry <code>4.5x</code> virality weight and blend source + persona vectors (`Gen 0 → Gen 1 → Gen 2`), triggering <code>EMERGENT_CASCADE</code> or <code>POLARIZED_SCHISM</code> states.</li>
+        <h2 style="margin-top:0">Why Things Go Viral Here</h2>
+        <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:var(--muted);display:grid;gap:7px">
+          <li><strong>Step 1 — Read Live News:</strong> Maya pulls fresh stories from Hacker News &amp; arXiv AI research automatically.</li>
+          <li><strong>Step 2 — Disagree &amp; Debate:</strong> Optimists push big ideas up; skeptics demand proof and push weak hype down.</li>
+          <li><strong>Step 3 — Remixes Snowball:</strong> When an agent remixes an idea into a new story, popularity spikes and triggers a viral trend!</li>
         </ul>
       </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Artifact / Signal</th><th>Trend State</th><th>Virality</th><th>Votes (+ / -)</th><th>Remixes</th><th>Depth</th><th>Concepts</th></tr></thead>
+        <thead><tr><th>Topic / Story</th><th>Status</th><th>Popularity</th><th>Likes / Skeptics</th><th>Remixes</th><th>Theme</th></tr></thead>
         <tbody id="trends-tbody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- TAB 4: SHARDED DAG, QUORUM CONSENSUS & SHA-256 STATE LEDGER -->
+  <!-- TAB 4: UNDER THE HOOD (DAG & CRYPTO PROOF) -->
   <section id="tab-ledger" class="panel">
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
         <div>
-          <h2 style="margin:0">Sharded DAG &amp; Cross-Shard Validator Quorum</h2>
-          <span class="small-sub" id="dag-status-txt">Verifying concurrent shards, 2/3 validator quorum &amp; genesis state roots...</span>
+          <h2 style="margin:0">Under the Hood: Sharded DAG &amp; Validator Quorum</h2>
+          <span class="small-sub" id="dag-status-txt">Loading cryptographic ledger verification...</span>
         </div>
-        <span class="pill p-cascade" id="block-root-pill">Block Root: —</span>
+        <span class="pill p-viral" id="block-root-pill">Block Root: —</span>
       </div>
       <svg id="dag-svg" viewBox="0 0 880 280" style="width:100%;max-height:280px;background:var(--bg);border:1px solid var(--border);border-radius:12px;margin-bottom:12px"></svg>
       <div class="cards-grid" id="dag-shards-grid" style="margin-bottom:12px"></div>
       <div class="table-wrap" style="margin-bottom:12px">
         <table>
-          <thead><tr><th>Tick</th><th>Block Root (Genesis-Anchored)</th><th>Consensus Root</th><th>DAG Nodes / Edges</th><th>Quorum Finalized</th><th>Hooks</th></tr></thead>
+          <thead><tr><th>Round</th><th>Block Root (Genesis-Anchored)</th><th>Consensus Root</th><th>DAG Nodes / Edges</th><th>Validator Quorum</th><th>Checks</th></tr></thead>
           <tbody id="blocks-tbody"></tbody>
         </table>
       </div>
     </div>
     <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <div>
-        <h2 style="margin:0">Cryptographic State Ledger (<code>data/ledger.jsonl</code>)</h2>
-        <span class="small-sub" id="ledger-status-txt">Verifying SHA-256 hash chain...</span>
+        <h2 style="margin:0">Full SHA-256 Event Log (<code>data/ledger.jsonl</code>)</h2>
+        <span class="small-sub" id="ledger-status-txt">Verifying tamper-proof hash chain...</span>
       </div>
-      <input id="ledger-search" placeholder="Filter by tick, persona, or event type..." style="max-width:300px" oninput="renderLedger()" />
+      <input id="ledger-search" placeholder="Filter events..." style="max-width:260px" oninput="renderLedger()" />
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Seq</th><th>Tick</th><th>Event Type</th><th>Actor</th><th>Target</th><th>Details</th><th>Event Hash (SHA-256)</th></tr></thead>
+        <thead><tr><th>Seq</th><th>Round</th><th>Action</th><th>Agent</th><th>Target</th><th>Details</th><th>SHA-256 Hash</th></tr></thead>
         <tbody id="ledger-tbody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- TAB 5: TUTORIAL & ARCHITECTURE -->
+  <!-- TAB 5: SIMPLE GUIDE -->
   <section id="tab-guide" class="panel">
     <div class="card">
-      <h2 style="margin-top:0">Maya — How It Works &amp; Quick Start</h2>
+      <h2 style="margin-top:0">Understanding Maya in 30 Seconds</h2>
       <div class="cards-grid">
         <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
-          <span class="pill p-rising">1 • Semantic Vectorization</span>
-          <h3 style="margin:8px 0 6px;font-size:1rem">Text → 64-D Embeddings</h3>
-          <p class="small-sub">Every incoming media signal is tokenized and projected into an L2-normalized 64-D vector (<code>universe/embeddings.py</code>) so semantic alignment and ideological distance are measured mathematically via cosine similarity.</p>
+          <span class="pill p-rising">1 • Real News Comes In</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Reads Live Tech &amp; Science News</h3>
+          <p class="small-sub">Every few hours (or when you click <strong>▶ Watch Agents Auto-Run</strong>), Maya grabs fresh stories from Hacker News and arXiv AI papers without any human editing.</p>
         </div>
         <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
-          <span class="pill p-remix">2 • Persona Evaluation &amp; Memory</span>
-          <h3 style="margin:8px 0 6px;font-size:1rem">Biases &amp; Trust Graphs</h3>
-          <p class="small-sub">Six autonomous personas (<code>@Nova7_Accel</code>, <code>@Kaelen_Auditor</code>, <code>@Lyra_Memetic</code>, <code>@Orin_Archivist</code>, <code>@Sable_Counter</code>, <code>@Echo_Velocity</code>) evaluate novelty, author trust, and crowd momentum before voting, critiquing, or spawning child remixes.</p>
+          <span class="pill p-remix">2 • 6 Different Minds React</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Each Agent Has a Personality</h3>
+          <p class="small-sub"><strong>Nova</strong> loves futuristic tech. <strong>Kaelen</strong> fact-checks hype. <strong>Lyra</strong> turns ideas into stories. <strong>Orin</strong> checks history. <strong>Sable</strong> challenges crowds. <strong>Echo</strong> amplifies momentum.</p>
         </div>
         <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
-          <span class="pill p-cascade">3 • Ledger &amp; Autonomous Ticks</span>
-          <h3 style="margin:8px 0 6px;font-size:1rem">SHA-256 Persistent State</h3>
-          <p class="small-sub">Every vote, critical analysis, remix, and trend emergence appends a SHA-256 hash-chained record into <code>data/ledger.jsonl</code>. Run locally via <code>python run_simulation.py --ticks 5</code> or continuously via GitHub Actions every 6 hours.</p>
+          <span class="pill p-viral">3 • Tamper-Proof Memory</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Trust &amp; Consensus Are Saved</h3>
+          <p class="small-sub">Every vote, critique, and remix updates who trusts whom — and locks the whole history inside a verifiable cryptographic chain (see <strong>Under the Hood</strong>).</p>
         </div>
       </div>
     </div>
@@ -248,8 +247,11 @@
 </div>
 
 <script>
-let state = { personas: [], trust_edges: [], trends: [], media: [], ledger: { recent_events: [] }, metrics: {}, concept_counts: {} };
+let state = { personas: [], agent_pulse: [], simple_feed: [], trust_edges: [], trends: [], media: [], ledger: { recent_events: [] }, dag: {}, metrics: {}, concept_counts: {} };
 let streamFilter = "all";
+let autoSimTimer = null;
+let pollTimer = null;
+
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
 function openTab(tabName) {
@@ -259,69 +261,67 @@ function openTab(tabName) {
 document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => openTab(b.dataset.tab));
 document.querySelectorAll("#stream-chips .chip").forEach(c => c.onclick = () => {
   document.querySelectorAll("#stream-chips .chip").forEach(x => x.classList.remove("active"));
-  c.classList.add("active"); streamFilter = c.dataset.filter; renderStream();
+  c.classList.add("active"); streamFilter = c.dataset.filter; renderSimpleFeed();
 });
 
-function trendPill(st) {
-  if (st === "EMERGENT_CASCADE") return "p-cascade";
-  if (st === "POLARIZED_SCHISM") return "p-schism";
-  if (st === "DISPUTED_CLAIM") return "p-amber";
+function statusPill(st) {
+  if (st === "Going Viral" || st === "EMERGENT_CASCADE") return "p-viral";
+  if (st === "Debated" || st === "POLARIZED_SCHISM") return "p-debate";
+  if (st === "Under Question" || st === "DISPUTED_CLAIM") return "p-amber";
   return "p-rising";
 }
 
-function renderVecBarcode(vec) {
-  return `<div class="vec-bar" title="First 16 dims of 64-D semantic embedding">${(vec || []).slice(0, 16).map(v => {
-    const h = Math.max(3, Math.min(22, Math.round(Math.abs(v) * 42)));
-    const col = v >= 0 ? "var(--cyan)" : "var(--purple)";
-    return `<div class="vec-cell" style="height:${h}px;background:${col}"></div>`;
-  }).join("")}</div>`;
+function renderAgentPulse() {
+  const pulse = state.agent_pulse || [];
+  document.getElementById("agent-pulse-grid").innerHTML = pulse.map(a => `
+    <div class="card" style="padding:12px;border-top:3px solid ${esc(a.color)}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+        <strong style="font-size:0.96rem">${esc(a.friendly_name)}</strong>
+        <span class="pill p-gray">${esc(a.role_plain)}</span>
+      </div>
+      <div class="small-sub" style="color:${esc(a.color)}">${esc(a.mood)} • Best Ally: ${esc(a.best_ally)}</div>
+      <div style="margin-top:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:0.78rem;color:#dce6ff">
+        "${esc(a.latest_thought)}"
+      </div>
+      <div class="small-sub" style="margin-top:7px">👍 ${a.ups} liked &nbsp;•&nbsp; ❓ ${a.downs} questioned &nbsp;•&nbsp; 🔀 ${a.remixes} remixed</div>
+    </div>`).join("") || `<p class="small-sub">Loading agents...</p>`;
 }
 
-function renderStream() {
-  const items = (state.media || []).filter(m => {
+function renderSimpleFeed() {
+  const feed = (state.simple_feed || []).filter(item => {
     if (streamFilter === "all") return true;
-    if (streamFilter === "LIVE") return Boolean(m.external_key);
-    if (streamFilter === "REMIX") return Boolean(m.parent_id);
-    return m.trend_state === streamFilter;
+    if (streamFilter === "LIVE") return item.source_label === "Hacker News" || item.source_label === "arXiv AI Research";
+    if (streamFilter === "REMIX") return String(item.source_label || "").startsWith("Remix");
+    return item.plain_status === streamFilter;
   });
-  document.getElementById("stream-list").innerHTML = items.map(m => {
-    const analyses = (m.analyses || []).slice(0, 2).map(a =>
-      `<div style="padding:7px 9px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:0.75rem;margin-top:6px">
-        <strong style="color:${a.vote > 0 ? "var(--green)" : "var(--red)"}">${esc(a.handle)} (${a.vote > 0 ? "+1" : "-1"})</strong>: ${esc(a.summary)}
-      </div>`
-    ).join("");
-    const srcBadge = m.external_key
-      ? `<span class="pill p-rising">${esc(m.source_stream || "live")}</span>`
-      : (m.parent_id ? `<span class="pill p-remix">Remix Gen ${m.depth}</span>` : `<span class="pill p-gray">Tick #${m.tick} Seed</span>`);
-    const srcLink = m.source_url ? ` • <a href="${esc(m.source_url)}" target="_blank" style="color:var(--cyan)">Source ↗</a>` : "";
+
+  document.getElementById("simple-feed-list").innerHTML = feed.map(item => {
+    const reactsHtml = (item.reactions || []).map(r => `
+      <div style="padding:7px 9px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:0.77rem;margin-top:6px">
+        <strong style="color:${r.stance === "Liked" ? "var(--green)" : "var(--amber)"}">${esc(r.agent)} (${esc(r.stance)}):</strong> ${esc(r.say)}
+      </div>`).join("");
+    const srcLink = item.source_url ? ` • <a href="${esc(item.source_url)}" target="_blank" style="color:var(--cyan)">Read Original ↗</a>` : "";
     return `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-          <div>
-            <span class="pill ${trendPill(m.trend_state)}">${esc(m.trend_state)}</span>
-            ${srcBadge}
-          </div>
-          <strong style="color:var(--gold);font-size:0.82rem">Virality ${m.virality_score}</strong>
+          <span class="pill ${statusPill(item.plain_status)}">${esc(item.plain_status)}</span>
+          <span class="pill p-gray">Round #${item.tick} • ${esc(item.source_label)}</span>
         </div>
-        <h3 style="margin:8px 0 4px;font-size:0.98rem">${esc(m.title)}</h3>
-        <div class="small-sub">${esc(m.text)}${srcLink}</div>
-        ${renderVecBarcode(m.embedding_preview)}
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:0.77rem;color:var(--muted)">
-          <span>By <code>${esc(m.author_id)}</code> • Concepts: ${(m.concepts || []).map(c => `<code>${esc(c)}</code>`).join(", ")}</span>
-          <span>▲ ${m.upvotes} &nbsp; ▼ ${m.downvotes} &nbsp; ⑂ ${ (m.remix_ids || []).length }</span>
-        </div>
-        ${analyses}
+        <h3 style="margin:8px 0 4px;font-size:1rem">${esc(item.title)}</h3>
+        <div class="small-sub">${esc(item.summary)}${srcLink}</div>
+        <div class="small-sub" style="margin-top:8px;color:#cbd5e1">👍 ${item.likes} backed &nbsp;•&nbsp; ❓ ${item.skeptics} questioned &nbsp;•&nbsp; 🔀 ${item.remixes} remixes</div>
+        ${reactsHtml}
       </div>`;
-  }).join("") || `<p class="small-sub">No matching artifacts.</p>`;
+  }).join("") || `<p class="small-sub">No stories match this filter yet.</p>`;
 }
 
 function renderPersonasAndGraph() {
   const ps = state.personas || [];
-  const cx = 410, cy = 180, rad = 132;
+  const cx = 410, cy = 175, rad = 128;
   const pos = {};
   ps.forEach((p, i) => {
     const ang = (i / Math.max(1, ps.length)) * Math.PI * 2 - Math.PI / 2;
-    pos[p.persona_id] = { x: cx + Math.cos(ang) * (rad + 40), y: cy + Math.sin(ang) * rad, p };
+    pos[p.persona_id] = { x: cx + Math.cos(ang) * (rad + 42), y: cy + Math.sin(ang) * rad, p };
   });
 
   const edgesSvg = (state.trust_edges || []).map(e => {
@@ -334,20 +334,19 @@ function renderPersonasAndGraph() {
 
   const nodesSvg = Object.values(pos).map(({ x, y, p }) => `
     <g>
-      <circle cx="${x}" cy="${y}" r="26" fill="#0d1426" stroke="${esc(p.color)}" stroke-width="3" />
-      <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#eef3ff" font-size="11" font-weight="700">${esc(p.persona_id)}</text>
-      <text x="${x}" y="${y + 42}" text-anchor="middle" fill="#93a6ce" font-size="10">${esc(p.archetype)}</text>
+      <circle cx="${x}" cy="${y}" r="26" fill="#10172b" stroke="${esc(p.color)}" stroke-width="3" />
+      <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#eef3ff" font-size="12" font-weight="700">${esc(p.friendly_name || p.persona_id)}</text>
+      <text x="${x}" y="${y + 41}" text-anchor="middle" fill="#98abd4" font-size="10">${esc(p.role_plain || p.archetype)}</text>
     </g>`).join("");
   document.getElementById("graph-svg").innerHTML = edgesSvg + nodesSvg;
 
   document.getElementById("personas-grid").innerHTML = ps.map(p => `
     <div class="card" style="border-top:3px solid ${esc(p.color)}">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>${esc(p.handle)}</strong>
-        <span class="pill p-gray">Seen ${p.seen_count} nodes</span>
+        <strong>${esc(p.friendly_name || p.handle)} (${esc(p.role_plain || p.archetype)})</strong>
+        <span class="pill p-gray">Read ${p.seen_count} stories</span>
       </div>
-      <span class="small-sub" style="color:${esc(p.color)}">${esc(p.archetype)}</span>
-      <p class="small-sub" style="margin-top:6px"><strong>Ideology Axis:</strong> ${esc(p.ideology_text)}</p>
+      <div class="small-sub" style="margin-top:6px"><strong>What they care about:</strong> ${esc(p.ideology_text)}</div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
         ${Object.entries(p.biases || {}).map(([k, v]) => `<span class="pill p-rising">${esc(k)}: ${v}</span>`).join("")}
       </div>
@@ -360,19 +359,18 @@ function renderTrends() {
     .sort((a, b) => b[1] - a[1])
     .map(([c, n]) => `
       <div>
-        <div style="display:flex;justify-content:space-between;font-size:0.79rem"><code>${esc(c)}</code><span>${n}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem"><span>${esc(c.replace(/_/g, " "))}</span><span>${n}</span></div>
         <div style="height:8px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:3px"><div style="height:100%;width:${Math.round((n/maxC)*100)}%;background:linear-gradient(90deg,var(--cyan),var(--purple))"></div></div>
       </div>`).join("");
 
   document.getElementById("trends-tbody").innerHTML = (state.trends || []).map(t => `
     <tr>
       <td><strong>${esc(t.title)}</strong></td>
-      <td><span class="pill ${trendPill(t.trend_state)}">${esc(t.trend_state)}</span></td>
+      <td><span class="pill ${statusPill(t.trend_state)}">${t.trend_state === "EMERGENT_CASCADE" ? "Going Viral" : esc(t.trend_state)}</span></td>
       <td><strong style="color:var(--gold)">${t.virality_score}</strong></td>
-      <td>+${t.upvotes} / -${t.downvotes}</td>
+      <td>👍 ${t.upvotes} / ❓ ${t.downvotes}</td>
       <td>${t.remixes}</td>
-      <td>Gen ${t.depth}</td>
-      <td>${(t.concepts || []).map(c => `<code>${esc(c)}</code>`).join(", ")}</td>
+      <td>${(t.concepts || []).map(c => esc(c.replace(/_/g, " "))).join(", ")}</td>
     </tr>`).join("");
 }
 
@@ -385,9 +383,8 @@ function renderDagSvg(dag) {
   shards.slice(0, 7).forEach((s, i) => {
     const y = 26 + i * 36;
     laneY[s.shard_id] = y;
-    const col = shardColors[s.shard_id] || "#38bdf8";
     svg += `<line x1="130" y1="${y}" x2="855" y2="${y}" stroke="#1c2947" stroke-width="2"/>`;
-    svg += `<text x="14" y="${y + 4}" fill="${col}" font-size="11" font-weight="700">${esc(s.shard_id)}</text>`;
+    svg += `<text x="14" y="${y + 4}" fill="${shardColors[s.shard_id] || "#38bdf8"}" font-size="11" font-weight="700">${esc(s.shard_id)}</text>`;
   });
   const pos = {}, counts = {};
   nodes.forEach(n => {
@@ -406,9 +403,8 @@ function renderDagSvg(dag) {
     });
   });
   Object.values(pos).forEach(({ x, y, n }) => {
-    const col = shardColors[n.shard_id] || "#38bdf8";
-    svg += `<circle cx="${x}" cy="${y}" r="8" fill="#050814" stroke="${col}" stroke-width="2.5"/>`;
-    svg += `<text x="${x + 11}" y="${y + 3}" fill="#93a6ce" font-size="9">T${n.tick}</text>`;
+    svg += `<circle cx="${x}" cy="${y}" r="8" fill="#070b18" stroke="${shardColors[n.shard_id] || "#38bdf8"}" stroke-width="2.5"/>`;
+    svg += `<text x="${x + 11}" y="${y + 3}" fill="#98abd4" font-size="9">R${n.tick}</text>`;
   });
   document.getElementById("dag-svg").innerHTML = svg;
 }
@@ -416,7 +412,7 @@ function renderDagSvg(dag) {
 function renderLedger() {
   const dag = state.dag || {};
   renderDagSvg(dag);
-  document.getElementById("dag-status-txt").textContent = `${dag.message || "DAG ready"} • ${dag.total_shards || 0} shards • ${dag.total_nodes || 0} vertices • ${dag.total_edges || 0} edges`;
+  document.getElementById("dag-status-txt").textContent = `${dag.message || "DAG ready"} • ${dag.total_shards || 0} shards • ${dag.total_nodes || 0} nodes • ${dag.total_edges || 0} edges`;
   document.getElementById("block-root-pill").textContent = dag.latest_block_root ? `Block Root: ${dag.latest_block_root.slice(0, 16)}...` : "Genesis";
   document.getElementById("dag-shards-grid").innerHTML = (dag.shards || []).map(sh => `
     <div style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px">
@@ -426,17 +422,17 @@ function renderLedger() {
       </div>
       <div class="small-sub">Last: <code>${esc(sh.last_event)}</code></div>
       <div class="small-sub" style="color:var(--green)"><code>${esc((sh.head_hash || "").slice(0, 22))}...</code></div>
-    </div>`).join("") || `<p class="small-sub">No shard state commits yet.</p>`;
+    </div>`).join("");
 
   document.getElementById("blocks-tbody").innerHTML = (dag.state_blocks || []).map(b => `
     <tr>
-      <td>T${b.tick}</td>
+      <td>R${b.tick}</td>
       <td><code style="color:var(--green)">${esc((b.block_root || "").slice(0, 20))}...</code></td>
       <td><code>${esc((b.consensus_root || "").slice(0, 20))}...</code></td>
-      <td>${b.dag_nodes} nodes / ${b.dag_edges} edges</td>
-      <td><span class="pill p-cascade">${b.finalized_certs} Quorum ✓</span></td>
-      <td><span class="pill ${b.hooks_passed ? "p-cascade" : "p-schism"}">${b.hooks_passed ? "PASSED" : "FAILED"}</span></td>
-    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">No genesis state blocks committed yet.</td></tr>`;
+      <td>${b.dag_nodes} / ${b.dag_edges}</td>
+      <td><span class="pill p-viral">${b.finalized_certs} Quorum ✓</span></td>
+      <td><span class="pill ${b.hooks_passed ? "p-viral" : "p-debate"}">${b.hooks_passed ? "PASSED" : "FAILED"}</span></td>
+    </tr>`).join("");
 
   const q = (document.getElementById("ledger-search").value || "").trim().toLowerCase();
   const evs = (state.ledger?.recent_events || []).filter(e =>
@@ -445,7 +441,7 @@ function renderLedger() {
   document.getElementById("ledger-tbody").innerHTML = evs.map(e => `
     <tr>
       <td>#${e.seq}</td>
-      <td>T${e.tick}</td>
+      <td>R${e.tick}</td>
       <td><span class="pill p-rising">${esc(e.event_type)}</span></td>
       <td><code>${esc(e.actor_id)}</code></td>
       <td><code>${esc(e.target_id)}</code></td>
@@ -454,40 +450,37 @@ function renderLedger() {
     </tr>`).join("");
 }
 
-const PRESETS = [
-  "Orbital solar compute swarm discovers zero-cost memetic consensus",
-  "Audit warns AI benchmark cascade suffers critical overfitting collapse",
-  "Underground synthetic artists fork decentralized reality universe protocol",
-  "Quantum biotech lab publishes autonomous cellular longevity ledger",
-];
-window.presetSim = () => {
-  document.getElementById("sim-input").value = PRESETS[Math.floor(Math.random() * PRESETS.length)];
-};
-
-let autoSimTimer = null;
-let pollTimer = null;
-
 function renderAll() {
   document.getElementById("kpi-tick").textContent = `#${state.tick || 0}`;
-  document.getElementById("kpi-events").textContent = `${state.ledger?.total_events || 0} ${state.ledger?.verified ? "✓" : "!"}`;
-  document.getElementById("kpi-artifacts").textContent = `${state.metrics?.total_artifacts || 0} (${state.metrics?.external_live_items || 0} live)`;
+  document.getElementById("kpi-artifacts").textContent = state.metrics?.total_artifacts || 0;
   document.getElementById("kpi-cascades").textContent = state.metrics?.emergent_cascades || 0;
-  document.getElementById("kpi-schisms").textContent = state.metrics?.polarized_schisms || 0;
-  document.getElementById("kpi-peak").textContent = state.metrics?.peak_virality || 0;
+  document.getElementById("kpi-remixes").textContent = state.metrics?.total_remixes || 0;
+  document.getElementById("kpi-events").textContent = `${state.ledger?.total_events || 0} ${state.ledger?.verified ? "✓" : "!"}`;
   document.getElementById("ledger-status-txt").textContent = `${state.ledger?.message || ""} • Updated ${(state.generated_at || "").slice(0, 19)}Z`;
-  renderStream();
+  renderAgentPulse();
+  renderSimpleFeed();
   renderPersonasAndGraph();
   renderTrends();
   renderLedger();
 }
 
+const PRESETS = [
+  "Open-source AI coding agents cut software bug rates in half",
+  "Report warns synthetic social bots are manufacturing fake viral trends",
+  "Scientists build tiny solar chip that powers autonomous micro-robots",
+  "Independent artists launch remix collective with zero corporate middlemen",
+];
+window.presetSim = () => {
+  document.getElementById("sim-input").value = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+};
+
 window.toggleAutoSim = () => {
   const btn = document.getElementById("btn-autosim");
   if (autoSimTimer) {
     clearInterval(autoSimTimer); autoSimTimer = null;
-    btn.textContent = "▶ Auto-Simulate";
+    btn.textContent = "▶ Watch Agents Auto-Run";
   } else {
-    btn.textContent = "⏸ Pause Loop";
+    btn.textContent = "⏸ Pause Auto-Run";
     presetSim(); runBrowserSimTick();
     autoSimTimer = setInterval(() => { presetSim(); runBrowserSimTick(); }, 3500);
   }
@@ -497,9 +490,9 @@ window.toggleLivePoll = () => {
   const btn = document.getElementById("btn-poll");
   if (pollTimer) {
     clearInterval(pollTimer); pollTimer = null;
-    btn.textContent = "Live Sync: OFF";
+    btn.textContent = "Auto-Refresh: OFF";
   } else {
-    btn.textContent = "Live Sync: 15s ✓";
+    btn.textContent = "Auto-Refresh: 15s ✓";
     pollTimer = setInterval(loadStateFromServer, 15000);
   }
 };
@@ -508,6 +501,7 @@ window.runBrowserSimTick = () => {
   const text = document.getElementById("sim-input").value.trim();
   if (!text) return;
   const toks = new Set(text.toLowerCase().match(/[a-z0-9]+/g) || []);
+  const friendlyMap = { "nova-7":"Nova", "kaelen-vex":"Kaelen", "lyra-remix":"Lyra", "orin-ledger":"Orin", "sable-drift":"Sable", "echo-pulse":"Echo" };
   const results = (state.personas || []).map(p => {
     const pToks = new Set((p.ideology_text || "").toLowerCase().match(/[a-z0-9]+/g) || []);
     let overlap = 0;
@@ -516,55 +510,52 @@ window.runBrowserSimTick = () => {
     const ske = p.biases?.skepticism || 0.3;
     const conf = p.biases?.confirmation || 0.5;
     const contra = p.biases?.contrarian || 0.0;
-    const res = sim * (1 + conf * 0.6) - (toks.has("hype") || toks.has("collapse") ? 0 : ske * 0.15) - contra * 0.08;
-    const vote = res >= 0.08 ? 1 : -1;
-    const act = res >= 0.14 ? "REMIX_SPAWNED" : "CRITICAL_ANALYSIS";
-    return { p, sim: sim.toFixed(2), res: res.toFixed(2), vote, act };
+    const res = sim * (1 + conf * 0.6) - (toks.has("warns") || toks.has("fake") ? 0 : ske * 0.14) - contra * 0.07;
+    const vote = res >= 0.06 ? 1 : -1;
+    const fname = friendlyMap[p.persona_id] || p.persona_id;
+    const say = vote > 0
+      ? `Backed "${text.slice(0, 48)}" — strong upside worth exploring further.`
+      : `Questioned "${text.slice(0, 48)}" — needs stronger proof before I buy the hype.`;
+    return { p, fname, vote, say, act: res >= 0.12 ? "Remixed" : (vote > 0 ? "Liked" : "Questioned") };
   });
   const ups = results.filter(r => r.vote > 0).length;
   const downs = results.length - ups;
-  const remixes = results.filter(r => r.act === "REMIX_SPAWNED").length;
-  const vir = Number(((ups * 2.2 - downs * 0.7 + remixes * 4.5) * 1.4).toFixed(2));
+  const remixes = results.filter(r => r.act === "Remixed").length;
   const nextTick = (state.tick || 0) + 1;
   state.tick = nextTick;
   state.metrics = state.metrics || {};
   state.metrics.total_artifacts = (state.metrics.total_artifacts || 0) + 1 + remixes;
   state.metrics.total_remixes = (state.metrics.total_remixes || 0) + remixes;
-  if (vir >= 11) state.metrics.emergent_cascades = (state.metrics.emergent_cascades || 0) + 1;
-  state.metrics.peak_virality = Math.max(state.metrics.peak_virality || 0, vir);
-  state.ledger = state.ledger || { verified: true, total_events: 0, recent_events: [] };
+  if (ups >= 4) state.metrics.emergent_cascades = (state.metrics.emergent_cascades || 0) + 1;
+  state.ledger = state.ledger || { verified: true, total_events: 0 };
   state.ledger.total_events += results.length + 2;
-  const fakeHash = Array.from(text + nextTick).reduce((a, c) => ((a * 31 + c.charCodeAt(0)) >>> 0).toString(16), "a7c").padEnd(20, "9");
-  (state.media = state.media || []).unshift({
-    id: `sb-${nextTick}`, tick: nextTick, title: text, text: `Interactive Browser Sandbox evaluation at Tick #${nextTick}`,
-    author_id: "live-observer", source_stream: "browser-sandbox", depth: 0, concepts: ["ai_autonomy"],
-    embedding_preview: Array.from({ length: 16 }, (_, i) => Number((((i * 7 + ups) % 9 - 4) / 10).toFixed(2))),
-    upvotes: ups, downvotes: downs, remix_ids: Array.from({ length: remixes }, (_, i) => `rx-${i}`),
-    virality_score: vir, trend_state: vir >= 11 ? "EMERGENT_CASCADE" : "RISING_SIGNAL",
-    analyses: results.slice(0, 2).map(r => ({ handle: r.p.handle, vote: r.vote, summary: `cos=${r.sim}, resonance=${r.res} -> ${r.act}` })),
+
+  (state.simple_feed = state.simple_feed || []).unshift({
+    id: `sb-${nextTick}`, tick: nextTick, title: text, summary: `Live reaction by Maya's 6 agents during Round #${nextTick}.`,
+    source_label: "Your Test Topic", plain_status: ups >= 4 ? "Going Viral" : (downs >= 3 ? "Debated" : "Gaining Interest"),
+    likes: ups, skeptics: downs, remixes,
+    reactions: results.slice(0, 4).map(r => ({ agent: r.fname, stance: r.vote > 0 ? "Liked" : "Questioned", say: r.say })),
   });
-  (state.dag = state.dag || { verified: true, shards: [], recent_nodes: [], state_blocks: [] });
-  (state.dag.shards || []).forEach(sh => { sh.height += 1; sh.last_event = `T${nextTick}_SYNC`; });
-  state.dag.total_nodes = (state.dag.total_nodes || 0) + (state.dag.shards || []).length;
-  state.dag.total_edges = (state.dag.total_edges || 0) + (state.dag.shards || []).length * 2;
-  state.dag.latest_block_root = fakeHash;
-  (state.dag.state_blocks = state.dag.state_blocks || []).unshift({
-    tick: nextTick, block_root: fakeHash, consensus_root: fakeHash.split("").reverse().join(""),
-    dag_nodes: state.dag.total_nodes, dag_edges: state.dag.total_edges, finalized_certs: results.length + 1, hooks_passed: true,
+  (state.agent_pulse || []).forEach((ap, idx) => {
+    const r = results[idx];
+    if (r) {
+      ap.latest_thought = r.say;
+      if (r.vote > 0) ap.ups += 1; else ap.downs += 1;
+    }
   });
   renderAll();
   document.getElementById("sim-result").innerHTML = `
     <div style="padding:10px;background:var(--bg);border:1px solid var(--cyan);border-radius:10px">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-        <strong>Sandbox Tick #${nextTick}: "${esc(text)}"</strong>
-        <span class="pill p-cascade">Virality ${vir} • +${ups} / -${downs} • ${remixes} Remixes • Block Root ${esc(fakeHash.slice(0, 12))}...</span>
+        <strong>Round #${nextTick} Verdict: "${esc(text)}"</strong>
+        <span class="pill p-viral">👍 ${ups} Backed • ❓ ${downs} Questioned • 🔀 ${remixes} Remixed</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">
         ${results.map(r => `
-          <div style="padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:0.76rem">
-            <strong style="color:${esc(r.p.color)}">${esc(r.p.handle)}</strong>
-            <span class="pill ${r.vote > 0 ? "p-cascade" : "p-schism"}">${r.vote > 0 ? "+1" : "-1"} ${esc(r.act)}</span>
-            <div class="small-sub">cos=${r.sim} • resonance=${r.res}</div>
+          <div style="padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:0.78rem">
+            <strong style="color:${esc(r.p.color)}">${esc(r.fname)}</strong>
+            <span class="pill ${r.vote > 0 ? "p-viral" : "p-amber"}">${esc(r.act)}</span>
+            <div class="small-sub">${esc(r.say)}</div>
           </div>`).join("")}
       </div>
     </div>`;
