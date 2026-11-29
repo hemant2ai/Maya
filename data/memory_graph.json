@@ -13,7 +13,9 @@
       "m-t9-if-you-want-failover-to-work",
       "m-t10-attack-policy-selection-can-",
       "m-t11-microplastics-in-household-d",
-      "m-t12-nearly-2b-credentials-expose"
+      "m-t12-nearly-2b-credentials-expose",
+      "m-t13-google-antigravity-acp-using",
+      "m-t14-diverse-alternative-reasonin"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -23,18 +25,20 @@
       "hn:madflojo": 0.45,
       "arxiv:Charlie Griffin": 0.56,
       "hn:randycupertino": 0.45,
-      "hn:basilgohar": 0.56
+      "hn:basilgohar": 0.56,
+      "hn:bloopernova": 0.56,
+      "arxiv:Lukas Aichberger": 0.56
     },
     "concept_hits": {
       "decentralization": 3,
-      "ai_autonomy": 8,
+      "ai_autonomy": 9,
       "hardware_infra": 2,
       "science_space": 3,
       "culture_memetics": 3,
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 3
+      "general_discourse": 4
     }
   },
   "kaelen-vex": {
@@ -52,7 +56,9 @@
       "m-t9-if-you-want-failover-to-work",
       "m-t10-attack-policy-selection-can-",
       "m-t11-microplastics-in-household-d",
-      "m-t12-nearly-2b-credentials-expose"
+      "m-t12-nearly-2b-credentials-expose",
+      "m-t13-google-antigravity-acp-using",
+      "m-t14-diverse-alternative-reasonin"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -63,18 +69,20 @@
       "hn:madflojo": 0.56,
       "arxiv:Charlie Griffin": 0.45,
       "hn:randycupertino": 0.56,
-      "hn:basilgohar": 0.45
+      "hn:basilgohar": 0.45,
+      "hn:bloopernova": 0.56,
+      "arxiv:Lukas Aichberger": 0.45
     },
     "concept_hits": {
       "decentralization": 4,
-      "ai_autonomy": 9,
+      "ai_autonomy": 10,
       "hardware_infra": 2,
       "science_space": 3,
       "culture_memetics": 4,
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 3
+      "general_discourse": 4
     }
   },
   "lyra-remix": {
@@ -91,7 +99,9 @@
       "m-t9-if-you-want-failover-to-work",
       "m-t10-attack-policy-selection-can-",
       "m-t11-microplastics-in-household-d",
-      "m-t12-nearly-2b-credentials-expose"
+      "m-t12-nearly-2b-credentials-expose",
+      "m-t13-google-antigravity-acp-using",
+      "m-t14-diverse-alternative-reasonin"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -101,18 +111,20 @@
       "hn:madflojo": 0.56,
       "arxiv:Charlie Griffin": 0.56,
       "hn:randycupertino": 0.56,
-      "hn:basilgohar": 0.56
+      "hn:basilgohar": 0.56,
+      "hn:bloopernova": 0.56,
+      "arxiv:Lukas Aichberger": 0.56
     },
     "concept_hits": {
       "decentralization": 3,
-      "ai_autonomy": 8,
+      "ai_autonomy": 9,
       "hardware_infra": 2,
       "science_space": 3,
       "culture_memetics": 3,
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 3
+      "general_discourse": 4
     }
   },
   "orin-ledger": {
@@ -130,7 +142,9 @@
       "m-t9-if-you-want-failover-to-work",
       "m-t10-attack-policy-selection-can-",
       "m-t11-microplastics-in-household-d",
-      "m-t12-nearly-2b-credentials-expose"
+      "m-t12-nearly-2b-credentials-expose",
+      "m-t13-google-antigravity-acp-using",
+      "m-t14-diverse-alternative-reasonin"
     ],
     "trust": {
       "seed-stream": 0.75,
@@ -141,18 +155,20 @@
       "hn:madflojo": 0.45,
       "arxiv:Charlie Griffin": 0.56,
       "hn:randycupertino": 0.56,
-      "hn:basilgohar": 0.56
+      "hn:basilgohar": 0.56,
+      "hn:bloopernova": 0.56,
+      "arxiv:Lukas Aichberger": 0.45
     },
     "concept_hits": {
       "decentralization": 4,
-      "ai_autonomy": 9,
+      "ai_autonomy": 10,
       "hardware_infra": 2,
       "science_space": 3,
       "culture_memetics": 4,
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 3
+      "general_discourse": 4
     }
   },
   "sable-drift": {
@@ -170,7 +186,9 @@
       "m-t9-if-you-want-failover-to-work",
       "m-t10-attack-policy-selection-can-",
       "m-t11-microplastics-in-household-d",
-      "m-t12-nearly-2b-credentials-expose"
+      "m-t12-nearly-2b-credentials-expose",
+      "m-t13-google-antigravity-acp-using",
+      "m-t14-diverse-alternative-reasonin"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -181,18 +199,20 @@
       "hn:madflojo": 0.56,
       "arxiv:Charlie Griffin": 0.45,
       "hn:randycupertino": 0.45,
-      "hn:basilgohar": 0.45
+      "hn:basilgohar": 0.45,
+      "hn:bloopernova": 0.56,
+      "arxiv:Lukas Aichberger": 0.45
     },
     "concept_hits": {
       "decentralization": 4,
-      "ai_autonomy": 9,
+      "ai_autonomy": 10,
       "hardware_infra": 2,
       "science_space": 3,
       "culture_memetics": 4,
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 3
+      "general_discourse": 4
     }
   },
   "echo-pulse": {
@@ -210,7 +230,9 @@
       "m-t9-if-you-want-failover-to-work",
       "m-t10-attack-policy-selection-can-",
       "m-t11-microplastics-in-household-d",
-      "m-t12-nearly-2b-credentials-expose"
+      "m-t12-nearly-2b-credentials-expose",
+      "m-t13-google-antigravity-acp-using",
+      "m-t14-diverse-alternative-reasonin"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -221,18 +243,20 @@
       "hn:madflojo": 0.56,
       "arxiv:Charlie Griffin": 0.56,
       "hn:randycupertino": 0.56,
-      "hn:basilgohar": 0.56
+      "hn:basilgohar": 0.56,
+      "hn:bloopernova": 0.45,
+      "arxiv:Lukas Aichberger": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
-      "ai_autonomy": 9,
+      "ai_autonomy": 10,
       "hardware_infra": 2,
       "science_space": 3,
       "culture_memetics": 4,
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 3
+      "general_discourse": 4
     }
   }
 }

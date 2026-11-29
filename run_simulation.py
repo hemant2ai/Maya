@@ -9,6 +9,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from universe.consensus import verify_block_chain
+from universe.dag_ledger import verify_dag
 from universe.engine import run_tick
 from universe.ledger import verify_ledger
 from universe.streams import poll_realtime_streams
@@ -33,9 +35,11 @@ def update_readme_snapshot(state: dict[str, Any], readme_path: Path = README_PAT
         return
     m = state.get("metrics") or {}
     led = state.get("ledger") or {}
+    dag = state.get("dag") or {}
     stats_md = (
         f"- **Current Simulation Tick:** `#{state.get('tick', 0)}` (`{state.get('generated_at', '')}`)\n"
-        f"- **Ledger Chain Integrity:** `{'VERIFIED ✓' if led.get('verified') else 'BROKEN'}` (`{led.get('total_events', 0)}` SHA-256 hash-chained events)\n"
+        f"- **Ledger & Sharded DAG Integrity:** `{'VERIFIED ✓' if (led.get('verified') and dag.get('verified')) else 'BROKEN'}` (`{led.get('total_events', 0)}` linear events • `{dag.get('total_shards', 0)}` DAG shards • `{dag.get('total_nodes', 0)}` DAG vertices • `{dag.get('total_edges', 0)}` cross-shard edges)\n"
+        f"- **Latest Genesis-Anchored Block Root:** `{(dag.get('latest_block_root') or '')[:24]}...` (`{dag.get('finalized_count', 0)}` quorum-finalized certificates)\n"
         f"- **Emergent Virality Telemetry:** `{m.get('total_artifacts', 0)}` artifacts (`{m.get('external_live_items', 0)}` live external stream items • `{m.get('total_remixes', 0)}` remixes) • "
         f"`{m.get('emergent_cascades', 0)}` emergent cascades • `{m.get('polarized_schisms', 0)}` polarized schisms • Peak Virality `{m.get('peak_virality', 0)}`"
     )
@@ -83,8 +87,12 @@ def main() -> int:
 
     if args.verify_ledger:
         ok, count, msg = verify_ledger(DATA_DIR / "ledger.jsonl")
+        dag_ok, dag_meta = verify_dag(DATA_DIR / "dag_shards")
+        blk_ok, blk_cnt, blk_msg = verify_block_chain(DATA_DIR / "consensus_blocks.json")
         print(f"Ledger check: ok={ok} | events={count} | {msg}")
-        return 0 if ok else 1
+        print(f"DAG shards check: ok={dag_ok} | {dag_meta}")
+        print(f"Block anchor check: ok={blk_ok} | blocks={blk_cnt} | {blk_msg}")
+        return 0 if (ok and dag_ok and blk_ok) else 1
 
     state: dict[str, Any] = {}
     if args.continuous:

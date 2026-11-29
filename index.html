@@ -120,7 +120,7 @@
     <button class="tab-btn active" data-tab="stream">Emergent Stream &amp; Live Sandbox</button>
     <button class="tab-btn" data-tab="personas">Persona Minds &amp; Memory Graph</button>
     <button class="tab-btn" data-tab="trends">Virality Leaderboard &amp; Concepts</button>
-    <button class="tab-btn" data-tab="ledger">Immutable SHA-256 Ledger</button>
+    <button class="tab-btn" data-tab="ledger">Sharded DAG, Quorum &amp; Ledger</button>
     <button class="tab-btn" data-tab="guide">Architecture &amp; Tutorial</button>
   </nav>
 
@@ -185,8 +185,24 @@
     </div>
   </section>
 
-  <!-- TAB 4: SHA-256 STATE LEDGER -->
+  <!-- TAB 4: SHARDED DAG, QUORUM CONSENSUS & SHA-256 STATE LEDGER -->
   <section id="tab-ledger" class="panel">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <div>
+          <h2 style="margin:0">Sharded DAG &amp; Cross-Shard Validator Quorum</h2>
+          <span class="small-sub" id="dag-status-txt">Verifying concurrent shards, 2/3 validator quorum &amp; genesis state roots...</span>
+        </div>
+        <span class="pill p-cascade" id="block-root-pill">Block Root: —</span>
+      </div>
+      <div class="cards-grid" id="dag-shards-grid" style="margin-bottom:12px"></div>
+      <div class="table-wrap" style="margin-bottom:12px">
+        <table>
+          <thead><tr><th>Tick</th><th>Block Root (Genesis-Anchored)</th><th>Consensus Root</th><th>DAG Nodes / Edges</th><th>Quorum Finalized</th><th>Hooks</th></tr></thead>
+          <tbody id="blocks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
     <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <div>
         <h2 style="margin:0">Cryptographic State Ledger (<code>data/ledger.jsonl</code>)</h2>
@@ -357,6 +373,29 @@ function renderTrends() {
 }
 
 function renderLedger() {
+  const dag = state.dag || {};
+  document.getElementById("dag-status-txt").textContent = `${dag.message || "DAG ready"} • ${dag.total_shards || 0} shards • ${dag.total_nodes || 0} vertices • ${dag.total_edges || 0} edges`;
+  document.getElementById("block-root-pill").textContent = dag.latest_block_root ? `Block Root: ${dag.latest_block_root.slice(0, 16)}...` : "Genesis";
+  document.getElementById("dag-shards-grid").innerHTML = (dag.shards || []).map(sh => `
+    <div style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>${esc(sh.shard_id)}</strong>
+        <span class="pill p-rising">Height ${sh.height}</span>
+      </div>
+      <div class="small-sub">Last: <code>${esc(sh.last_event)}</code></div>
+      <div class="small-sub" style="color:var(--green)"><code>${esc((sh.head_hash || "").slice(0, 22))}...</code></div>
+    </div>`).join("") || `<p class="small-sub">No shard state commits yet.</p>`;
+
+  document.getElementById("blocks-tbody").innerHTML = (dag.state_blocks || []).map(b => `
+    <tr>
+      <td>T${b.tick}</td>
+      <td><code style="color:var(--green)">${esc((b.block_root || "").slice(0, 20))}...</code></td>
+      <td><code>${esc((b.consensus_root || "").slice(0, 20))}...</code></td>
+      <td>${b.dag_nodes} nodes / ${b.dag_edges} edges</td>
+      <td><span class="pill p-cascade">${b.finalized_certs} Quorum ✓</span></td>
+      <td><span class="pill ${b.hooks_passed ? "p-cascade" : "p-schism"}">${b.hooks_passed ? "PASSED" : "FAILED"}</span></td>
+    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">No genesis state blocks committed yet.</td></tr>`;
+
   const q = (document.getElementById("ledger-search").value || "").trim().toLowerCase();
   const evs = (state.ledger?.recent_events || []).filter(e =>
     !q || `${e.tick} ${e.event_type} ${e.actor_id} ${e.target_id} ${JSON.stringify(e.data)}`.toLowerCase().includes(q)

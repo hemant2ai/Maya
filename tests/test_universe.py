@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from universe import embeddings, engine, ledger, personas, streams
+from universe import consensus, dag_ledger, embeddings, engine, ledger, personas, streams
 
 
 class TestUniverseWithinUniverse(unittest.TestCase):
@@ -102,6 +102,52 @@ class TestUniverseWithinUniverse(unittest.TestCase):
             self.assertEqual(s1["metrics"]["external_live_items"], 1)
             self.assertEqual(s2["metrics"]["external_live_items"], 2)
             self.assertTrue(s2["ledger"]["verified"])
+            self.assertTrue(s2["dag"]["verified"])
+            self.assertTrue(s2["dag"]["latest_block_root"])
+
+    def test_sharded_dag_consensus_quorum_and_block_validation_hooks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ddir = Path(tmp)
+            dag_dir = ddir / "dag_shards"
+            ledger_path = ddir / "ledger.jsonl"
+            blocks_path = ddir / "consensus_blocks.json"
+
+            # Concurrent shards with cross-shard parent edges
+            g1 = dag_ledger.append_dag_node(
+                dag_dir, shard_id="global-stream", tick=1, event_type="MEDIA_INGESTED", actor_id="seed", target_id="m1", data={"title": "Shard test"}
+            )
+            p1 = dag_ledger.append_dag_node(
+                dag_dir, shard_id="nova-7", tick=1, event_type="REMIX_SPAWNED", actor_id="nova-7", target_id="m1",
+                cross_parents=[g1["node_hash"]], data={"vote": 1, "resonance": 0.65}
+            )
+            p2 = dag_ledger.append_dag_node(
+                dag_dir, shard_id="kaelen-vex", tick=1, event_type="CRITICAL_ANALYSIS", actor_id="kaelen-vex", target_id="m1",
+                cross_parents=[g1["node_hash"]], data={"vote": -1, "resonance": -0.1}
+            )
+
+            dag_ok, dag_meta = dag_ledger.verify_dag(dag_dir)
+            self.assertTrue(dag_ok)
+            self.assertEqual(dag_meta["total_shards"], 3)
+            self.assertEqual(dag_meta["total_nodes"], 3)
+
+            validators = [p.persona_id for p in personas.DEFAULT_PERSONAS]
+            known = {g1["node_hash"]}
+            qres = consensus.run_cross_shard_consensus([p1, p2], validators, known)
+            self.assertEqual(qres["finalized_count"], 2)
+
+            # Tampered / out-of-bounds vertex must fail zero-trust quorum
+            forged = {**p1, "data": {"vote": 99, "resonance": 4.2}}
+            bad_q = consensus.run_cross_shard_consensus([forged], validators, set(known))
+            self.assertEqual(bad_q["finalized_count"], 0)
+
+            ledger.append_event(ledger_path, tick=1, event_type="MEDIA_INGESTED", actor_id="seed", target_id="m1", data={"title": "Shard test"})
+            blk = consensus.validate_and_anchor_block(
+                tick=1, dag_dir=dag_dir, ledger_path=ledger_path, blocks_path=blocks_path, consensus_res=qres
+            )
+            self.assertTrue(blk["hooks_passed"])
+            blk_ok, blk_cnt, _ = consensus.verify_block_chain(blocks_path)
+            self.assertTrue(blk_ok)
+            self.assertEqual(blk_cnt, 1)
 
 
 if __name__ == "__main__":

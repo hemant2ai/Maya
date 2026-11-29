@@ -5,10 +5,13 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .consensus import run_cross_shard_consensus, validate_and_anchor_block
+from .dag_ledger import append_dag_node, get_shard_tips, read_all_shards, verify_dag
 from .embeddings import blend_vectors, dominant_concepts, embed_text_auto
 from .ledger import append_event, read_ledger, verify_ledger
 from .personas import (
@@ -176,9 +179,29 @@ def _build_public_state(
     personas: list[PersonaProfile],
     memory_graph: dict[str, Any],
     ledger_path: Path,
+    dag_dir: Path,
+    blocks_path: Path,
+    consensus_res: dict[str, Any],
 ) -> dict[str, Any]:
     chain_ok, total_events, chain_msg = verify_ledger(ledger_path)
     ledger_events = read_ledger(ledger_path)
+    dag_ok, dag_meta = verify_dag(dag_dir)
+    all_shards = read_all_shards(dag_dir)
+    shard_summaries = [
+        {
+            "shard_id": sid,
+            "height": len(nodes),
+            "head_hash": nodes[-1]["node_hash"] if nodes else "",
+            "last_event": nodes[-1]["event_type"] if nodes else "",
+        }
+        for sid, nodes in sorted(all_shards.items())
+    ]
+    recent_dag_nodes = sorted(
+        [n for nodes in all_shards.values() for n in nodes],
+        key=lambda x: (x["tick"], x["shard_seq"]),
+        reverse=True,
+    )[:36]
+    blocks = _load_json(blocks_path, [])
 
     concept_counts = Counter()
     for m in media_list:
@@ -243,6 +266,20 @@ def _build_public_state(
             "message": chain_msg,
             "recent_events": ledger_events[-40:][::-1],
         },
+        "dag": {
+            "verified": dag_ok,
+            "total_shards": dag_meta.get("total_shards", len(shard_summaries)),
+            "total_nodes": dag_meta.get("total_nodes", 0),
+            "total_edges": dag_meta.get("total_edges", 0),
+            "message": dag_meta.get("message", ""),
+            "consensus_root": consensus_res.get("consensus_root", ""),
+            "finalized_count": consensus_res.get("finalized_count", 0),
+            "latest_block_root": blocks[-1]["block_root"] if blocks else "",
+            "shards": shard_summaries,
+            "recent_nodes": recent_dag_nodes,
+            "certificates": consensus_res.get("certificates", [])[:15],
+            "state_blocks": blocks[-15:][::-1],
+        },
         "metrics": {
             "total_artifacts": len(media_list),
             "external_live_items": sum(1 for m in media_list if m.get("external_key")),
@@ -271,12 +308,15 @@ def run_tick(
     """Execute one autonomous ecosystem tick across live streams/seeds, embeddings, personas & ledger."""
     data_dir.mkdir(parents=True, exist_ok=True)
     ledger_path = data_dir / "ledger.jsonl"
+    dag_dir = data_dir / "dag_shards"
+    blocks_path = data_dir / "consensus_blocks.json"
     memory_path = data_dir / "memory_graph.json"
     media_store_path = data_dir / "media_store.json"
     state_path = data_dir / "universe_state.json"
 
     active_personas = personas or DEFAULT_PERSONAS
     personas_by_id = {p.persona_id: p for p in active_personas}
+    validator_ids = [p.persona_id for p in active_personas]
 
     prev_state = _load_json(state_path, {})
     tick = int(prev_state.get("tick") or 0) + 1
@@ -284,6 +324,10 @@ def run_tick(
     media_list: list[dict[str, Any]] = _load_json(media_store_path, [])
     media_by_id: dict[str, dict[str, Any]] = {m["id"]: m for m in media_list}
     seen_external = {str(m.get("external_key") or "") for m in media_list if m.get("external_key")}
+
+    pre_tips = get_shard_tips(dag_dir)
+    all_existing_shards = read_all_shards(dag_dir)
+    known_hashes: set[str] = {str(n["node_hash"]) for nodes in all_existing_shards.values() for n in nodes}
 
     # 1. Determine incoming stimulus (user injection -> live external streams -> seeds/autonomous synthesis)
     stim: dict[str, str] | None = None
@@ -328,6 +372,22 @@ def run_tick(
     media_list.append(root_media)
     media_by_id[root_id] = root_media
 
+    root_dag_node = append_dag_node(
+        dag_dir,
+        shard_id="global-stream",
+        tick=tick,
+        event_type="MEDIA_INGESTED",
+        actor_id=stim["author_id"],
+        target_id=root_id,
+        cross_parents=[h for sid, h in sorted(pre_tips.items()) if sid != "global-stream"][:2],
+        data={
+            "title": root_media["title"],
+            "concepts": root_media["concepts"],
+            "source_stream": root_media["source_stream"],
+        },
+    )
+    known_hashes.add(root_dag_node["node_hash"])
+
     append_event(
         ledger_path,
         tick=tick,
@@ -339,10 +399,11 @@ def run_tick(
             "concepts": root_media["concepts"],
             "source_stream": root_media["source_stream"],
             "external_key": root_media["external_key"],
+            "dag_node": root_dag_node["node_hash"],
         },
     )
 
-    # 2. Pick up to 3 artifacts with unevaluated personas (always includes the newly ingested item)
+    # 2. Pick up to 3 artifacts with unevaluated personas (always includes newly ingested item)
     targets = [root_media]
     backlog = [
         m for m in sorted(media_list, key=lambda x: (x["virality_score"], x["tick"]), reverse=True)
@@ -350,14 +411,53 @@ def run_tick(
     ]
     targets.extend(backlog[:2])
 
-    new_remixes: list[dict[str, Any]] = []
-    for target in targets:
-        evaluated_set = set(target.get("evaluated_by") or [])
-        for persona in active_personas:
+    # Pre-seed per-persona memory buckets so concurrent shard threads operate independently
+    for p in active_personas:
+        memory_graph.setdefault(p.persona_id, {"seen_ids": [], "trust": {}, "concept_hits": {}})
+
+    # Track target-to-source DAG node anchor when available
+    node_by_target: dict[str, str] = {root_id: root_dag_node["node_hash"]}
+    for nodes in all_existing_shards.values():
+        for n in nodes:
+            if n.get("target_id") and n.get("event_type") in ("MEDIA_INGESTED", "REMIX_SPAWNED"):
+                node_by_target[str(n["target_id"])] = str(n["node_hash"])
+
+    def _run_persona_shard(persona: PersonaProfile) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Execute all target evaluations & shard DAG commits concurrently for one persona."""
+        shard_mem = {persona.persona_id: memory_graph[persona.persona_id]}
+        actions: list[dict[str, Any]] = []
+        dag_vertices: list[dict[str, Any]] = []
+        for target in targets:
+            evaluated_set = set(target.get("evaluated_by") or [])
             if persona.persona_id in evaluated_set or target.get("author_id") == persona.persona_id:
                 continue
+            ev = evaluate_against_persona(persona, target, shard_mem)
+            anchor = node_by_target.get(target["id"], root_dag_node["node_hash"])
+            v = append_dag_node(
+                dag_dir,
+                shard_id=persona.persona_id,
+                tick=tick,
+                event_type=ev["action"] if ev["action"] != "VOTE_ONLY" else "VOTE_CAST",
+                actor_id=persona.persona_id,
+                target_id=target["id"],
+                cross_parents=[anchor],
+                data={"vote": ev["vote"], "resonance": ev["resonance"], "cosine_sim": ev["cosine_sim"]},
+            )
+            dag_vertices.append(v)
+            actions.append({"target_id": target["id"], "ev": ev, "dag_hash": v["node_hash"]})
+        return actions, dag_vertices
 
-            ev = evaluate_against_persona(persona, target, memory_graph)
+    proposed_vertices: list[dict[str, Any]] = [root_dag_node]
+    with ThreadPoolExecutor(max_workers=max(1, len(active_personas))) as pool:
+        shard_results = list(pool.map(_run_persona_shard, active_personas))
+
+    new_remixes: list[dict[str, Any]] = []
+    for persona, (actions, vertices) in zip(active_personas, shard_results):
+        proposed_vertices.extend(vertices)
+        for act in actions:
+            target = media_by_id[act["target_id"]]
+            ev = act["ev"]
+            evaluated_set = set(target.get("evaluated_by") or [])
             evaluated_set.add(persona.persona_id)
             target["evaluated_by"] = sorted(evaluated_set)
 
@@ -372,7 +472,7 @@ def run_tick(
                 event_type="VOTE_CAST",
                 actor_id=persona.persona_id,
                 target_id=target["id"],
-                data={"vote": ev["vote"], "resonance": ev["resonance"], "cosine_sim": ev["cosine_sim"]},
+                data={"vote": ev["vote"], "resonance": ev["resonance"], "dag_node": act["dag_hash"]},
             )
 
             if ev["action"] == "REMIX_SPAWNED" and len(new_remixes) < 3:
@@ -398,7 +498,7 @@ def run_tick(
                     event_type="REMIX_SPAWNED",
                     actor_id=persona.persona_id,
                     target_id=child_id,
-                    data={"parent_id": target["id"], "title": r_title, "depth": child["depth"]},
+                    data={"parent_id": target["id"], "title": r_title, "depth": child["depth"], "dag_node": act["dag_hash"]},
                 )
             elif ev["action"] == "CRITICAL_ANALYSIS":
                 crit = synthesize_critique(persona, target, ev)
@@ -419,9 +519,10 @@ def run_tick(
                     event_type="CRITICAL_ANALYSIS",
                     actor_id=persona.persona_id,
                     target_id=target["id"],
-                    data={"resonance": ev["resonance"], "summary": crit[:160]},
+                    data={"resonance": ev["resonance"], "summary": crit[:160], "dag_node": act["dag_hash"]},
                 )
 
+    for target in targets:
         _update_virality_metrics(target, personas_by_id)
         if target["trend_state"] in ("EMERGENT_CASCADE", "POLARIZED_SCHISM") and not target.get("trend_announced"):
             target["trend_announced"] = True
@@ -442,6 +543,28 @@ def run_tick(
         media_list.append(rx)
         _update_virality_metrics(rx, personas_by_id)
 
+    # 3. Cross-Shard Validator Quorum Consensus & State-Root Block Validation Hooks
+    consensus_res = run_cross_shard_consensus(proposed_vertices, validator_ids, known_hashes)
+    append_event(
+        ledger_path,
+        tick=tick,
+        event_type="STATE_ROOT_ANCHORED",
+        actor_id="validator-quorum",
+        target_id=f"tick-{tick}",
+        data={
+            "consensus_root": consensus_res["consensus_root"],
+            "finalized_certs": consensus_res["finalized_count"],
+            "total_proposed": consensus_res["total_proposed"],
+        },
+    )
+    validate_and_anchor_block(
+        tick=tick,
+        dag_dir=dag_dir,
+        ledger_path=ledger_path,
+        blocks_path=blocks_path,
+        consensus_res=consensus_res,
+    )
+
     _write_json(memory_path, memory_graph)
     _write_json(media_store_path, media_list)
     public_state = _build_public_state(
@@ -450,6 +573,9 @@ def run_tick(
         personas=active_personas,
         memory_graph=memory_graph,
         ledger_path=ledger_path,
+        dag_dir=dag_dir,
+        blocks_path=blocks_path,
+        consensus_res=consensus_res,
     )
     _write_json(state_path, public_state)
     return public_state
