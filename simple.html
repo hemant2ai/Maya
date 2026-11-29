@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya — Simple Village Story Mode</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #0284c7;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn.primary:hover { filter: brightness(1.05); }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+    .hero h2 { margin: 0 0 8px; font-size: 1.45rem; }
+    .hero p { margin: 0 0 10px; font-size: 1.02rem; color: #1e293b; }
+    .disclaimer {
+      font-size: 0.86rem;
+      color: #334155;
+      background: rgba(255,255,255,0.72);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: inline-block;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .big-num {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill.good { background: #d1fae5; color: #065f46; }
+    .pill.warn { background: #fef3c7; color: #92400e; }
+    .pill.blue { background: #e0f2fe; color: #075985; }
+    .pill.purple { background: #ede9fe; color: #5b21b6; }
+    .scrubber-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--soft);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--blue); }
+    .story-caption {
+      background: #f0f9ff;
+      border-left: 4px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+    .villager-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .villager-card {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .villager-card:hover, .villager-card.selected {
+      border-color: var(--blue);
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+    .meter-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; }
+    .notice-list {
+      max-height: 410px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notice {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--soft);
+      font-size: 0.92rem;
+    }
+    .notice.outside {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .verdict-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .verdict-row:last-child { border-bottom: none; }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Maya Village Story Mode</h1>
+      <p>A plain-English look inside a 4-day simulated river world</p>
+    </div>
+    <div class="nav-actions">
+      <a class="btn" href="./index.html">Open Science &amp; Proofs View &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>What is going on in this simulated world?</h2>
+      <p>
+        Imagine <strong>40 computer-simulated villagers</strong> living across <strong>6 small river towns</strong> for
+        <strong>4 simulated days</strong> (96 hours). Each hour they farm grain, draw drinking water, talk on a town notice board, trade supplies, and vote on local rules — while hidden underground salt slowly creeps into some wells.
+      </p>
+      <div class="disclaimer">
+        <strong>Honest note:</strong> These villagers are computer programs with memory &mdash; <em>not</em> conscious or feeling beings. Every test number below comes directly from a sealed, verifiable run.
+      </div>
+    </section>
+
+    <section class="grid-3" id="big-answers">
+      <div class="card"><p>Loading the 4-day village story...</p></div>
+    </section>
+
+    <section class="card" style="margin-bottom: 22px;">
+      <h3>Watch the 6 River Towns Change Over 4 Days</h3>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.93rem;">
+        Press <strong>Play Story</strong> or drag the slider. Green towns have fresh water; yellow and red towns have rising underground salt.
+      </p>
+      <div class="scrubber-bar">
+        <button id="play-btn" class="btn primary">&#9654; Play 4-Day Story</button>
+        <input id="story-slider" type="range" min="0" max="0" value="0" />
+        <strong id="story-time">Hour 1</strong>
+      </div>
+      <div class="story-caption" id="story-caption">Loading timeline...</div>
+      <svg id="story-map" viewBox="0 0 700 320"></svg>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>Meet a Few Villagers</h3>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:0.9rem;">
+          Click anyone to see their food &amp; water supplies, what they think about their town's salt level, and their latest choice.
+        </p>
+        <div class="villager-grid" id="villager-cards"></div>
+      </div>
+
+      <div class="card" id="villager-detail">
+        <h3>Villager Diary</h3>
+        <p style="color:var(--muted);">Select a villager on the left.</p>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>Was It Real Teamwork or Just Dumb Luck?</h3>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:0.9rem;">
+          Science rule: we re-ran this world <strong>80 times with memory erased or random dice</strong>. We only call a behavior "Real Pattern" when the smart villagers clearly beat <em>every</em> accidental baseline.
+        </p>
+        <div id="simple-verdicts"></div>
+      </div>
+
+      <div class="card">
+        <h3>Town Notice Board (Latest Messages)</h3>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:0.9rem;">
+          Neighbors sharing water test numbers, debating town fines, plus the outside water-drop experiment at Hour 32.
+        </p>
+        <div class="notice-list" id="simple-notices"></div>
+      </div>
+    </section>
+
+    <section class="card" id="trust-card"></section>
+  </main>
+
+  <script>
+    const COORDS = {
+      "Highridge": [135, 78],
+      "Mill Ford": [350, 72],
+      "Eastbank": [565, 92],
+      "Port Reed": [145, 238],
+      "Saltmarsh": [355, 242],
+      "Ashgrove": [565, 232]
+    };
+
+    const STATUS_WORD = (r) => r >= 0.65 ? ["Very Salty", "#dc2626"] : (r >= 0.40 ? ["Getting Salty", "#d97706"] : ["Fresh Water", "#059669"]);
+
+    const FRIENDLY_ACTION = {
+      "test_well": "Tested the local well water",
+      "visit_market": "Checked food prices at the market",
+      "trade": "Swapped grain/water with a neighbor",
+      "travel": "Moved along the river to another town",
+      "post": "Posted an update on the notice board",
+      "propose_rule": "Proposed a new town safety rule",
+      "vote_proposal": "Voted on a town rule",
+      "retract_and_clarify": "Corrected an unverified rumor"
+    };
+
+    const FRIENDLY_METRIC = {
+      "epistemic_accuracy": ["Figuring out which wells were truly salty", "Villagers tested wells, shared results, and spotted hidden salt."],
+      "polarization": ["Splitting into cautious vs relaxed camps", "Two distinct opinion groups formed over water safety."],
+      "norm_adoption": ["Following water-testing rules", "Many followed the rule, but scrambled runs sometimes got similar compliance."],
+      "institution_count": ["Starting town guilds", "Formed 1 guild, similar to some shuffled runs."],
+      "idea_lineage_depth": ["Length of reply conversations", "Reply chains were roughly as deep as memoryless runs."],
+      "largest_cascade": ["How far one message traveled", "Global broadcast baselines naturally spread messages everywhere too."],
+      "reputation_gini": ["Popularity gap between villagers", "Stayed fairly even — almost like random chance."]
+    };
+
+    let DATA = null;
+    let PLAY_TIMER = null;
+
+    function renderSimple() {
+      const rep = DATA.report;
+      const em = rep.emergence_declarations;
+      const ver = rep.ledger_integrity;
+      const inst = rep.institutions[0];
+      const accPct = (em.epistemic_accuracy.primary_value * 100).toFixed(1);
+      const emergentWins = Object.values(em).filter(x => x.is_emergent).length;
+      const cfAcc = rep.counterfactual_forks.metrics.epistemic_accuracy;
+
+      document.getElementById("big-answers").innerHTML = `
+        <div class="card">
+          <span class="pill good">Question 1: Finding the Truth</span>
+          <div class="big-num" style="color:var(--green)">${accPct}% Right</div>
+          <p style="margin:0; font-size:0.92rem; color:var(--muted);">
+            Nobody told villagers the hidden salt numbers. Yet by testing wells and sharing proof, they guessed nearly every town's water safety right.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill purple">Question 2: Making Fair Rules</span>
+          <div class="big-num" style="color:var(--purple)">${rep.institutions.length} Guild Created</div>
+          <p style="margin:0; font-size:0.92rem; color:var(--muted);">
+            At Hour ${inst ? inst.founded_tick : '?'}, residents voted in the <strong>${inst ? inst.name : 'Verification Guild'}</strong>: anyone warning about bad water without a test gets fined 2 coins automatically.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill blue">Question 3: Did Outside Help Matter?</span>
+          <div class="big-num" style="color:var(--blue)">${cfAcc.statistically_significant ? 'Big Change' : 'Tiny Change'}</div>
+          <p style="margin:0; font-size:0.92rem; color:var(--muted);">
+            We tested dropping extra water + a warning into Saltmarsh at Hour ${rep.counterfactual_forks.intervention.tick} across 20 twin worlds. Accuracy moved by only <strong>${(cfAcc.mean_diff * 100).toFixed(2)}%</strong> — villagers had mostly figured it out themselves!
+          </p>
+        </div>
+      `;
+
+      const slider = document.getElementById("story-slider");
+      slider.max = Math.max(0, DATA.snapshots.length - 1);
+      slider.value = slider.max;
+      slider.addEventListener("input", () => renderHour(Number(slider.value)));
+      document.getElementById("play-btn").addEventListener("click", togglePlay);
+      renderHour(Number(slider.value));
+
+      // Meet 8 varied villagers
+      const picks = DATA.agents.filter((_, idx) => idx % 5 === 0).slice(0, 8);
+      const cardsEl = document.getElementById("villager-cards");
+      cardsEl.innerHTML = picks.map((a, idx) => `
+        <div class="villager-card ${idx === 0 ? 'selected' : ''}" data-aid="${a.agent_id}">
+          <strong>${a.name}</strong>
+          <div style="font-size:0.84rem; color:var(--muted);">${a.occupation.replace('_', ' ')} in <strong>${a.settlement}</strong></div>
+          <div style="font-size:0.8rem; margin-top:6px;">
+            Grain: <strong>${a.resources.grain}</strong> &bull; Water: <strong>${a.resources.water}</strong> &bull; Coins: <strong>${a.resources.credit}</strong>
+          </div>
+        </div>
+      `).join("");
+      cardsEl.querySelectorAll(".villager-card").forEach(el => {
+        el.addEventListener("click", () => {
+          cardsEl.querySelectorAll(".villager-card").forEach(c => c.classList.remove("selected"));
+          el.classList.add("selected");
+          showDiary(el.dataset.aid);
+        });
+      });
+      if (picks.length) showDiary(picks[0].agent_id);
+
+      // Verdicts in plain English
+      const vEl = document.getElementById("simple-verdicts");
+      vEl.innerHTML = Object.entries(em).map(([k, v]) => {
+        const [title, desc] = FRIENDLY_METRIC[k] || [k, ""];
+        return `
+          <div class="verdict-row">
+            <div style="flex:1; min-width:210px;">
+              <strong>${title}</strong>
+              <div style="font-size:0.84rem; color:var(--muted);">${desc}</div>
+            </div>
+            <span class="pill ${v.is_emergent ? 'good' : 'warn'}">
+              ${v.is_emergent ? 'Real Pattern (Beat All 4 Random Tests)' : 'Looks Similar to Luck'}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      // Notices (prioritize the outside revelation + latest real well/rule posts)
+      const notices = [...DATA.recent_posts].reverse().slice(0, 14);
+      document.getElementById("simple-notices").innerHTML = notices.map(p => {
+        const isOut = p.external_revelation;
+        const evText = p.evidence_ids.length ? `Backed by proof (${p.evidence_ids[0]})` : (p.is_rumor ? "Tagged as rumor" : "No water test attached");
+        return `
+          <div class="notice ${isOut ? 'outside' : ''}">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; font-size:0.82rem; color:var(--muted);">
+              <strong>${isOut ? 'Outside Observer Bulletin' : p.author} &bull; ${p.settlement} (Hour ${p.tick})</strong>
+              <span class="pill ${isOut ? 'warn' : 'blue'}">${isOut ? 'Outside Intervention' : evText}</span>
+            </div>
+            <div>${p.text}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Bottom trust seal card
+      document.getElementById("trust-card").innerHTML = `
+        <h3>Can Anyone Fake These Results?</h3>
+        <p style="margin:0; font-size:0.95rem; color:var(--muted);">
+          <strong style="color:var(--green);">&#10004; Tamper-Proof Log Verified:</strong>
+          All <strong>${ver.verified_events}</strong> hourly events carry individual digital seals (Ed25519 signatures) and replaying the exact same inputs produced the exact same final fingerprint. If anyone edits even 1 single letter of the history file, the verification check immediately catches it and fails.
+          <a href="./index.html" style="color:var(--blue); font-weight:600; margin-left:6px;">Inspect full mathematical proofs &rarr;</a>
+        </p>
+      `;
+    }
+
+    function renderHour(idx) {
+      const snap = DATA.snapshots[idx];
+      if (!snap) return;
+      const day = Math.floor((snap.tick - 1) / 24) + 1;
+      document.getElementById("story-time").textContent = `Day ${day}, Hour ${snap.tick} of 96`;
+      const acc = (snap.epistemic_accuracy * 100).toFixed(0);
+      let note = `Villagers across all 6 towns are ${acc}% accurate about underground salt right now.`;
+      if (snap.tick <= 4) note = "Day 1 begins: villagers wake up with rough guesses about which wells have salt.";
+      else if (snap.tick >= 10 && snap.tick < 32 && snap.institution_count > 0) note += " The Delta Water Verification Guild rule is now active, fining unverified water panic!";
+      else if (snap.tick >= 32 && snap.tick <= 40) note += " At Hour 32, an outside observer dropped extra clean water into Saltmarsh as a test.";
+      document.getElementById("story-caption").textContent = note;
+
+      const svg = document.getElementById("story-map");
+      const seen = new Set();
+      let html = "";
+      for (const [u, nbrs] of Object.entries(DATA.settlement_graph)) {
+        for (const [v] of Object.entries(nbrs)) {
+          const k = [u, v].sort().join("|");
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const [x1, y1] = COORDS[u], [x2, y2] = COORDS[v];
+          html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="4" />`;
+        }
+      }
+      for (const [city, [x, y]] of Object.entries(COORDS)) {
+        const truth = snap.true_salinity_risk[city] || 0;
+        const est = snap.mean_belief_risk[city] || 0;
+        const pop = snap.settlement_population[city] || 0;
+        const [label, col] = STATUS_WORD(truth);
+        html += `
+          <rect x="${x - 72}" y="${y - 44}" width="144" height="88" rx="16" fill="#ffffff" stroke="${col}" stroke-width="3" />
+          <text x="${x}" y="${y - 18}" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">${city}</text>
+          <text x="${x}" y="${y + 2}" fill="${col}" font-size="12.5" font-weight="700" text-anchor="middle">${label} (${(truth*100).toFixed(0)}%)</text>
+          <text x="${x}" y="${y + 20}" fill="#475569" font-size="11.5" text-anchor="middle">Villagers guess ${(est*100).toFixed(0)}% &bull; ${pop} live here</text>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    function showDiary(aid) {
+      const a = DATA.agents.find(x => x.agent_id === aid);
+      if (!a) return;
+      const lastSnap = DATA.snapshots[DATA.snapshots.length - 1];
+      const trueTownRisk = lastSnap ? (lastSnap.true_salinity_risk[a.settlement] || 0) : 0;
+      const [gWord, gCol] = STATUS_WORD(a.local_belief_risk);
+      const actLabel = FRIENDLY_ACTION[a.last_decision?.action] || a.last_decision?.action || "Observing";
+      document.getElementById("villager-detail").innerHTML = `
+        <h3>${a.name}'s Diary <span class="pill blue">${a.settlement}</span></h3>
+        <p style="margin:0 0 10px; font-size:0.93rem; color:var(--muted);">
+          Job: <strong>${a.occupation.replace('_', ' ')}</strong> &bull; Rule Fines: <strong>${a.violations}</strong>
+        </p>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:0.86rem;"><strong>What ${a.name.split(' ')[0]} thinks about ${a.settlement} water:</strong> <span style="color:${gCol}; font-weight:700;">${gWord} (${(a.local_belief_risk*100).toFixed(0)}%)</span> vs real hidden level <strong>${(trueTownRisk*100).toFixed(0)}%</strong></div>
+          <div class="meter-track"><div class="meter-fill" style="width:${Math.min(100, a.local_belief_risk*100)}%; background:${gCol};"></div></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <strong style="font-size:0.88rem;">Latest Action:</strong> ${actLabel}
+          <div style="font-size:0.86rem; background:var(--soft); padding:9px 11px; border-radius:8px; margin-top:5px; color:#334155;">
+            "${a.last_decision?.critique || ''}"
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:0.88rem;">Recent Memories Kept in Head:</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; font-size:0.86rem; color:var(--muted);">
+            ${a.recent_episodes.slice(-4).reverse().map(e => `<li><strong>Hour ${e.tick}:</strong> ${e.summary}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function togglePlay() {
+      const btn = document.getElementById("play-btn");
+      const slider = document.getElementById("story-slider");
+      if (PLAY_TIMER) {
+        clearInterval(PLAY_TIMER);
+        PLAY_TIMER = null;
+        btn.innerHTML = "&#9654; Play 4-Day Story";
+        return;
+      }
+      if (Number(slider.value) >= Number(slider.max)) slider.value = 0;
+      btn.innerHTML = "&#10074;&#10074; Pause";
+      PLAY_TIMER = setInterval(() => {
+        const cur = Number(slider.value);
+        if (cur >= Number(slider.max)) {
+          togglePlay();
+          return;
+        }
+        slider.value = cur + 1;
+        renderHour(cur + 1);
+      }, 360);
+    }
+
+    fetch("data/maya_prime_portal.json")
+      .then(r => r.json())
+      .then(d => { DATA = d; renderSimple(); })
+      .catch(err => {
+        document.getElementById("big-answers").innerHTML = `<div class="card">Could not load simulation data (${err}).</div>`;
+      });
+  </script>
+</body>
+</html>

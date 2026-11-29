@@ -1,6 +1,7 @@
 # Maya-Prime (Maya v2)
 
-> **Sakshi Observatory (Live Portal):** https://hemant2ai.github.io/Maya/  
+> **Simple Story Portal (For Everyone):** https://hemant2ai.github.io/Maya/simple.html  
+> **Sakshi Observatory (Full Science & Proofs View):** https://hemant2ai.github.io/Maya/  
 > **Latest Run Report:** [RUN_REPORT.md](RUN_REPORT.md)
 
 Maya-Prime is an artificial-world simulation & emergence-science harness. **40+ simulated agents** live across 6 interconnected Delta settlements (`Eastbank`, `Mill Ford`, `Saltmarsh`, `Highridge`, `Port Reed`, `Ashgrove`), sample scarce hidden environmental states (salinity, market price indices, harvest yields), form persistent 4-tier memories, publish evidence-backed claims, enact world-enforced institutional rules, and undergo automated statistical hypothesis testing against four null baselines (`N0..N3`) and counterfactual observer interventions (**Sakshi**).
