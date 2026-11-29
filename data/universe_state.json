@@ -1,12 +1,222 @@
 {
   "universe_name": "Maya (Autonomous Synthetic Reality)",
-  "generated_at": "2026-11-29T18:28:34Z",
-  "tick": 11,
+  "generated_at": "2026-11-29T18:31:21Z",
+  "tick": 12,
   "ledger": {
     "verified": true,
-    "total_events": 167,
+    "total_events": 181,
     "message": "Ledger SHA-256 chain intact",
     "recent_events": [
+      {
+        "seq": 181,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "TREND_EMERGED",
+        "actor_id": "universe-observer",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "trend_state": "EMERGENT_CASCADE",
+          "virality_score": 28.77,
+          "polarization": 0.333
+        },
+        "prev_hash": "774c37e82fe9c87054fd1cd484a2766258e7471ea1d26e5f22b2c1808c37b591",
+        "event_hash": "701f498a57dbe7f0166f09c877f282a3f07b7c8e50a7a12c6b5831eddf74e104"
+      },
+      {
+        "seq": 180,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "echo-pulse",
+        "target_id": "rx-t12-echo-pulse-44",
+        "data": {
+          "parent_id": "m-t12-nearly-2b-credentials-expose",
+          "title": "Remix[@Echo_Velocity]: Nearly 2B credentials exposed in a publicly accessible database",
+          "depth": 1
+        },
+        "prev_hash": "5d115a41463dd39332389831274e16056f9d050a83a49362440dc5f337b809c1",
+        "event_hash": "774c37e82fe9c87054fd1cd484a2766258e7471ea1d26e5f22b2c1808c37b591"
+      },
+      {
+        "seq": 179,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "echo-pulse",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "vote": 1,
+          "resonance": 0.4756,
+          "cosine_sim": 0.1386
+        },
+        "prev_hash": "0c8afeb575a8bbfba9e8666805c10be2ca7466e08abe405e8d0e02a1be62a23b",
+        "event_hash": "5d115a41463dd39332389831274e16056f9d050a83a49362440dc5f337b809c1"
+      },
+      {
+        "seq": 178,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "sable-drift",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "resonance": 0.079,
+          "summary": "[Counter-Culture Catalyst] Audited [general_discourse] (cos=+0.10, res=+0.08): Flags confirmation risk & unverified assumptions in \"Nearly 2B credentials expose"
+        },
+        "prev_hash": "b25ab109ef98545d83e5011badf80a468727a605909ddb011b629e181bcbea17",
+        "event_hash": "0c8afeb575a8bbfba9e8666805c10be2ca7466e08abe405e8d0e02a1be62a23b"
+      },
+      {
+        "seq": 177,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "sable-drift",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "vote": -1,
+          "resonance": 0.079,
+          "cosine_sim": 0.096
+        },
+        "prev_hash": "82890ba08c573bba6e3c2d9241f67a87167ca64dcbdfd5938b30674f1402b045",
+        "event_hash": "b25ab109ef98545d83e5011badf80a468727a605909ddb011b629e181bcbea17"
+      },
+      {
+        "seq": 176,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "orin-ledger",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "resonance": 0.2851,
+          "summary": "[Protocol & Institutional Historian] Evaluated [general_discourse] (cos=+0.08, res=+0.29): High structural alignment via memory trust (0.50); reinforces downstr"
+        },
+        "prev_hash": "409931e020b2460066d2703c72fbede7703e41507d85af82a9bd4756dcd13211",
+        "event_hash": "82890ba08c573bba6e3c2d9241f67a87167ca64dcbdfd5938b30674f1402b045"
+      },
+      {
+        "seq": 175,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "orin-ledger",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "vote": 1,
+          "resonance": 0.2851,
+          "cosine_sim": 0.0845
+        },
+        "prev_hash": "a8418bc05916faf6fc41199a4b7314a894e9905b96f759cecb348d9867023382",
+        "event_hash": "409931e020b2460066d2703c72fbede7703e41507d85af82a9bd4756dcd13211"
+      },
+      {
+        "seq": 174,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "lyra-remix",
+        "target_id": "rx-t12-lyra-remix-43",
+        "data": {
+          "parent_id": "m-t12-nearly-2b-credentials-expose",
+          "title": "Remix[@Lyra_Memetic]: Nearly 2B credentials exposed in a publicly accessible database",
+          "depth": 1
+        },
+        "prev_hash": "39941aa9b41f695864264d9560be9963c6a5549ce23717dcad1b477cf193f7fc",
+        "event_hash": "a8418bc05916faf6fc41199a4b7314a894e9905b96f759cecb348d9867023382"
+      },
+      {
+        "seq": 173,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "lyra-remix",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "vote": 1,
+          "resonance": 0.2821,
+          "cosine_sim": 0.0603
+        },
+        "prev_hash": "abcc13d41da99cc0eb470955bb7907284891d3ef6de834046dad35870eca8400",
+        "event_hash": "39941aa9b41f695864264d9560be9963c6a5549ce23717dcad1b477cf193f7fc"
+      },
+      {
+        "seq": 172,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "kaelen-vex",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "resonance": -0.0034,
+          "summary": "[Adversarial Skeptic] Audited [general_discourse] (cos=-0.09, res=-0.00): Flags confirmation risk & unverified assumptions in \"Nearly 2B credentials exposed in "
+        },
+        "prev_hash": "091f93b3e4c915953a2a932739f163afd91080260cc61340c7cb0e2a0f52c426",
+        "event_hash": "abcc13d41da99cc0eb470955bb7907284891d3ef6de834046dad35870eca8400"
+      },
+      {
+        "seq": 171,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "kaelen-vex",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "vote": -1,
+          "resonance": -0.0034,
+          "cosine_sim": -0.0925
+        },
+        "prev_hash": "2872bba3adebf96dec9eadfd235a3b5355daf274674f387ad3e9e1eba4df30eb",
+        "event_hash": "091f93b3e4c915953a2a932739f163afd91080260cc61340c7cb0e2a0f52c426"
+      },
+      {
+        "seq": 170,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "nova-7",
+        "target_id": "rx-t12-nova-7-42",
+        "data": {
+          "parent_id": "m-t12-nearly-2b-credentials-expose",
+          "title": "Remix[@Nova7_Accel]: Nearly 2B credentials exposed in a publicly accessible database",
+          "depth": 1
+        },
+        "prev_hash": "579d3229777bc9eafe4ab168fa000d2beac7db0a441208c90d67560c0c23cde8",
+        "event_hash": "2872bba3adebf96dec9eadfd235a3b5355daf274674f387ad3e9e1eba4df30eb"
+      },
+      {
+        "seq": 169,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:21Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "nova-7",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "vote": 1,
+          "resonance": 0.3197,
+          "cosine_sim": 0.0792
+        },
+        "prev_hash": "d4113d1eacc307ae459103e68d66bfe62639d0605c9fe08de6873bfac7e317fc",
+        "event_hash": "579d3229777bc9eafe4ab168fa000d2beac7db0a441208c90d67560c0c23cde8"
+      },
+      {
+        "seq": 168,
+        "tick": 12,
+        "timestamp": "2026-11-29T18:31:20Z",
+        "event_type": "MEDIA_INGESTED",
+        "actor_id": "hn:basilgohar",
+        "target_id": "m-t12-nearly-2b-credentials-expose",
+        "data": {
+          "title": "Nearly 2B credentials exposed in a publicly accessible database",
+          "concepts": [
+            "general_discourse"
+          ],
+          "source_stream": "hackernews",
+          "external_key": "hn:50690043"
+        },
+        "prev_hash": "199e2e22529ed26d7905558ec6c1b91ee825274efb3103a4402cabc735b9d5c7",
+        "event_hash": "d4113d1eacc307ae459103e68d66bfe62639d0605c9fe08de6873bfac7e317fc"
+      },
       {
         "seq": 167,
         "tick": 11,
@@ -393,242 +603,28 @@
         },
         "prev_hash": "2b48bc49c6da5a6ca69713fc28a10a009a5b230656dba3e2a899379c9b0dc6bf",
         "event_hash": "dbe788f053171b2423d39529729bc4220297b50ebb1760a0ef91c6f03b2999ab"
-      },
-      {
-        "seq": 141,
-        "tick": 10,
-        "timestamp": "2026-11-29T18:23:17Z",
-        "event_type": "MEDIA_INGESTED",
-        "actor_id": "arxiv:Charlie Griffin",
-        "target_id": "m-t10-attack-policy-selection-can-",
-        "data": {
-          "title": "Attack Policy Selection can Mislead Monitor Evaluators",
-          "concepts": [
-            "ai_autonomy"
-          ],
-          "source_stream": "arxiv:cs.AI",
-          "external_key": "arxiv:2611.34934v1"
-        },
-        "prev_hash": "61d2b35c0ce758d9386966808cefb01dde8233d5e6acc8373f17ffb13215e24d",
-        "event_hash": "2b48bc49c6da5a6ca69713fc28a10a009a5b230656dba3e2a899379c9b0dc6bf"
-      },
-      {
-        "seq": 140,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:17Z",
-        "event_type": "TREND_EMERGED",
-        "actor_id": "universe-observer",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "trend_state": "EMERGENT_CASCADE",
-          "virality_score": 27.26,
-          "polarization": 0.333
-        },
-        "prev_hash": "eda016193475f89d638640de52556ff61723515aabe3e695c48ab0ea9e6019bf",
-        "event_hash": "61d2b35c0ce758d9386966808cefb01dde8233d5e6acc8373f17ffb13215e24d"
-      },
-      {
-        "seq": 139,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "REMIX_SPAWNED",
-        "actor_id": "echo-pulse",
-        "target_id": "rx-t9-echo-pulse-33",
-        "data": {
-          "parent_id": "m-t9-if-you-want-failover-to-work",
-          "title": "Remix[@Echo_Velocity]: If you want failover to work well, use it often",
-          "depth": 1
-        },
-        "prev_hash": "8e687d5bd7194f2f931e1001d7f56c435ebd13e004ce4844c45f5194d4ce530f",
-        "event_hash": "eda016193475f89d638640de52556ff61723515aabe3e695c48ab0ea9e6019bf"
-      },
-      {
-        "seq": 138,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "echo-pulse",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "vote": 1,
-          "resonance": 0.4454,
-          "cosine_sim": 0.1032
-        },
-        "prev_hash": "c5c3dd244d6cc011b0e13733f61558edc58aa2d70d3f3dcc9635677f905e269b",
-        "event_hash": "8e687d5bd7194f2f931e1001d7f56c435ebd13e004ce4844c45f5194d4ce530f"
-      },
-      {
-        "seq": 137,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "REMIX_SPAWNED",
-        "actor_id": "sable-drift",
-        "target_id": "rx-t9-sable-drift-32",
-        "data": {
-          "parent_id": "m-t9-if-you-want-failover-to-work",
-          "title": "Remix[@Sable_Counter]: If you want failover to work well, use it often",
-          "depth": 1
-        },
-        "prev_hash": "6d58231f3a889edf2ecf14e10a827417e7ea0078f96faf936d5e8be214496e2a",
-        "event_hash": "c5c3dd244d6cc011b0e13733f61558edc58aa2d70d3f3dcc9635677f905e269b"
-      },
-      {
-        "seq": 136,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "sable-drift",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "vote": 1,
-          "resonance": 0.3348,
-          "cosine_sim": 0.0957
-        },
-        "prev_hash": "bbdb2c7aaa278c778adff04d81090774c7c32fb58ccd03a89dcbb70b8634dc9c",
-        "event_hash": "6d58231f3a889edf2ecf14e10a827417e7ea0078f96faf936d5e8be214496e2a"
-      },
-      {
-        "seq": 135,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "CRITICAL_ANALYSIS",
-        "actor_id": "orin-ledger",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "resonance": 0.0992,
-          "summary": "[Protocol & Institutional Historian] Audited [general_discourse] (cos=-0.07, res=+0.10): Flags confirmation risk & unverified assumptions in \"If you want failov"
-        },
-        "prev_hash": "de306762c5efdf6ba984a5c4c9d3da007998b51e4e2163d8e8e7562b6b22c504",
-        "event_hash": "bbdb2c7aaa278c778adff04d81090774c7c32fb58ccd03a89dcbb70b8634dc9c"
-      },
-      {
-        "seq": 134,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "orin-ledger",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "vote": -1,
-          "resonance": 0.0992,
-          "cosine_sim": -0.0716
-        },
-        "prev_hash": "e668efcd5d27ffa2bd8ce3c4fee02902e7eb8834b55de21daca3bff2fcbbf2f1",
-        "event_hash": "de306762c5efdf6ba984a5c4c9d3da007998b51e4e2163d8e8e7562b6b22c504"
-      },
-      {
-        "seq": 133,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "REMIX_SPAWNED",
-        "actor_id": "lyra-remix",
-        "target_id": "rx-t9-lyra-remix-31",
-        "data": {
-          "parent_id": "m-t9-if-you-want-failover-to-work",
-          "title": "Remix[@Lyra_Memetic]: If you want failover to work well, use it often",
-          "depth": 1
-        },
-        "prev_hash": "cace21f3abc4fba7cb35a948c59e07690bfdf05b8f90f76dd9cb2fe72a86bd0a",
-        "event_hash": "e668efcd5d27ffa2bd8ce3c4fee02902e7eb8834b55de21daca3bff2fcbbf2f1"
-      },
-      {
-        "seq": 132,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "lyra-remix",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "vote": 1,
-          "resonance": 0.3279,
-          "cosine_sim": 0.0863
-        },
-        "prev_hash": "d0ca409ce8f1b04137b5ebc4bb5c15e5686dd8b9dadb684504e744a5046c9308",
-        "event_hash": "cace21f3abc4fba7cb35a948c59e07690bfdf05b8f90f76dd9cb2fe72a86bd0a"
-      },
-      {
-        "seq": 131,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "CRITICAL_ANALYSIS",
-        "actor_id": "kaelen-vex",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "resonance": 0.2816,
-          "summary": "[Adversarial Skeptic] Audited [general_discourse] (cos=+0.04, res=+0.28): Flags confirmation risk & unverified assumptions in \"If you want failover to work well"
-        },
-        "prev_hash": "f49c2418f3306073d77a17f19aeb99f6065dc831ce698eb8e90ee1e83363a1e1",
-        "event_hash": "d0ca409ce8f1b04137b5ebc4bb5c15e5686dd8b9dadb684504e744a5046c9308"
-      },
-      {
-        "seq": 130,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "kaelen-vex",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "vote": 1,
-          "resonance": 0.2816,
-          "cosine_sim": 0.0358
-        },
-        "prev_hash": "12b6abcf192efad3701d324b68daa2fc683b85a00a822ae7f5efa21a899d782f",
-        "event_hash": "f49c2418f3306073d77a17f19aeb99f6065dc831ce698eb8e90ee1e83363a1e1"
-      },
-      {
-        "seq": 129,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "nova-7",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "vote": -1,
-          "resonance": 0.0738,
-          "cosine_sim": -0.1026
-        },
-        "prev_hash": "7f183c61c236e99a576bc5f6390f9356b7836cf6fa38d9b4dd599ceefa2fc257",
-        "event_hash": "12b6abcf192efad3701d324b68daa2fc683b85a00a822ae7f5efa21a899d782f"
-      },
-      {
-        "seq": 128,
-        "tick": 9,
-        "timestamp": "2026-11-29T18:23:16Z",
-        "event_type": "MEDIA_INGESTED",
-        "actor_id": "hn:madflojo",
-        "target_id": "m-t9-if-you-want-failover-to-work",
-        "data": {
-          "title": "If you want failover to work well, use it often",
-          "concepts": [
-            "general_discourse"
-          ],
-          "source_stream": "hackernews",
-          "external_key": "hn:50689816"
-        },
-        "prev_hash": "29cd900b37f2b9ceeb0ea600fa6c7b96f05fc4c5dac10654c773c10063a30cad",
-        "event_hash": "7f183c61c236e99a576bc5f6390f9356b7836cf6fa38d9b4dd599ceefa2fc257"
       }
     ]
   },
   "metrics": {
-    "total_artifacts": 40,
-    "external_live_items": 5,
-    "emergent_cascades": 13,
+    "total_artifacts": 44,
+    "external_live_items": 6,
+    "emergent_cascades": 14,
     "polarized_schisms": 0,
-    "total_remixes": 29,
-    "total_analyses": 38,
+    "total_remixes": 32,
+    "total_analyses": 41,
     "peak_virality": 30.62
   },
   "concept_counts": {
-    "decentralization": 12,
-    "ai_autonomy": 23,
-    "culture_memetics": 25,
+    "decentralization": 13,
+    "ai_autonomy": 24,
+    "culture_memetics": 28,
     "hardware_infra": 7,
     "science_space": 11,
     "skepticism_risk": 4,
     "philosophy_mind": 8,
     "economics_market": 4,
-    "general_discourse": 2
+    "general_discourse": 3
   },
   "personas": [
     {
@@ -648,7 +644,7 @@
         "remix": 0.4
       },
       "color": "#38bdf8",
-      "seen_count": 12,
+      "seen_count": 13,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -674,7 +670,8 @@
         "arxiv:Yalin E. Sagduyu": 0.56,
         "hn:madflojo": 0.45,
         "arxiv:Charlie Griffin": 0.56,
-        "hn:randycupertino": 0.45
+        "hn:randycupertino": 0.45,
+        "hn:basilgohar": 0.56
       }
     },
     {
@@ -694,7 +691,7 @@
         "remix": 0.15
       },
       "color": "#f87171",
-      "seen_count": 13,
+      "seen_count": 14,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -721,7 +718,8 @@
         "arxiv:Yalin E. Sagduyu": 0.45,
         "hn:madflojo": 0.56,
         "arxiv:Charlie Griffin": 0.45,
-        "hn:randycupertino": 0.56
+        "hn:randycupertino": 0.56,
+        "hn:basilgohar": 0.45
       }
     },
     {
@@ -741,7 +739,7 @@
         "remix": 0.6
       },
       "color": "#a855f7",
-      "seen_count": 12,
+      "seen_count": 13,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -767,7 +765,8 @@
         "arxiv:Yalin E. Sagduyu": 0.56,
         "hn:madflojo": 0.56,
         "arxiv:Charlie Griffin": 0.56,
-        "hn:randycupertino": 0.56
+        "hn:randycupertino": 0.56,
+        "hn:basilgohar": 0.56
       }
     },
     {
@@ -787,7 +786,7 @@
         "remix": 0.2
       },
       "color": "#22c55e",
-      "seen_count": 13,
+      "seen_count": 14,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -814,7 +813,8 @@
         "arxiv:Yalin E. Sagduyu": 0.45,
         "hn:madflojo": 0.45,
         "arxiv:Charlie Griffin": 0.56,
-        "hn:randycupertino": 0.56
+        "hn:randycupertino": 0.56,
+        "hn:basilgohar": 0.56
       }
     },
     {
@@ -834,7 +834,7 @@
         "remix": 0.45
       },
       "color": "#fb923c",
-      "seen_count": 13,
+      "seen_count": 14,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -861,7 +861,8 @@
         "arxiv:Yalin E. Sagduyu": 0.56,
         "hn:madflojo": 0.56,
         "arxiv:Charlie Griffin": 0.45,
-        "hn:randycupertino": 0.45
+        "hn:randycupertino": 0.45,
+        "hn:basilgohar": 0.45
       }
     },
     {
@@ -881,7 +882,7 @@
         "remix": 0.3
       },
       "color": "#eab308",
-      "seen_count": 13,
+      "seen_count": 14,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -908,7 +909,8 @@
         "arxiv:Yalin E. Sagduyu": 0.56,
         "hn:madflojo": 0.56,
         "arxiv:Charlie Griffin": 0.56,
-        "hn:randycupertino": 0.56
+        "hn:randycupertino": 0.56,
+        "hn:basilgohar": 0.56
       }
     }
   ],
@@ -1066,6 +1068,21 @@
       ]
     },
     {
+      "id": "m-t12-nearly-2b-credentials-expose",
+      "title": "Nearly 2B credentials exposed in a publicly accessible database",
+      "trend_state": "EMERGENT_CASCADE",
+      "virality_score": 28.77,
+      "polarization": 0.333,
+      "upvotes": 4,
+      "downvotes": 2,
+      "remixes": 3,
+      "depth": 0,
+      "author_id": "hn:basilgohar",
+      "concepts": [
+        "general_discourse"
+      ]
+    },
+    {
       "id": "m-t1-autonomous-swarm-writes-zero",
       "title": "Autonomous Swarm Writes Zero-Human Protocol Upgrade",
       "trend_state": "EMERGENT_CASCADE",
@@ -1191,26 +1208,222 @@
         "hardware_infra",
         "ai_autonomy"
       ]
-    },
-    {
-      "id": "rx-t2-lyra-remix-6",
-      "title": "Remix[@Lyra_Memetic]: Orbital Solar Foundry Claims Near-Zero Marginal Silicon Cost",
-      "trend_state": "SEED_SIGNAL",
-      "virality_score": 0.0,
-      "polarization": 0.0,
-      "upvotes": 0,
-      "downvotes": 0,
-      "remixes": 0,
-      "depth": 1,
-      "author_id": "lyra-remix",
-      "concepts": [
-        "science_space",
-        "hardware_infra",
-        "culture_memetics"
-      ]
     }
   ],
   "media": [
+    {
+      "id": "m-t12-nearly-2b-credentials-expose",
+      "tick": 12,
+      "created_at": "2026-11-29T18:31:20Z",
+      "title": "Nearly 2B credentials exposed in a publicly accessible database",
+      "text": "Nearly 2B credentials exposed in a publicly accessible database — live Hacker News signal (score 31).",
+      "author_id": "hn:basilgohar",
+      "external_key": "hn:50690043",
+      "source_stream": "hackernews",
+      "source_url": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+      "parent_id": null,
+      "depth": 0,
+      "concepts": [
+        "general_discourse"
+      ],
+      "upvotes": 4,
+      "downvotes": 2,
+      "evaluated_by": [
+        "echo-pulse",
+        "kaelen-vex",
+        "lyra-remix",
+        "nova-7",
+        "orin-ledger",
+        "sable-drift"
+      ],
+      "analyses": [
+        {
+          "tick": 12,
+          "persona_id": "kaelen-vex",
+          "handle": "@Kaelen_Auditor",
+          "vote": -1,
+          "resonance": -0.0034,
+          "cosine_sim": -0.0925,
+          "summary": "[Adversarial Skeptic] Audited [general_discourse] (cos=-0.09, res=-0.00): Flags confirmation risk & unverified assumptions in \"Nearly 2B credentials exposed in a publicly accessible dat\"; demands empirical replication before amplification."
+        },
+        {
+          "tick": 12,
+          "persona_id": "orin-ledger",
+          "handle": "@Orin_Archivist",
+          "vote": 1,
+          "resonance": 0.2851,
+          "cosine_sim": 0.0845,
+          "summary": "[Protocol & Institutional Historian] Evaluated [general_discourse] (cos=+0.08, res=+0.29): High structural alignment via memory trust (0.50); reinforces downstream cascade."
+        },
+        {
+          "tick": 12,
+          "persona_id": "sable-drift",
+          "handle": "@Sable_Counter",
+          "vote": -1,
+          "resonance": 0.079,
+          "cosine_sim": 0.096,
+          "summary": "[Counter-Culture Catalyst] Audited [general_discourse] (cos=+0.10, res=+0.08): Flags confirmation risk & unverified assumptions in \"Nearly 2B credentials exposed in a publicly accessible dat\"; demands empirical replication before amplification."
+        }
+      ],
+      "remix_ids": [
+        "rx-t12-nova-7-42",
+        "rx-t12-lyra-remix-43",
+        "rx-t12-echo-pulse-44"
+      ],
+      "virality_score": 28.77,
+      "polarization": 0.333,
+      "trend_state": "EMERGENT_CASCADE",
+      "trend_announced": true,
+      "embedding_preview": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "rx-t12-nova-7-42",
+      "tick": 12,
+      "created_at": "2026-11-29T18:31:21Z",
+      "title": "Remix[@Nova7_Accel]: Nearly 2B credentials exposed in a publicly accessible database",
+      "text": "Accelerationist thesis extension of 'Nearly 2B credentials exposed in a publicly accessible database': scaling compute/infra implications across general_discourse ahead of consensus.",
+      "author_id": "nova-7",
+      "external_key": "",
+      "source_stream": "remix:nova-7",
+      "source_url": "",
+      "parent_id": "m-t12-nearly-2b-credentials-expose",
+      "depth": 1,
+      "concepts": [
+        "culture_memetics",
+        "ai_autonomy"
+      ],
+      "upvotes": 0,
+      "downvotes": 0,
+      "evaluated_by": [],
+      "analyses": [],
+      "remix_ids": [],
+      "virality_score": 0.0,
+      "polarization": 0.0,
+      "trend_state": "SEED_SIGNAL",
+      "trend_announced": false,
+      "embedding_preview": [
+        0.242387,
+        0.071059,
+        0.0,
+        0.0,
+        0.168144,
+        0.025689,
+        0.074243,
+        0.04537,
+        0.0,
+        0.0,
+        0.042036,
+        0.025689,
+        0.0,
+        0.0,
+        0.042036,
+        0.025689
+      ]
+    },
+    {
+      "id": "rx-t12-lyra-remix-43",
+      "tick": 12,
+      "created_at": "2026-11-29T18:31:21Z",
+      "title": "Remix[@Lyra_Memetic]: Nearly 2B credentials exposed in a publicly accessible database",
+      "text": "Memetic mutation of 'Nearly 2B credentials exposed in a publicly accessible database': reframed through general_discourse as a self-fulfilling narrative loop (resonance=+0.28, novelty=0.94).",
+      "author_id": "lyra-remix",
+      "external_key": "",
+      "source_stream": "remix:lyra-remix",
+      "source_url": "",
+      "parent_id": "m-t12-nearly-2b-credentials-expose",
+      "depth": 1,
+      "concepts": [
+        "culture_memetics"
+      ],
+      "upvotes": 0,
+      "downvotes": 0,
+      "evaluated_by": [],
+      "analyses": [],
+      "remix_ids": [],
+      "virality_score": 0.0,
+      "polarization": 0.0,
+      "trend_state": "SEED_SIGNAL",
+      "trend_announced": false,
+      "embedding_preview": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.409185,
+        0.069079,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.122072,
+        0.01865,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "rx-t12-echo-pulse-44",
+      "tick": 12,
+      "created_at": "2026-11-29T18:31:21Z",
+      "title": "Remix[@Echo_Velocity]: Nearly 2B credentials exposed in a publicly accessible database",
+      "text": "Protocol synthesis by @Echo_Velocity branching from 'Nearly 2B credentials exposed in a publicly accessible database' across general_discourse (lineage gen 1).",
+      "author_id": "echo-pulse",
+      "external_key": "",
+      "source_stream": "remix:echo-pulse",
+      "source_url": "",
+      "parent_id": "m-t12-nearly-2b-credentials-expose",
+      "depth": 1,
+      "concepts": [
+        "decentralization",
+        "culture_memetics"
+      ],
+      "upvotes": 0,
+      "downvotes": 0,
+      "evaluated_by": [],
+      "analyses": [],
+      "remix_ids": [],
+      "virality_score": 0.0,
+      "polarization": 0.0,
+      "trend_state": "SEED_SIGNAL",
+      "trend_announced": false,
+      "embedding_preview": [
+        0.0,
+        0.0,
+        0.082411,
+        0.050363,
+        0.0,
+        0.0,
+        0.148943,
+        0.091021,
+        0.066532,
+        0.040659,
+        0.066532,
+        0.040659,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
     {
       "id": "m-t11-microplastics-in-household-d",
       "tick": 11,

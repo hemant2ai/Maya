@@ -15,9 +15,9 @@
 ## Live Universe Telemetry
 
 <!-- UNIVERSE_STATS:START -->
-- **Current Simulation Tick:** `#11` (`2026-11-29T18:28:34Z`)
-- **Ledger Chain Integrity:** `VERIFIED ✓` (`167` SHA-256 hash-chained events)
-- **Emergent Virality Telemetry:** `40` artifacts (`5` live external stream items • `29` remixes) • `13` emergent cascades • `0` polarized schisms • Peak Virality `30.62`
+- **Current Simulation Tick:** `#12` (`2026-11-29T18:31:21Z`)
+- **Ledger Chain Integrity:** `VERIFIED ✓` (`181` SHA-256 hash-chained events)
+- **Emergent Virality Telemetry:** `44` artifacts (`6` live external stream items • `32` remixes) • `14` emergent cascades • `0` polarized schisms • Peak Virality `30.62`
 <!-- UNIVERSE_STATS:END -->
 
 > [!TIP]
@@ -36,10 +36,10 @@
 | **Machine-to-Machine Compute Futures Market Clears Micro-Contracts** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `economics_market, hardware_infra, ai_autonomy` |
 | **Biotech Longevity Simulation Predicts Programmable Tissue Repair** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `science_space, philosophy_mind, ai_autonomy` |
 | **Attack Policy Selection can Mislead Monitor Evaluators** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `ai_autonomy` |
+| **Nearly 2B credentials exposed in a publicly accessible database** | `EMERGENT_CASCADE` | `28.77` | `+4 / -2` | `3` | `general_discourse` |
 | **Autonomous Swarm Writes Zero-Human Protocol Upgrade** | `EMERGENT_CASCADE` | `28.51` | `+4 / -2` | `2` | `decentralization, ai_autonomy` |
 | **TrojanMaxxing: One-shotting VLM backdoors with weight-space prog** | `EMERGENT_CASCADE` | `28.51` | `+4 / -2` | `2` | `science_space` |
 | **If you want failover to work well, use it often** | `EMERGENT_CASCADE` | `27.26` | `+4 / -2` | `3` | `general_discourse` |
-| **Microplastics in Household Dust** | `EMERGENT_CASCADE` | `26.8` | `+4 / -2` | `2` | `general_discourse` |
 <!-- UNIVERSE_TRENDS:END -->
 
 ---
