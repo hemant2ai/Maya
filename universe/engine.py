@@ -234,7 +234,7 @@ def _build_public_state(
         )
 
     return {
-        "universe_name": "Universe-0 (Autonomous Synthetic Ecosystem)",
+        "universe_name": "Maya (Autonomous Synthetic Reality)",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "tick": tick,
         "ledger": {

@@ -11,7 +11,8 @@
       "m-t7-trojanmaxxing-one-shotting-v",
       "m-t8-spectrum-adaptation-of-ai-na",
       "m-t9-if-you-want-failover-to-work",
-      "m-t10-attack-policy-selection-can-"
+      "m-t10-attack-policy-selection-can-",
+      "m-t11-microplastics-in-household-d"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -19,7 +20,8 @@
       "hn:hvp1621": 0.56,
       "arxiv:Yalin E. Sagduyu": 0.56,
       "hn:madflojo": 0.45,
-      "arxiv:Charlie Griffin": 0.56
+      "arxiv:Charlie Griffin": 0.56,
+      "hn:randycupertino": 0.45
     },
     "concept_hits": {
       "decentralization": 3,
@@ -30,7 +32,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 1
+      "general_discourse": 2
     }
   },
   "kaelen-vex": {
@@ -46,7 +48,8 @@
       "m-t7-trojanmaxxing-one-shotting-v",
       "m-t8-spectrum-adaptation-of-ai-na",
       "m-t9-if-you-want-failover-to-work",
-      "m-t10-attack-policy-selection-can-"
+      "m-t10-attack-policy-selection-can-",
+      "m-t11-microplastics-in-household-d"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -55,7 +58,8 @@
       "hn:hvp1621": 0.45,
       "arxiv:Yalin E. Sagduyu": 0.45,
       "hn:madflojo": 0.56,
-      "arxiv:Charlie Griffin": 0.45
+      "arxiv:Charlie Griffin": 0.45,
+      "hn:randycupertino": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -66,7 +70,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 1
+      "general_discourse": 2
     }
   },
   "lyra-remix": {
@@ -81,7 +85,8 @@
       "m-t7-trojanmaxxing-one-shotting-v",
       "m-t8-spectrum-adaptation-of-ai-na",
       "m-t9-if-you-want-failover-to-work",
-      "m-t10-attack-policy-selection-can-"
+      "m-t10-attack-policy-selection-can-",
+      "m-t11-microplastics-in-household-d"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -89,7 +94,8 @@
       "hn:hvp1621": 0.56,
       "arxiv:Yalin E. Sagduyu": 0.56,
       "hn:madflojo": 0.56,
-      "arxiv:Charlie Griffin": 0.56
+      "arxiv:Charlie Griffin": 0.56,
+      "hn:randycupertino": 0.56
     },
     "concept_hits": {
       "decentralization": 3,
@@ -100,7 +106,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 1
+      "general_discourse": 2
     }
   },
   "orin-ledger": {
@@ -116,7 +122,8 @@
       "m-t7-trojanmaxxing-one-shotting-v",
       "m-t8-spectrum-adaptation-of-ai-na",
       "m-t9-if-you-want-failover-to-work",
-      "m-t10-attack-policy-selection-can-"
+      "m-t10-attack-policy-selection-can-",
+      "m-t11-microplastics-in-household-d"
     ],
     "trust": {
       "seed-stream": 0.75,
@@ -125,7 +132,8 @@
       "hn:hvp1621": 0.56,
       "arxiv:Yalin E. Sagduyu": 0.45,
       "hn:madflojo": 0.45,
-      "arxiv:Charlie Griffin": 0.56
+      "arxiv:Charlie Griffin": 0.56,
+      "hn:randycupertino": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -136,7 +144,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 1
+      "general_discourse": 2
     }
   },
   "sable-drift": {
@@ -152,7 +160,8 @@
       "m-t7-trojanmaxxing-one-shotting-v",
       "m-t8-spectrum-adaptation-of-ai-na",
       "m-t9-if-you-want-failover-to-work",
-      "m-t10-attack-policy-selection-can-"
+      "m-t10-attack-policy-selection-can-",
+      "m-t11-microplastics-in-household-d"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -161,7 +170,8 @@
       "hn:hvp1621": 0.45,
       "arxiv:Yalin E. Sagduyu": 0.56,
       "hn:madflojo": 0.56,
-      "arxiv:Charlie Griffin": 0.45
+      "arxiv:Charlie Griffin": 0.45,
+      "hn:randycupertino": 0.45
     },
     "concept_hits": {
       "decentralization": 4,
@@ -172,7 +182,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 1
+      "general_discourse": 2
     }
   },
   "echo-pulse": {
@@ -188,7 +198,8 @@
       "m-t7-trojanmaxxing-one-shotting-v",
       "m-t8-spectrum-adaptation-of-ai-na",
       "m-t9-if-you-want-failover-to-work",
-      "m-t10-attack-policy-selection-can-"
+      "m-t10-attack-policy-selection-can-",
+      "m-t11-microplastics-in-household-d"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -197,7 +208,8 @@
       "hn:hvp1621": 0.56,
       "arxiv:Yalin E. Sagduyu": 0.56,
       "hn:madflojo": 0.56,
-      "arxiv:Charlie Griffin": 0.56
+      "arxiv:Charlie Griffin": 0.56,
+      "hn:randycupertino": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -208,7 +220,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 1
+      "general_discourse": 2
     }
   }
 }

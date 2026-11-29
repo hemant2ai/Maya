@@ -1,4 +1,4 @@
-"""CLI & continuous runner for Universe-Within-Universe simulation + README telemetry sync."""
+"""CLI & continuous runner for Maya autonomous artificial reality simulation + README sync."""
 
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def _load_seen_keys(data_dir: Path) -> set[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run Universe-Within-Universe autonomous persona simulation.")
+    parser = argparse.ArgumentParser(description="Run Maya autonomous persona simulation.")
     parser.add_argument("--ticks", type=int, default=1, help="Number of autonomous ticks to execute.")
     parser.add_argument("--stream", choices=["live", "simulated"], default="live", help="Use live Hacker News & arXiv streams or offline seeds.")
     parser.add_argument("--inject-title", default="", help="Inject custom media headline into tick 1.")

@@ -1,4 +1,4 @@
-"""Universe-Within-Universe autonomous multi-agent ecosystem simulator."""
+"""Maya — autonomous artificial reality ecosystem simulator."""
 
 from __future__ import annotations
 

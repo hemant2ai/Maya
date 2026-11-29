@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-USER_AGENT = "Universe-Within-Universe/1.0 (+https://github.com/hemant2ai/Universe-Within-Universe)"
+USER_AGENT = "Maya/1.0 (+https://github.com/hemant2ai/Maya)"
 HN_BASE = "https://hacker-news.firebaseio.com/v0"
 ARXIV_ATOM_NS = {"atom": "http://www.w3.org/2005/Atom"}
 
