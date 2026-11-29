@@ -68,3 +68,10 @@ By default, Maya-Prime runs deterministically using a local 3-family causal rout
 - **Offline vs Live Weights:** When `MAYA_USE_LIVE_LLM` is unset, utterances come from structured causal compositional synthesis across 3 local model profiles rather than remote weights; diversity and consistency thresholds (`Self-BLEU-4 < 0.35`, `Distinct-3 > 0.70`, consistency >= `90%`) are still enforced and audited per run.
 - **Broadcast Null (`N2`) Cascades:** Because global broadcast removes spatial friction, localized cascade size often fails to beat `N2` and is transparently reported as `observed, not distinguished from null` in `RUN_REPORT.md`.
 - **No External Claims Beyond Simulation Metrics:** High scores reflect internal epistemic and institutional dynamics under pre-registered simulation dynamics only.
+---
+
+## Mandatory Disclaimers & Open-Source Limitations
+
+- **Simulated Agents Only:** All agents inside Maya-Prime are bounded deterministic/LLM-routed software processes with **zero consciousness, sentience, or subjective experience**.
+- **Tamper-Evident Log (Not Quorum Consensus):** Cryptographic verification validates per-actor Ed25519 signatures, SHA-256 hash chaining, hourly Merkle roots, commit-reveal latent state, and cassette replay — not distributed validator quorum consensus.
+- **Statistical Scope:** Emergence verdicts hold strictly under this repository's pre-registered null models (`N0..N3`) and simulation parameters; quarantined `REVELATION` inputs never count toward emergence metrics.
