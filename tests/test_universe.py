@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from universe import consensus, dag_ledger, embeddings, engine, ledger, personas, streams
+from universe import consensus, dag_ledger, embeddings, engine, ledger, personas, streams, visualizer
 
 
 class TestUniverseWithinUniverse(unittest.TestCase):
@@ -148,6 +148,13 @@ class TestUniverseWithinUniverse(unittest.TestCase):
             blk_ok, blk_cnt, _ = consensus.verify_block_chain(blocks_path)
             self.assertTrue(blk_ok)
             self.assertEqual(blk_cnt, 1)
+
+            svg_p = ddir / "maya_observatory.svg"
+            s = engine.run_tick(ddir, stream_mode="simulated")
+            visualizer.render_dag_and_metrics_svg(s, svg_p)
+            svg_txt = svg_p.read_text(encoding="utf-8")
+            self.assertIn("<svg", svg_txt)
+            self.assertIn("SHARDED DAG", svg_txt)
 
 
 if __name__ == "__main__":

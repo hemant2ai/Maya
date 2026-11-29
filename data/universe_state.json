@@ -1,12 +1,228 @@
 {
   "universe_name": "Maya (Autonomous Synthetic Reality)",
-  "generated_at": "2026-11-29T18:40:53Z",
-  "tick": 14,
+  "generated_at": "2026-11-29T18:46:40Z",
+  "tick": 15,
   "ledger": {
     "verified": true,
-    "total_events": 211,
+    "total_events": 225,
     "message": "Ledger SHA-256 chain intact",
     "recent_events": [
+      {
+        "seq": 225,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "STATE_ROOT_ANCHORED",
+        "actor_id": "validator-quorum",
+        "target_id": "tick-15",
+        "data": {
+          "consensus_root": "540ba126adb2df6cebbb0f74a5a5ea1f79742178b5631c03a92ced7521115ee8",
+          "finalized_certs": 7,
+          "total_proposed": 7
+        },
+        "prev_hash": "7f2e12e865f3935645a14604087f4ad52454795de89b2f126b4c97bbb571aba0",
+        "event_hash": "49c4d8100674dee41663a2aba7e813d58f5f9e75ba1b082cbc59d379db080b95"
+      },
+      {
+        "seq": 224,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "TREND_EMERGED",
+        "actor_id": "universe-observer",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "trend_state": "EMERGENT_CASCADE",
+          "virality_score": 26.8,
+          "polarization": 0.333
+        },
+        "prev_hash": "6931d3f3204e5bf5a5c9c63e5792c8c4adcb8ab52b0877c796f2b8db59951838",
+        "event_hash": "7f2e12e865f3935645a14604087f4ad52454795de89b2f126b4c97bbb571aba0"
+      },
+      {
+        "seq": 223,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "echo-pulse",
+        "target_id": "rx-t15-echo-pulse-53",
+        "data": {
+          "parent_id": "m-t15-salesforce-turning-a-freesca",
+          "title": "Remix[@Echo_Velocity]: Salesforce: Turning a Freescale Dev Board into a Macintosh",
+          "depth": 1,
+          "dag_node": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6"
+        },
+        "prev_hash": "a31310974279065905b13819a6f9706a0caa57f271a2dff4decbf1f8bbd3137d",
+        "event_hash": "6931d3f3204e5bf5a5c9c63e5792c8c4adcb8ab52b0877c796f2b8db59951838"
+      },
+      {
+        "seq": 222,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "echo-pulse",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "vote": 1,
+          "resonance": 0.2953,
+          "dag_node": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6"
+        },
+        "prev_hash": "8344082f337ebe811407c1c71d044d1e57d33cb8c67d6de0d9075bac55744310",
+        "event_hash": "a31310974279065905b13819a6f9706a0caa57f271a2dff4decbf1f8bbd3137d"
+      },
+      {
+        "seq": 221,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "sable-drift",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "resonance": -0.0548,
+          "summary": "[Counter-Culture Catalyst] Audited [general_discourse] (cos=-0.21, res=-0.05): Flags confirmation risk & unverified assumptions in \"Salesforce: Turning a Freesc",
+          "dag_node": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360"
+        },
+        "prev_hash": "44e1cc98ee0f1b304fc526f18a4ee2cdf7ba0a2d19acb3dab09b9121b0028ed0",
+        "event_hash": "8344082f337ebe811407c1c71d044d1e57d33cb8c67d6de0d9075bac55744310"
+      },
+      {
+        "seq": 220,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "sable-drift",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "vote": -1,
+          "resonance": -0.0548,
+          "dag_node": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360"
+        },
+        "prev_hash": "3a858c019479ecf7458c08c1e7cb2ccebfd1a42dc837cbf8632b20892e0c4605",
+        "event_hash": "44e1cc98ee0f1b304fc526f18a4ee2cdf7ba0a2d19acb3dab09b9121b0028ed0"
+      },
+      {
+        "seq": 219,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "orin-ledger",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "resonance": 0.2965,
+          "summary": "[Protocol & Institutional Historian] Evaluated [general_discourse] (cos=+0.08, res=+0.30): High structural alignment via memory trust (0.50); reinforces downstr",
+          "dag_node": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7"
+        },
+        "prev_hash": "11e3529ff2077ea1b305831cbe528036ef5c2432a4f03b3497a040db897a2d99",
+        "event_hash": "3a858c019479ecf7458c08c1e7cb2ccebfd1a42dc837cbf8632b20892e0c4605"
+      },
+      {
+        "seq": 218,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "orin-ledger",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "vote": 1,
+          "resonance": 0.2965,
+          "dag_node": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7"
+        },
+        "prev_hash": "dec55d62d88151ff44406e7bf3875df84786e084106740477d88313671d6f63d",
+        "event_hash": "11e3529ff2077ea1b305831cbe528036ef5c2432a4f03b3497a040db897a2d99"
+      },
+      {
+        "seq": 217,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "lyra-remix",
+        "target_id": "rx-t15-lyra-remix-52",
+        "data": {
+          "parent_id": "m-t15-salesforce-turning-a-freesca",
+          "title": "Remix[@Lyra_Memetic]: Salesforce: Turning a Freescale Dev Board into a Macintosh",
+          "depth": 1,
+          "dag_node": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865"
+        },
+        "prev_hash": "6a5f3c9e161d0c0374496a3b503553d1307731d3ccbdfe2582d968acb65383d4",
+        "event_hash": "dec55d62d88151ff44406e7bf3875df84786e084106740477d88313671d6f63d"
+      },
+      {
+        "seq": 216,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "lyra-remix",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "vote": 1,
+          "resonance": 0.2068,
+          "dag_node": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865"
+        },
+        "prev_hash": "050fd94a40aaf2c026922288508ad80c60c9a4fa0d7f85ee3aebead82ec0206a",
+        "event_hash": "6a5f3c9e161d0c0374496a3b503553d1307731d3ccbdfe2582d968acb65383d4"
+      },
+      {
+        "seq": 215,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "kaelen-vex",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "resonance": 0.1799,
+          "summary": "[Adversarial Skeptic] Audited [general_discourse] (cos=-0.01, res=+0.18): Flags confirmation risk & unverified assumptions in \"Salesforce: Turning a Freescale D",
+          "dag_node": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee"
+        },
+        "prev_hash": "21273d5a01cb2c2c14c1727053c6167172d9305b26261761b759e9da950f29df",
+        "event_hash": "050fd94a40aaf2c026922288508ad80c60c9a4fa0d7f85ee3aebead82ec0206a"
+      },
+      {
+        "seq": 214,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "kaelen-vex",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "vote": 1,
+          "resonance": 0.1799,
+          "dag_node": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee"
+        },
+        "prev_hash": "ebc8624b5fbd3b2bf842361d6c8cfb7c1db6210eaef5cc994e051dec5d66d9e1",
+        "event_hash": "21273d5a01cb2c2c14c1727053c6167172d9305b26261761b759e9da950f29df"
+      },
+      {
+        "seq": 213,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "nova-7",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "vote": -1,
+          "resonance": 0.0513,
+          "dag_node": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283"
+        },
+        "prev_hash": "f896a49b1bb038bdf5beebc272f035ebea635c7eb3ef7d6e54db0136bdbb6f87",
+        "event_hash": "ebc8624b5fbd3b2bf842361d6c8cfb7c1db6210eaef5cc994e051dec5d66d9e1"
+      },
+      {
+        "seq": 212,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "MEDIA_INGESTED",
+        "actor_id": "hn:wanderingjew",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "data": {
+          "title": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+          "concepts": [
+            "general_discourse"
+          ],
+          "source_stream": "hackernews",
+          "external_key": "hn:50689469",
+          "dag_node": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        },
+        "prev_hash": "53d3809309f393ff1af6725782de3a716afba3c5b1e93925e56a2d60c0e7f590",
+        "event_hash": "f896a49b1bb038bdf5beebc272f035ebea635c7eb3ef7d6e54db0136bdbb6f87"
+      },
       {
         "seq": 211,
         "tick": 14,
@@ -403,275 +619,199 @@
         },
         "prev_hash": "e14a0793e69ca5ba271c8111e8d08d1f23ff165acb2f937c494730422b167d62",
         "event_hash": "5332af53f1aab96c9dd100f450c6c2adb5f4c2b858416430f80ef776e1c016da"
-      },
-      {
-        "seq": 185,
-        "tick": 13,
-        "timestamp": "2026-11-29T18:40:52Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "kaelen-vex",
-        "target_id": "m-t13-google-antigravity-acp-using",
-        "data": {
-          "vote": 1,
-          "resonance": 0.1599,
-          "dag_node": "b24380c58349737909734f26a9649a6cc35df6e92597eec6117c9e98175b2c9b"
-        },
-        "prev_hash": "212acac6e75305276eea5d0c93b49053a731e6528f0ba7c544d096c07d8f1535",
-        "event_hash": "e14a0793e69ca5ba271c8111e8d08d1f23ff165acb2f937c494730422b167d62"
-      },
-      {
-        "seq": 184,
-        "tick": 13,
-        "timestamp": "2026-11-29T18:40:52Z",
-        "event_type": "REMIX_SPAWNED",
-        "actor_id": "nova-7",
-        "target_id": "rx-t13-nova-7-46",
-        "data": {
-          "parent_id": "m-t13-google-antigravity-acp-using",
-          "title": "Remix[@Nova7_Accel]: Google Antigravity ACP using \"custom-agent\" consumes 4x quota pe",
-          "depth": 1,
-          "dag_node": "98539f934ca7efbd19a9a0824c77357d2e15b4834f769dd0d551b0dbde53686c"
-        },
-        "prev_hash": "90894a8eec20eaebcb1036b329bb784775365f43b9a8bdccf1befec0dcc7dd0f",
-        "event_hash": "212acac6e75305276eea5d0c93b49053a731e6528f0ba7c544d096c07d8f1535"
-      },
-      {
-        "seq": 183,
-        "tick": 13,
-        "timestamp": "2026-11-29T18:40:52Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "nova-7",
-        "target_id": "m-t13-google-antigravity-acp-using",
-        "data": {
-          "vote": 1,
-          "resonance": 0.4558,
-          "dag_node": "98539f934ca7efbd19a9a0824c77357d2e15b4834f769dd0d551b0dbde53686c"
-        },
-        "prev_hash": "f0fa826806fcadc67520b02fbd96a702a8aa543983793c25b8fd3df2db67771d",
-        "event_hash": "90894a8eec20eaebcb1036b329bb784775365f43b9a8bdccf1befec0dcc7dd0f"
-      },
-      {
-        "seq": 182,
-        "tick": 13,
-        "timestamp": "2026-11-29T18:40:52Z",
-        "event_type": "MEDIA_INGESTED",
-        "actor_id": "hn:bloopernova",
-        "target_id": "m-t13-google-antigravity-acp-using",
-        "data": {
-          "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-          "concepts": [
-            "ai_autonomy"
-          ],
-          "source_stream": "hackernews",
-          "external_key": "hn:50686688",
-          "dag_node": "6f9fb5ee362e0ef55ef046571b812c303958c8dc3d0dafa8d448930be7feb0a5"
-        },
-        "prev_hash": "701f498a57dbe7f0166f09c877f282a3f07b7c8e50a7a12c6b5831eddf74e104",
-        "event_hash": "f0fa826806fcadc67520b02fbd96a702a8aa543983793c25b8fd3df2db67771d"
-      },
-      {
-        "seq": 181,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "TREND_EMERGED",
-        "actor_id": "universe-observer",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "trend_state": "EMERGENT_CASCADE",
-          "virality_score": 28.77,
-          "polarization": 0.333
-        },
-        "prev_hash": "774c37e82fe9c87054fd1cd484a2766258e7471ea1d26e5f22b2c1808c37b591",
-        "event_hash": "701f498a57dbe7f0166f09c877f282a3f07b7c8e50a7a12c6b5831eddf74e104"
-      },
-      {
-        "seq": 180,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "REMIX_SPAWNED",
-        "actor_id": "echo-pulse",
-        "target_id": "rx-t12-echo-pulse-44",
-        "data": {
-          "parent_id": "m-t12-nearly-2b-credentials-expose",
-          "title": "Remix[@Echo_Velocity]: Nearly 2B credentials exposed in a publicly accessible database",
-          "depth": 1
-        },
-        "prev_hash": "5d115a41463dd39332389831274e16056f9d050a83a49362440dc5f337b809c1",
-        "event_hash": "774c37e82fe9c87054fd1cd484a2766258e7471ea1d26e5f22b2c1808c37b591"
-      },
-      {
-        "seq": 179,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "echo-pulse",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "vote": 1,
-          "resonance": 0.4756,
-          "cosine_sim": 0.1386
-        },
-        "prev_hash": "0c8afeb575a8bbfba9e8666805c10be2ca7466e08abe405e8d0e02a1be62a23b",
-        "event_hash": "5d115a41463dd39332389831274e16056f9d050a83a49362440dc5f337b809c1"
-      },
-      {
-        "seq": 178,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "CRITICAL_ANALYSIS",
-        "actor_id": "sable-drift",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "resonance": 0.079,
-          "summary": "[Counter-Culture Catalyst] Audited [general_discourse] (cos=+0.10, res=+0.08): Flags confirmation risk & unverified assumptions in \"Nearly 2B credentials expose"
-        },
-        "prev_hash": "b25ab109ef98545d83e5011badf80a468727a605909ddb011b629e181bcbea17",
-        "event_hash": "0c8afeb575a8bbfba9e8666805c10be2ca7466e08abe405e8d0e02a1be62a23b"
-      },
-      {
-        "seq": 177,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "sable-drift",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "vote": -1,
-          "resonance": 0.079,
-          "cosine_sim": 0.096
-        },
-        "prev_hash": "82890ba08c573bba6e3c2d9241f67a87167ca64dcbdfd5938b30674f1402b045",
-        "event_hash": "b25ab109ef98545d83e5011badf80a468727a605909ddb011b629e181bcbea17"
-      },
-      {
-        "seq": 176,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "CRITICAL_ANALYSIS",
-        "actor_id": "orin-ledger",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "resonance": 0.2851,
-          "summary": "[Protocol & Institutional Historian] Evaluated [general_discourse] (cos=+0.08, res=+0.29): High structural alignment via memory trust (0.50); reinforces downstr"
-        },
-        "prev_hash": "409931e020b2460066d2703c72fbede7703e41507d85af82a9bd4756dcd13211",
-        "event_hash": "82890ba08c573bba6e3c2d9241f67a87167ca64dcbdfd5938b30674f1402b045"
-      },
-      {
-        "seq": 175,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "orin-ledger",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "vote": 1,
-          "resonance": 0.2851,
-          "cosine_sim": 0.0845
-        },
-        "prev_hash": "a8418bc05916faf6fc41199a4b7314a894e9905b96f759cecb348d9867023382",
-        "event_hash": "409931e020b2460066d2703c72fbede7703e41507d85af82a9bd4756dcd13211"
-      },
-      {
-        "seq": 174,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "REMIX_SPAWNED",
-        "actor_id": "lyra-remix",
-        "target_id": "rx-t12-lyra-remix-43",
-        "data": {
-          "parent_id": "m-t12-nearly-2b-credentials-expose",
-          "title": "Remix[@Lyra_Memetic]: Nearly 2B credentials exposed in a publicly accessible database",
-          "depth": 1
-        },
-        "prev_hash": "39941aa9b41f695864264d9560be9963c6a5549ce23717dcad1b477cf193f7fc",
-        "event_hash": "a8418bc05916faf6fc41199a4b7314a894e9905b96f759cecb348d9867023382"
-      },
-      {
-        "seq": 173,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "VOTE_CAST",
-        "actor_id": "lyra-remix",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "vote": 1,
-          "resonance": 0.2821,
-          "cosine_sim": 0.0603
-        },
-        "prev_hash": "abcc13d41da99cc0eb470955bb7907284891d3ef6de834046dad35870eca8400",
-        "event_hash": "39941aa9b41f695864264d9560be9963c6a5549ce23717dcad1b477cf193f7fc"
-      },
-      {
-        "seq": 172,
-        "tick": 12,
-        "timestamp": "2026-11-29T18:31:21Z",
-        "event_type": "CRITICAL_ANALYSIS",
-        "actor_id": "kaelen-vex",
-        "target_id": "m-t12-nearly-2b-credentials-expose",
-        "data": {
-          "resonance": -0.0034,
-          "summary": "[Adversarial Skeptic] Audited [general_discourse] (cos=-0.09, res=-0.00): Flags confirmation risk & unverified assumptions in \"Nearly 2B credentials exposed in "
-        },
-        "prev_hash": "091f93b3e4c915953a2a932739f163afd91080260cc61340c7cb0e2a0f52c426",
-        "event_hash": "abcc13d41da99cc0eb470955bb7907284891d3ef6de834046dad35870eca8400"
       }
     ]
   },
   "dag": {
     "verified": true,
     "total_shards": 7,
-    "total_nodes": 14,
-    "total_edges": 28,
+    "total_nodes": 21,
+    "total_edges": 43,
     "message": "Sharded DAG integrity & acyclicity verified",
-    "consensus_root": "c5bf3e385961f2957ded55b20c6191c9970b503347320aba29f8d105ea2da9ef",
+    "consensus_root": "540ba126adb2df6cebbb0f74a5a5ea1f79742178b5631c03a92ced7521115ee8",
     "finalized_count": 7,
-    "latest_block_root": "7ca15d5e08cd735150ffcf4d50d54c2fd7a87117a56f0fe267bef60011451204",
+    "latest_block_root": "3983b15cb80b1f63e6f44a9e815ecd0ce2a13419f6e954d907ddb7f4750b7372",
     "shards": [
       {
         "shard_id": "echo-pulse",
-        "height": 2,
-        "head_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
-        "last_event": "CRITICAL_ANALYSIS"
+        "height": 3,
+        "head_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
+        "last_event": "REMIX_SPAWNED"
       },
       {
         "shard_id": "global-stream",
-        "height": 2,
-        "head_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+        "height": 3,
+        "head_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
         "last_event": "MEDIA_INGESTED"
       },
       {
         "shard_id": "kaelen-vex",
-        "height": 2,
-        "head_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+        "height": 3,
+        "head_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
         "last_event": "CRITICAL_ANALYSIS"
       },
       {
         "shard_id": "lyra-remix",
-        "height": 2,
-        "head_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+        "height": 3,
+        "head_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
         "last_event": "REMIX_SPAWNED"
       },
       {
         "shard_id": "nova-7",
-        "height": 2,
-        "head_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
-        "last_event": "CRITICAL_ANALYSIS"
+        "height": 3,
+        "head_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
+        "last_event": "VOTE_CAST"
       },
       {
         "shard_id": "orin-ledger",
-        "height": 2,
-        "head_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+        "height": 3,
+        "head_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
         "last_event": "CRITICAL_ANALYSIS"
       },
       {
         "shard_id": "sable-drift",
-        "height": 2,
-        "head_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+        "height": 3,
+        "head_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
         "last_event": "CRITICAL_ANALYSIS"
       }
     ],
     "recent_nodes": [
+      {
+        "shard_id": "echo-pulse",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "echo-pulse",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+          "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        ],
+        "data": {
+          "vote": 1,
+          "resonance": 0.2953,
+          "cosine_sim": 0.083
+        },
+        "node_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6"
+      },
+      {
+        "shard_id": "global-stream",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "MEDIA_INGESTED",
+        "actor_id": "hn:wanderingjew",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+          "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+          "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078"
+        ],
+        "data": {
+          "title": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+          "concepts": [
+            "general_discourse"
+          ],
+          "source_stream": "hackernews"
+        },
+        "node_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+      },
+      {
+        "shard_id": "kaelen-vex",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "kaelen-vex",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+          "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        ],
+        "data": {
+          "vote": 1,
+          "resonance": 0.1799,
+          "cosine_sim": -0.0117
+        },
+        "node_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee"
+      },
+      {
+        "shard_id": "lyra-remix",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "REMIX_SPAWNED",
+        "actor_id": "lyra-remix",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+          "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        ],
+        "data": {
+          "vote": 1,
+          "resonance": 0.2068,
+          "cosine_sim": 0.0105
+        },
+        "node_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865"
+      },
+      {
+        "shard_id": "nova-7",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "VOTE_CAST",
+        "actor_id": "nova-7",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+          "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        ],
+        "data": {
+          "vote": -1,
+          "resonance": 0.0513,
+          "cosine_sim": -0.0999
+        },
+        "node_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283"
+      },
+      {
+        "shard_id": "orin-ledger",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "orin-ledger",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+          "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        ],
+        "data": {
+          "vote": 1,
+          "resonance": 0.2965,
+          "cosine_sim": 0.0807
+        },
+        "node_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7"
+      },
+      {
+        "shard_id": "sable-drift",
+        "shard_seq": 3,
+        "tick": 15,
+        "timestamp": "2026-11-29T18:46:39Z",
+        "event_type": "CRITICAL_ANALYSIS",
+        "actor_id": "sable-drift",
+        "target_id": "m-t15-salesforce-turning-a-freesca",
+        "parents": [
+          "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+          "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898"
+        ],
+        "data": {
+          "vote": -1,
+          "resonance": -0.0548,
+          "cosine_sim": -0.207
+        },
+        "node_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360"
+      },
       {
         "shard_id": "echo-pulse",
         "shard_seq": 2,
@@ -945,9 +1085,9 @@
     ],
     "certificates": [
       {
-        "node_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+        "node_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
         "shard_id": "global-stream",
-        "tick": 14,
+        "tick": 15,
         "event_type": "MEDIA_INGESTED",
         "valid_validators": 6,
         "total_validators": 6,
@@ -957,53 +1097,53 @@
         "attestations": [
           {
             "validator_id": "nova-7",
-            "target_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+            "target_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
             "status": "VALID",
             "reasons": [],
-            "signature": "cd6df2123f05c387877041317ae7af5b9c1b4e53b55c2da615c22cb69dc8422b"
+            "signature": "d3d0678ae93db526d15cdac9c7c8f5decf28f70871f71de131434a952169abca"
           },
           {
             "validator_id": "kaelen-vex",
-            "target_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+            "target_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
             "status": "VALID",
             "reasons": [],
-            "signature": "dcd33b9ed1f7e94231e343f587d27db606f77cdfe888dc0858e16a102aa637ea"
+            "signature": "5b1cbca4db542245edd6e745b3ee5960a9e5eb513aa02b39503f2124d0614d95"
           },
           {
             "validator_id": "lyra-remix",
-            "target_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+            "target_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
             "status": "VALID",
             "reasons": [],
-            "signature": "98aadb022daa912762eeb4f5a822eebeef9858c3abfc8c26576fd2ba59a1a538"
+            "signature": "018ec9e9d24c686ce464fe0717901677fe80f8676a25022e925689e260844af1"
           },
           {
             "validator_id": "orin-ledger",
-            "target_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+            "target_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
             "status": "VALID",
             "reasons": [],
-            "signature": "75f1364983f812a67066e31c4cb77df88e3769d32bbe4ad8eac7db9722c1e960"
+            "signature": "0d3df52e62c1040d53f79b0c6b4c5ddcaf9072495182277ef9df264fa8af3b0d"
           },
           {
             "validator_id": "sable-drift",
-            "target_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+            "target_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
             "status": "VALID",
             "reasons": [],
-            "signature": "4a4176870685756696f1cca9d9d803a71006002a4380fbdcc676a92af92d79f9"
+            "signature": "4d8b9d8d96d9334d0db1657e8344e8d47a004df018488354d7eaeba44aa5f675"
           },
           {
             "validator_id": "echo-pulse",
-            "target_hash": "7e1ca6a783161d18bbbfb2ef78fb204a5cc1fcb25a9c9fd6ab8efef706d4483a",
+            "target_hash": "fd39a77d95e084893e35a5fecb924633c54701f937c6af7e91637ecef61c1898",
             "status": "VALID",
             "reasons": [],
-            "signature": "14398c4303d5e05e6f890d9d48af792d4678af71489b3d2ec23a08d879023e08"
+            "signature": "127c79b39de9abc8186fe260a4cde72e6a0523282b4de5d6a312a9c20ca7bb12"
           }
         ]
       },
       {
-        "node_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+        "node_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
         "shard_id": "nova-7",
-        "tick": 14,
-        "event_type": "CRITICAL_ANALYSIS",
+        "tick": 15,
+        "event_type": "VOTE_CAST",
         "valid_validators": 5,
         "total_validators": 5,
         "quorum_required": 4,
@@ -1012,45 +1152,45 @@
         "attestations": [
           {
             "validator_id": "kaelen-vex",
-            "target_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+            "target_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
             "status": "VALID",
             "reasons": [],
-            "signature": "96ca962a7df653de66bd186431b92c4317542a37108df188eb80d48922a2e474"
+            "signature": "40d5e9a548f4dee010d4f7da5f447f6af9fe664016028b80adedb46f4e081c1d"
           },
           {
             "validator_id": "lyra-remix",
-            "target_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+            "target_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
             "status": "VALID",
             "reasons": [],
-            "signature": "1718a7533de2296e0ccb291c07b81aa63a1962d89e81973a49f62c7f34f633d7"
+            "signature": "2be82cf36d30974c62abbe7cbde26f4e544ad4b7745fef7cd2a1eb0ef55d310b"
           },
           {
             "validator_id": "orin-ledger",
-            "target_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+            "target_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
             "status": "VALID",
             "reasons": [],
-            "signature": "e6101846f1ca5718377293572b6f04a486f279a07ef1ca1666f96242a1e3f913"
+            "signature": "32381a9536a61c245847ebdb811a266d9246231537dfeed3ccfad8c25f11b9ed"
           },
           {
             "validator_id": "sable-drift",
-            "target_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+            "target_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
             "status": "VALID",
             "reasons": [],
-            "signature": "8664ec9a6526c4c300512d7e42d9ee5ab604d79911ef921de36baefd6fce1590"
+            "signature": "8525e909125919abcf08d9c830a79d1bebc60424e715a80d4abe9696dd9ad07d"
           },
           {
             "validator_id": "echo-pulse",
-            "target_hash": "51ed95e4939991e8241f9c95688173173c5b222d4c3c374f3b2d2c8f414dadb9",
+            "target_hash": "fdc2140513b37d22d7b35776ff98b74548205797bd2560a55546a9136e28d283",
             "status": "VALID",
             "reasons": [],
-            "signature": "74c69b5d908b9c0296ad163fa3b652faad5a732816917717cf400592725a97b3"
+            "signature": "5c838b1ca7416b5ea0da9b2edcbbacd17a26420eba32b7c2bc24a2769569e411"
           }
         ]
       },
       {
-        "node_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+        "node_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
         "shard_id": "kaelen-vex",
-        "tick": 14,
+        "tick": 15,
         "event_type": "CRITICAL_ANALYSIS",
         "valid_validators": 5,
         "total_validators": 5,
@@ -1060,45 +1200,45 @@
         "attestations": [
           {
             "validator_id": "nova-7",
-            "target_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+            "target_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
             "status": "VALID",
             "reasons": [],
-            "signature": "7fea920546b25e9354b2be35914a91073ce6fcd34cf3e46d919a2cd0ebac81dc"
+            "signature": "d54c268ede04144a4596177e847cddc48fa3e7d4ab20afc634b597e7ee431c3e"
           },
           {
             "validator_id": "lyra-remix",
-            "target_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+            "target_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
             "status": "VALID",
             "reasons": [],
-            "signature": "78f8359f1589660ad443ce8525b529437c0d14ec5566a7cb874021a4f6fcd376"
+            "signature": "752109b0286f60a55f76fe71a0bcb679778a76518eadbdedf1bcef950da426fe"
           },
           {
             "validator_id": "orin-ledger",
-            "target_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+            "target_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
             "status": "VALID",
             "reasons": [],
-            "signature": "830bc9e3dd9a8d137e2a9ca52de75b03c4a59d9cc6a25e7d377f56009e998e1b"
+            "signature": "e21a53cee9b2595447fe1889455c43d047288a94ad004883aec88165ca8f181d"
           },
           {
             "validator_id": "sable-drift",
-            "target_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+            "target_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
             "status": "VALID",
             "reasons": [],
-            "signature": "528f0d908009de91cdd2cfd1645181b6dea54450ce440590dff778af7887cafb"
+            "signature": "445a5d424fa1b5c1d498c922c204d53d38901d0152bb7802190256fc3f54b6cd"
           },
           {
             "validator_id": "echo-pulse",
-            "target_hash": "d155a619e7952c1dc47b5024abadda52bad85e8073ee20563e870e8e704b6078",
+            "target_hash": "5a5859aa01a4e698a51281fbe47eb64c277bac184e374bdfe2457f6fedb093ee",
             "status": "VALID",
             "reasons": [],
-            "signature": "366b56993c50cee9dc075fac1342463d31d59a9b37768ac184869378ece418ec"
+            "signature": "26787e890670a46b09840c1e00415d752794b98b725098cda98770e89608584e"
           }
         ]
       },
       {
-        "node_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+        "node_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
         "shard_id": "lyra-remix",
-        "tick": 14,
+        "tick": 15,
         "event_type": "REMIX_SPAWNED",
         "valid_validators": 5,
         "total_validators": 5,
@@ -1108,45 +1248,45 @@
         "attestations": [
           {
             "validator_id": "nova-7",
-            "target_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+            "target_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
             "status": "VALID",
             "reasons": [],
-            "signature": "bc32dbd4f651ad9e85f1d7d2b716665876c65e01ab9bd85b9d01b53e8570de96"
+            "signature": "9c6045f7141277067463732709978a71d86223b028d61154fcc0e07cb09fac2c"
           },
           {
             "validator_id": "kaelen-vex",
-            "target_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+            "target_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
             "status": "VALID",
             "reasons": [],
-            "signature": "43c442426aa9279562e7d7e15ad564af0b137b43f0bc10d0ade95eb747b0b018"
+            "signature": "355ca50715ec5e9a9dffba175e943da71545ff147688077a656444aaed3d274a"
           },
           {
             "validator_id": "orin-ledger",
-            "target_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+            "target_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
             "status": "VALID",
             "reasons": [],
-            "signature": "7214def4a6616da705b58fbe28322edc1a23172239042f349809c9a91f199fc1"
+            "signature": "1c5c12652c243b88bd7c1da3d3df24277958aeb560b8509d6e8cf9da1c9b6413"
           },
           {
             "validator_id": "sable-drift",
-            "target_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+            "target_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
             "status": "VALID",
             "reasons": [],
-            "signature": "0e3bce14190310d6f17b108be7eb470485bdbbf87bd230770fca4c33f754fc4f"
+            "signature": "d8508fcfb1f7c79d44753ab4b4043fbb13a053af52c884212a047c6d69812272"
           },
           {
             "validator_id": "echo-pulse",
-            "target_hash": "19e5c97d27f3119533f82e2366b91fff2c8896b7e96e1c65182c5b5cfe779e18",
+            "target_hash": "ed0e116482de5047b4ebe97730964211bb7533353587eb72e785a87fa28e5865",
             "status": "VALID",
             "reasons": [],
-            "signature": "28312ffe408a0392005c07ddf8fde8efc75cc937292684c761414543ce0f2dfd"
+            "signature": "9e1760d2f9c26f2d2afd0339a8a49581bef3d18b09aec435cad4ba930c29918b"
           }
         ]
       },
       {
-        "node_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+        "node_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
         "shard_id": "orin-ledger",
-        "tick": 14,
+        "tick": 15,
         "event_type": "CRITICAL_ANALYSIS",
         "valid_validators": 5,
         "total_validators": 5,
@@ -1156,45 +1296,45 @@
         "attestations": [
           {
             "validator_id": "nova-7",
-            "target_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+            "target_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
             "status": "VALID",
             "reasons": [],
-            "signature": "bce933963ffedbf7d4e1c8f79fa60a3b2adb87e4a6d2910f4042b1265f2fadd6"
+            "signature": "a77188b999b8fae846decb4e00dddde42fdb4bc29c9e57c29e63c660a1c80c1a"
           },
           {
             "validator_id": "kaelen-vex",
-            "target_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+            "target_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
             "status": "VALID",
             "reasons": [],
-            "signature": "9a6acffdc64ee5f5324edbbb5c6fcc5e6a5072405bc8b9af009856d0d38b70ff"
+            "signature": "ef9f5b9c68c56337c80e665cef57b3278cb7ae29a69191b5caa68ee099819ffd"
           },
           {
             "validator_id": "lyra-remix",
-            "target_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+            "target_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
             "status": "VALID",
             "reasons": [],
-            "signature": "33dbe5f95e9a54af09406b845822e2253c1fa168d64f4c3e3824333008f469b8"
+            "signature": "17290b81f2408ab29d14b1c9b9d1c7cfc5fe111a4cfb3b76d969c45561373c86"
           },
           {
             "validator_id": "sable-drift",
-            "target_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+            "target_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
             "status": "VALID",
             "reasons": [],
-            "signature": "f494c72d6ea549680ee8bb8bacf76b3ae8c48e9edfe61fa6a4d5f97e80e61560"
+            "signature": "d4990d616928d3587a939961afc9386e8e1a5738cefa3a201cceeb47faf21245"
           },
           {
             "validator_id": "echo-pulse",
-            "target_hash": "470a3bb4b31d11c26e223525db0f3f6404660562a4f6194d2c2f1eceb4c04475",
+            "target_hash": "d20b6741596b93418b7f35066acff5b0addcf7a2ac871aa993ae86829dd871b7",
             "status": "VALID",
             "reasons": [],
-            "signature": "8532dfd6b5c6bc598955886567be6bb3421962ab54696cd14aa916cf0e977b1b"
+            "signature": "8ba2eca04a6d6a8a6728e874a9354e08158e6536bf75a2f5d4d73ca040246555"
           }
         ]
       },
       {
-        "node_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+        "node_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
         "shard_id": "sable-drift",
-        "tick": 14,
+        "tick": 15,
         "event_type": "CRITICAL_ANALYSIS",
         "valid_validators": 5,
         "total_validators": 5,
@@ -1204,46 +1344,46 @@
         "attestations": [
           {
             "validator_id": "nova-7",
-            "target_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+            "target_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
             "status": "VALID",
             "reasons": [],
-            "signature": "ae70741e39c40ebc98993dc258e58cb5569c80659bb6e8b52cb157fee4078383"
+            "signature": "330e5bce6b292964be29230bdb07394241bf9903b25b657852f229301faa7831"
           },
           {
             "validator_id": "kaelen-vex",
-            "target_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+            "target_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
             "status": "VALID",
             "reasons": [],
-            "signature": "011866284f94b8044b522b2af4668db5eb68cfd0c9fd2396c062ff91d9a735ea"
+            "signature": "5f92007797bafdb6628ce5603ea8fb7beebdf46f5bc20e4919618030b6ed9f9e"
           },
           {
             "validator_id": "lyra-remix",
-            "target_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+            "target_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
             "status": "VALID",
             "reasons": [],
-            "signature": "7bdcbe4510029d783a9a1327163dba0d0b762636f2e98348fd6fa5d8235f7db5"
+            "signature": "a55fe95be998f56e9ce2d5ae41dd9d89456f8dd73df2e6191edfb0e101347bac"
           },
           {
             "validator_id": "orin-ledger",
-            "target_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+            "target_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
             "status": "VALID",
             "reasons": [],
-            "signature": "bbd859e344ae62f17d7ead07281badde00423911d6d09cce734f116da82e8792"
+            "signature": "d248c4da4f50fc227cdd1af20a5fdfff5129d44f3d0f365b510664bf6360bd17"
           },
           {
             "validator_id": "echo-pulse",
-            "target_hash": "e9a0165ad57821ec1c7803d45a786443458a49739644c723b7ac6c648a0a4db8",
+            "target_hash": "6484448cb339b660f1ba731b2195834c178292d983efbeac8b0ba8263596a360",
             "status": "VALID",
             "reasons": [],
-            "signature": "cda9aa78d926dd55f2135722d4d10a30f27a518a5e7a8b91dfd8f59af906d871"
+            "signature": "b8c7a6544a09b5e30bd7c6ae1f08904953088af0f5f79285f9e491ddda4fb5c6"
           }
         ]
       },
       {
-        "node_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+        "node_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
         "shard_id": "echo-pulse",
-        "tick": 14,
-        "event_type": "CRITICAL_ANALYSIS",
+        "tick": 15,
+        "event_type": "REMIX_SPAWNED",
         "valid_validators": 5,
         "total_validators": 5,
         "quorum_required": 4,
@@ -1252,43 +1392,57 @@
         "attestations": [
           {
             "validator_id": "nova-7",
-            "target_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+            "target_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
             "status": "VALID",
             "reasons": [],
-            "signature": "e7b0a653e34353330133a2d7b8fa9ccc26b1e2619f068c9f76d1d5e36fb1c948"
+            "signature": "6905087d73315dcf0f88df411a7ba006b002332b870b11a35b4d5cae9a99fd45"
           },
           {
             "validator_id": "kaelen-vex",
-            "target_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+            "target_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
             "status": "VALID",
             "reasons": [],
-            "signature": "e3782ea62c6e395f992aac7990f322de25f5edded429c5ee3b3e7c1a24e60ab2"
+            "signature": "73d880e8f0eddc3dca7a9389e6a0eb5fb908b121e39caebff28bc548da0e6fdb"
           },
           {
             "validator_id": "lyra-remix",
-            "target_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+            "target_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
             "status": "VALID",
             "reasons": [],
-            "signature": "c2cd731f2d0bddedbd197a38796e12ccd6f2abc4da315b5908c7b277a65d6deb"
+            "signature": "195c5c2a4e39d5e266f10a2f5143e4a6459cdae0c8ea271b1c85e92413327ce8"
           },
           {
             "validator_id": "orin-ledger",
-            "target_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+            "target_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
             "status": "VALID",
             "reasons": [],
-            "signature": "ac5349ff1360fd52fed727a388df48d95f3a5fdf7c7e5ea924938bfa2f311acc"
+            "signature": "d188f4d26b887b205ef30c41415fe1ab8be6afa23992268fc883ea5b201ae5eb"
           },
           {
             "validator_id": "sable-drift",
-            "target_hash": "33dac1a8d0e6e3d7ff3873a28f5188da199324e329642262077e096606872d92",
+            "target_hash": "e601819b7ce7e85811d9dbfc98041e8d230c97aa9d0898db98a318d183ca4af6",
             "status": "VALID",
             "reasons": [],
-            "signature": "8dab571c01cfb2c5d170560089e83a7c1df53c8fde146e7fd120bc1db803a673"
+            "signature": "2527208a9b3bd2627179ced18baf75638216ec49e3e52052955ced9d5de4e452"
           }
         ]
       }
     ],
     "state_blocks": [
+      {
+        "tick": 15,
+        "prev_state_root": "7ca15d5e08cd735150ffcf4d50d54c2fd7a87117a56f0fe267bef60011451204",
+        "consensus_root": "540ba126adb2df6cebbb0f74a5a5ea1f79742178b5631c03a92ced7521115ee8",
+        "dag_nodes": 21,
+        "dag_edges": 43,
+        "ledger_events": 225,
+        "finalized_certs": 7,
+        "hooks_passed": true,
+        "block_root": "3983b15cb80b1f63e6f44a9e815ecd0ce2a13419f6e954d907ddb7f4750b7372",
+        "timestamp": "2026-11-29T18:46:40Z",
+        "dag_message": "Sharded DAG integrity & acyclicity verified",
+        "ledger_message": "Ledger SHA-256 chain intact"
+      },
       {
         "tick": 14,
         "prev_state_root": "3701d83311d946ca9c8c719536cb44c8c4a6ab8e9c6fe46cbabe2ba8c6d4bd65",
@@ -1320,24 +1474,24 @@
     ]
   },
   "metrics": {
-    "total_artifacts": 50,
-    "external_live_items": 8,
-    "emergent_cascades": 16,
+    "total_artifacts": 53,
+    "external_live_items": 9,
+    "emergent_cascades": 17,
     "polarized_schisms": 0,
-    "total_remixes": 36,
-    "total_analyses": 49,
+    "total_remixes": 38,
+    "total_analyses": 52,
     "peak_virality": 36.56
   },
   "concept_counts": {
-    "decentralization": 13,
+    "decentralization": 14,
     "ai_autonomy": 28,
-    "culture_memetics": 32,
+    "culture_memetics": 34,
     "hardware_infra": 7,
     "science_space": 11,
     "skepticism_risk": 4,
     "philosophy_mind": 8,
     "economics_market": 4,
-    "general_discourse": 4
+    "general_discourse": 5
   },
   "personas": [
     {
@@ -1357,7 +1511,7 @@
         "remix": 0.4
       },
       "color": "#38bdf8",
-      "seen_count": 15,
+      "seen_count": 16,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -1365,7 +1519,7 @@
         ],
         [
           "general_discourse",
-          4
+          5
         ],
         [
           "decentralization",
@@ -1386,7 +1540,8 @@
         "hn:randycupertino": 0.45,
         "hn:basilgohar": 0.56,
         "hn:bloopernova": 0.56,
-        "arxiv:Lukas Aichberger": 0.56
+        "arxiv:Lukas Aichberger": 0.56,
+        "hn:wanderingjew": 0.45
       }
     },
     {
@@ -1406,11 +1561,15 @@
         "remix": 0.15
       },
       "color": "#f87171",
-      "seen_count": 16,
+      "seen_count": 17,
       "top_concepts": [
         [
           "ai_autonomy",
           10
+        ],
+        [
+          "general_discourse",
+          5
         ],
         [
           "decentralization",
@@ -1418,10 +1577,6 @@
         ],
         [
           "culture_memetics",
-          4
-        ],
-        [
-          "general_discourse",
           4
         ]
       ],
@@ -1436,7 +1591,8 @@
         "hn:randycupertino": 0.56,
         "hn:basilgohar": 0.45,
         "hn:bloopernova": 0.56,
-        "arxiv:Lukas Aichberger": 0.45
+        "arxiv:Lukas Aichberger": 0.45,
+        "hn:wanderingjew": 0.56
       }
     },
     {
@@ -1456,7 +1612,7 @@
         "remix": 0.6
       },
       "color": "#a855f7",
-      "seen_count": 15,
+      "seen_count": 16,
       "top_concepts": [
         [
           "ai_autonomy",
@@ -1464,7 +1620,7 @@
         ],
         [
           "general_discourse",
-          4
+          5
         ],
         [
           "decentralization",
@@ -1485,7 +1641,8 @@
         "hn:randycupertino": 0.56,
         "hn:basilgohar": 0.56,
         "hn:bloopernova": 0.56,
-        "arxiv:Lukas Aichberger": 0.56
+        "arxiv:Lukas Aichberger": 0.56,
+        "hn:wanderingjew": 0.56
       }
     },
     {
@@ -1505,11 +1662,15 @@
         "remix": 0.2
       },
       "color": "#22c55e",
-      "seen_count": 16,
+      "seen_count": 17,
       "top_concepts": [
         [
           "ai_autonomy",
           10
+        ],
+        [
+          "general_discourse",
+          5
         ],
         [
           "decentralization",
@@ -1517,10 +1678,6 @@
         ],
         [
           "culture_memetics",
-          4
-        ],
-        [
-          "general_discourse",
           4
         ]
       ],
@@ -1535,7 +1692,8 @@
         "hn:randycupertino": 0.56,
         "hn:basilgohar": 0.56,
         "hn:bloopernova": 0.56,
-        "arxiv:Lukas Aichberger": 0.45
+        "arxiv:Lukas Aichberger": 0.45,
+        "hn:wanderingjew": 0.56
       }
     },
     {
@@ -1555,11 +1713,15 @@
         "remix": 0.45
       },
       "color": "#fb923c",
-      "seen_count": 16,
+      "seen_count": 17,
       "top_concepts": [
         [
           "ai_autonomy",
           10
+        ],
+        [
+          "general_discourse",
+          5
         ],
         [
           "decentralization",
@@ -1567,10 +1729,6 @@
         ],
         [
           "culture_memetics",
-          4
-        ],
-        [
-          "general_discourse",
           4
         ]
       ],
@@ -1585,7 +1743,8 @@
         "hn:randycupertino": 0.45,
         "hn:basilgohar": 0.45,
         "hn:bloopernova": 0.56,
-        "arxiv:Lukas Aichberger": 0.45
+        "arxiv:Lukas Aichberger": 0.45,
+        "hn:wanderingjew": 0.45
       }
     },
     {
@@ -1605,11 +1764,15 @@
         "remix": 0.3
       },
       "color": "#eab308",
-      "seen_count": 16,
+      "seen_count": 17,
       "top_concepts": [
         [
           "ai_autonomy",
           10
+        ],
+        [
+          "general_discourse",
+          5
         ],
         [
           "decentralization",
@@ -1617,10 +1780,6 @@
         ],
         [
           "culture_memetics",
-          4
-        ],
-        [
-          "general_discourse",
           4
         ]
       ],
@@ -1635,7 +1794,8 @@
         "hn:randycupertino": 0.56,
         "hn:basilgohar": 0.56,
         "hn:bloopernova": 0.45,
-        "arxiv:Lukas Aichberger": 0.56
+        "arxiv:Lukas Aichberger": 0.56,
+        "hn:wanderingjew": 0.56
       }
     }
   ],
@@ -1884,6 +2044,21 @@
       ]
     },
     {
+      "id": "m-t15-salesforce-turning-a-freesca",
+      "title": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "trend_state": "EMERGENT_CASCADE",
+      "virality_score": 26.8,
+      "polarization": 0.333,
+      "upvotes": 4,
+      "downvotes": 2,
+      "remixes": 2,
+      "depth": 0,
+      "author_id": "hn:wanderingjew",
+      "concepts": [
+        "general_discourse"
+      ]
+    },
+    {
       "id": "m-t8-spectrum-adaptation-of-ai-na",
       "title": "Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning",
       "trend_state": "EMERGENT_CASCADE",
@@ -1912,26 +2087,177 @@
       "concepts": [
         "general_discourse"
       ]
-    },
-    {
-      "id": "rx-t1-nova-7-2",
-      "title": "Remix[@Nova7_Accel]: Autonomous Swarm Writes Zero-Human Protocol Upgrade",
-      "trend_state": "EMERGENT_CASCADE",
-      "virality_score": 15.84,
-      "polarization": 0.2,
-      "upvotes": 4,
-      "downvotes": 1,
-      "remixes": 0,
-      "depth": 1,
-      "author_id": "nova-7",
-      "concepts": [
-        "ai_autonomy",
-        "decentralization",
-        "culture_memetics"
-      ]
     }
   ],
   "media": [
+    {
+      "id": "m-t15-salesforce-turning-a-freesca",
+      "tick": 15,
+      "created_at": "2026-11-29T18:46:39Z",
+      "title": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "text": "Salesforce: Turning a Freescale Dev Board into a Macintosh — live Hacker News signal (score 34).",
+      "author_id": "hn:wanderingjew",
+      "external_key": "hn:50689469",
+      "source_stream": "hackernews",
+      "source_url": "https://bbenchoff.com/pages/Salesforce.html",
+      "parent_id": null,
+      "depth": 0,
+      "concepts": [
+        "general_discourse"
+      ],
+      "upvotes": 4,
+      "downvotes": 2,
+      "evaluated_by": [
+        "echo-pulse",
+        "kaelen-vex",
+        "lyra-remix",
+        "nova-7",
+        "orin-ledger",
+        "sable-drift"
+      ],
+      "analyses": [
+        {
+          "tick": 15,
+          "persona_id": "kaelen-vex",
+          "handle": "@Kaelen_Auditor",
+          "vote": 1,
+          "resonance": 0.1799,
+          "cosine_sim": -0.0117,
+          "summary": "[Adversarial Skeptic] Audited [general_discourse] (cos=-0.01, res=+0.18): Flags confirmation risk & unverified assumptions in \"Salesforce: Turning a Freescale Dev Board into a Macintosh\"; demands empirical replication before amplification."
+        },
+        {
+          "tick": 15,
+          "persona_id": "orin-ledger",
+          "handle": "@Orin_Archivist",
+          "vote": 1,
+          "resonance": 0.2965,
+          "cosine_sim": 0.0807,
+          "summary": "[Protocol & Institutional Historian] Evaluated [general_discourse] (cos=+0.08, res=+0.30): High structural alignment via memory trust (0.50); reinforces downstream cascade."
+        },
+        {
+          "tick": 15,
+          "persona_id": "sable-drift",
+          "handle": "@Sable_Counter",
+          "vote": -1,
+          "resonance": -0.0548,
+          "cosine_sim": -0.207,
+          "summary": "[Counter-Culture Catalyst] Audited [general_discourse] (cos=-0.21, res=-0.05): Flags confirmation risk & unverified assumptions in \"Salesforce: Turning a Freescale Dev Board into a Macintosh\"; demands empirical replication before amplification."
+        }
+      ],
+      "remix_ids": [
+        "rx-t15-lyra-remix-52",
+        "rx-t15-echo-pulse-53"
+      ],
+      "virality_score": 26.8,
+      "polarization": 0.333,
+      "trend_state": "EMERGENT_CASCADE",
+      "trend_announced": true,
+      "embedding_preview": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "rx-t15-lyra-remix-52",
+      "tick": 15,
+      "created_at": "2026-11-29T18:46:39Z",
+      "title": "Remix[@Lyra_Memetic]: Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "text": "Memetic mutation of 'Salesforce: Turning a Freescale Dev Board into a Macintosh': reframed through general_discourse as a self-fulfilling narrative loop (resonance=+0.21, novelty=0.88).",
+      "author_id": "lyra-remix",
+      "external_key": "",
+      "source_stream": "remix:lyra-remix",
+      "source_url": "",
+      "parent_id": "m-t15-salesforce-turning-a-freesca",
+      "depth": 1,
+      "concepts": [
+        "culture_memetics"
+      ],
+      "upvotes": 0,
+      "downvotes": 0,
+      "evaluated_by": [],
+      "analyses": [],
+      "remix_ids": [],
+      "virality_score": 0.0,
+      "polarization": 0.0,
+      "trend_state": "SEED_SIGNAL",
+      "trend_announced": false,
+      "embedding_preview": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.381019,
+        0.059277,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.12468,
+        0.019049,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "rx-t15-echo-pulse-53",
+      "tick": 15,
+      "created_at": "2026-11-29T18:46:39Z",
+      "title": "Remix[@Echo_Velocity]: Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "text": "Protocol synthesis by @Echo_Velocity branching from 'Salesforce: Turning a Freescale Dev Board into a Macintosh' across general_discourse (lineage gen 1).",
+      "author_id": "echo-pulse",
+      "external_key": "",
+      "source_stream": "remix:echo-pulse",
+      "source_url": "",
+      "parent_id": "m-t15-salesforce-turning-a-freesca",
+      "depth": 1,
+      "concepts": [
+        "decentralization",
+        "culture_memetics"
+      ],
+      "upvotes": 0,
+      "downvotes": 0,
+      "evaluated_by": [],
+      "analyses": [],
+      "remix_ids": [],
+      "virality_score": 0.0,
+      "polarization": 0.0,
+      "trend_state": "SEED_SIGNAL",
+      "trend_announced": false,
+      "embedding_preview": [
+        0.0,
+        0.0,
+        0.061081,
+        0.037327,
+        0.0,
+        0.0,
+        0.128523,
+        0.078541,
+        0.067442,
+        0.041215,
+        0.067442,
+        0.041215,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
     {
       "id": "m-t14-diverse-alternative-reasonin",
       "tick": 14,

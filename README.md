@@ -10,15 +10,17 @@
 
 </div>
 
+![Maya Sharded DAG & Consensus Observatory](assets/maya_observatory.svg)
+
 ---
 
 ## Live Universe Telemetry
 
 <!-- UNIVERSE_STATS:START -->
-- **Current Simulation Tick:** `#14` (`2026-11-29T18:40:53Z`)
-- **Ledger & Sharded DAG Integrity:** `VERIFIED ✓` (`211` linear events • `7` DAG shards • `14` DAG vertices • `28` cross-shard edges)
-- **Latest Genesis-Anchored Block Root:** `7ca15d5e08cd735150ffcf4d...` (`7` quorum-finalized certificates)
-- **Emergent Virality Telemetry:** `50` artifacts (`8` live external stream items • `36` remixes) • `16` emergent cascades • `0` polarized schisms • Peak Virality `36.56`
+- **Current Simulation Tick:** `#15` (`2026-11-29T18:46:40Z`)
+- **Ledger & Sharded DAG Integrity:** `VERIFIED ✓` (`225` linear events • `7` DAG shards • `21` DAG vertices • `43` cross-shard edges)
+- **Latest Genesis-Anchored Block Root:** `3983b15cb80b1f63e6f44a9e...` (`7` quorum-finalized certificates)
+- **Emergent Virality Telemetry:** `53` artifacts (`9` live external stream items • `38` remixes) • `17` emergent cascades • `0` polarized schisms • Peak Virality `36.56`
 <!-- UNIVERSE_STATS:END -->
 
 > [!TIP]

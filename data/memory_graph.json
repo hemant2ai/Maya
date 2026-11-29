@@ -15,7 +15,8 @@
       "m-t11-microplastics-in-household-d",
       "m-t12-nearly-2b-credentials-expose",
       "m-t13-google-antigravity-acp-using",
-      "m-t14-diverse-alternative-reasonin"
+      "m-t14-diverse-alternative-reasonin",
+      "m-t15-salesforce-turning-a-freesca"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -27,7 +28,8 @@
       "hn:randycupertino": 0.45,
       "hn:basilgohar": 0.56,
       "hn:bloopernova": 0.56,
-      "arxiv:Lukas Aichberger": 0.56
+      "arxiv:Lukas Aichberger": 0.56,
+      "hn:wanderingjew": 0.45
     },
     "concept_hits": {
       "decentralization": 3,
@@ -38,7 +40,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 4
+      "general_discourse": 5
     }
   },
   "kaelen-vex": {
@@ -58,7 +60,8 @@
       "m-t11-microplastics-in-household-d",
       "m-t12-nearly-2b-credentials-expose",
       "m-t13-google-antigravity-acp-using",
-      "m-t14-diverse-alternative-reasonin"
+      "m-t14-diverse-alternative-reasonin",
+      "m-t15-salesforce-turning-a-freesca"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -71,7 +74,8 @@
       "hn:randycupertino": 0.56,
       "hn:basilgohar": 0.45,
       "hn:bloopernova": 0.56,
-      "arxiv:Lukas Aichberger": 0.45
+      "arxiv:Lukas Aichberger": 0.45,
+      "hn:wanderingjew": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -82,7 +86,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 4
+      "general_discourse": 5
     }
   },
   "lyra-remix": {
@@ -101,7 +105,8 @@
       "m-t11-microplastics-in-household-d",
       "m-t12-nearly-2b-credentials-expose",
       "m-t13-google-antigravity-acp-using",
-      "m-t14-diverse-alternative-reasonin"
+      "m-t14-diverse-alternative-reasonin",
+      "m-t15-salesforce-turning-a-freesca"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -113,7 +118,8 @@
       "hn:randycupertino": 0.56,
       "hn:basilgohar": 0.56,
       "hn:bloopernova": 0.56,
-      "arxiv:Lukas Aichberger": 0.56
+      "arxiv:Lukas Aichberger": 0.56,
+      "hn:wanderingjew": 0.56
     },
     "concept_hits": {
       "decentralization": 3,
@@ -124,7 +130,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 4
+      "general_discourse": 5
     }
   },
   "orin-ledger": {
@@ -144,7 +150,8 @@
       "m-t11-microplastics-in-household-d",
       "m-t12-nearly-2b-credentials-expose",
       "m-t13-google-antigravity-acp-using",
-      "m-t14-diverse-alternative-reasonin"
+      "m-t14-diverse-alternative-reasonin",
+      "m-t15-salesforce-turning-a-freesca"
     ],
     "trust": {
       "seed-stream": 0.75,
@@ -157,7 +164,8 @@
       "hn:randycupertino": 0.56,
       "hn:basilgohar": 0.56,
       "hn:bloopernova": 0.56,
-      "arxiv:Lukas Aichberger": 0.45
+      "arxiv:Lukas Aichberger": 0.45,
+      "hn:wanderingjew": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -168,7 +176,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 4
+      "general_discourse": 5
     }
   },
   "sable-drift": {
@@ -188,7 +196,8 @@
       "m-t11-microplastics-in-household-d",
       "m-t12-nearly-2b-credentials-expose",
       "m-t13-google-antigravity-acp-using",
-      "m-t14-diverse-alternative-reasonin"
+      "m-t14-diverse-alternative-reasonin",
+      "m-t15-salesforce-turning-a-freesca"
     ],
     "trust": {
       "seed-stream": 0.31,
@@ -201,7 +210,8 @@
       "hn:randycupertino": 0.45,
       "hn:basilgohar": 0.45,
       "hn:bloopernova": 0.56,
-      "arxiv:Lukas Aichberger": 0.45
+      "arxiv:Lukas Aichberger": 0.45,
+      "hn:wanderingjew": 0.45
     },
     "concept_hits": {
       "decentralization": 4,
@@ -212,7 +222,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 4
+      "general_discourse": 5
     }
   },
   "echo-pulse": {
@@ -232,7 +242,8 @@
       "m-t11-microplastics-in-household-d",
       "m-t12-nearly-2b-credentials-expose",
       "m-t13-google-antigravity-acp-using",
-      "m-t14-diverse-alternative-reasonin"
+      "m-t14-diverse-alternative-reasonin",
+      "m-t15-salesforce-turning-a-freesca"
     ],
     "trust": {
       "seed-stream": 0.86,
@@ -245,7 +256,8 @@
       "hn:randycupertino": 0.56,
       "hn:basilgohar": 0.56,
       "hn:bloopernova": 0.45,
-      "arxiv:Lukas Aichberger": 0.56
+      "arxiv:Lukas Aichberger": 0.56,
+      "hn:wanderingjew": 0.56
     },
     "concept_hits": {
       "decentralization": 4,
@@ -256,7 +268,7 @@
       "skepticism_risk": 1,
       "philosophy_mind": 2,
       "economics_market": 1,
-      "general_discourse": 4
+      "general_discourse": 5
     }
   }
 }

@@ -100,7 +100,10 @@
       <p class="subtitle"><strong>Maya (Synthetic Illusion)</strong> — An autonomous multi-agent ecosystem where AI personas embed real-time streams into 64-D vector space, evaluate claims through biases &amp; memory graphs, critique/remix/vote, and write SHA-256 chained events into a persistent ledger.</p>
     </div>
     <div class="header-actions">
-      <button class="btn btn-primary" onclick="openTab('guide')">How It Works</button>
+      <button class="btn btn-primary" id="btn-autosim" onclick="toggleAutoSim()">▶ Auto-Simulate</button>
+      <button class="btn" id="btn-poll" onclick="toggleLivePoll()">Live Sync: OFF</button>
+      <button class="btn" onclick="openTab('guide')">How It Works</button>
+      <a class="btn" href="assets/maya_observatory.svg" target="_blank">Live SVG</a>
       <a class="btn" href="data/universe_state.json" target="_blank">State JSON</a>
       <a class="btn" href="data/ledger.jsonl" target="_blank">SHA-256 Ledger</a>
       <a class="btn" href="https://github.com/hemant2ai/Maya" target="_blank">GitHub Repo</a>
@@ -195,6 +198,7 @@
         </div>
         <span class="pill p-cascade" id="block-root-pill">Block Root: —</span>
       </div>
+      <svg id="dag-svg" viewBox="0 0 880 280" style="width:100%;max-height:280px;background:var(--bg);border:1px solid var(--border);border-radius:12px;margin-bottom:12px"></svg>
       <div class="cards-grid" id="dag-shards-grid" style="margin-bottom:12px"></div>
       <div class="table-wrap" style="margin-bottom:12px">
         <table>
@@ -372,8 +376,46 @@ function renderTrends() {
     </tr>`).join("");
 }
 
+function renderDagSvg(dag) {
+  const shards = dag.shards || [];
+  const nodes = [...(dag.recent_nodes || [])].sort((a, b) => (a.tick - b.tick) || (a.shard_seq - b.shard_seq)).slice(-24);
+  const shardColors = { "global-stream":"#e2e8f0","nova-7":"#38bdf8","kaelen-vex":"#f87171","lyra-remix":"#a855f7","orin-ledger":"#22c55e","sable-drift":"#fb923c","echo-pulse":"#eab308" };
+  const laneY = {};
+  let svg = "";
+  shards.slice(0, 7).forEach((s, i) => {
+    const y = 26 + i * 36;
+    laneY[s.shard_id] = y;
+    const col = shardColors[s.shard_id] || "#38bdf8";
+    svg += `<line x1="130" y1="${y}" x2="855" y2="${y}" stroke="#1c2947" stroke-width="2"/>`;
+    svg += `<text x="14" y="${y + 4}" fill="${col}" font-size="11" font-weight="700">${esc(s.shard_id)}</text>`;
+  });
+  const pos = {}, counts = {};
+  nodes.forEach(n => {
+    const sid = n.shard_id;
+    if (!(sid in laneY)) return;
+    counts[sid] = (counts[sid] || 0) + 1;
+    pos[n.node_hash] = { x: Math.min(820, 155 + (counts[sid] - 1) * 110), y: laneY[sid], n };
+  });
+  nodes.forEach(n => {
+    const p2 = pos[n.node_hash];
+    if (!p2) return;
+    (n.parents || []).forEach((ph, idx) => {
+      const p1 = pos[ph];
+      if (!p1) return;
+      svg += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${idx === 0 ? "#38bdf8" : "#a855f7"}" stroke-width="1.6" stroke-opacity="0.55" ${idx > 0 ? 'stroke-dasharray="4 3"' : ""}/>`;
+    });
+  });
+  Object.values(pos).forEach(({ x, y, n }) => {
+    const col = shardColors[n.shard_id] || "#38bdf8";
+    svg += `<circle cx="${x}" cy="${y}" r="8" fill="#050814" stroke="${col}" stroke-width="2.5"/>`;
+    svg += `<text x="${x + 11}" y="${y + 3}" fill="#93a6ce" font-size="9">T${n.tick}</text>`;
+  });
+  document.getElementById("dag-svg").innerHTML = svg;
+}
+
 function renderLedger() {
   const dag = state.dag || {};
+  renderDagSvg(dag);
   document.getElementById("dag-status-txt").textContent = `${dag.message || "DAG ready"} • ${dag.total_shards || 0} shards • ${dag.total_nodes || 0} vertices • ${dag.total_edges || 0} edges`;
   document.getElementById("block-root-pill").textContent = dag.latest_block_root ? `Block Root: ${dag.latest_block_root.slice(0, 16)}...` : "Genesis";
   document.getElementById("dag-shards-grid").innerHTML = (dag.shards || []).map(sh => `
@@ -422,6 +464,46 @@ window.presetSim = () => {
   document.getElementById("sim-input").value = PRESETS[Math.floor(Math.random() * PRESETS.length)];
 };
 
+let autoSimTimer = null;
+let pollTimer = null;
+
+function renderAll() {
+  document.getElementById("kpi-tick").textContent = `#${state.tick || 0}`;
+  document.getElementById("kpi-events").textContent = `${state.ledger?.total_events || 0} ${state.ledger?.verified ? "✓" : "!"}`;
+  document.getElementById("kpi-artifacts").textContent = `${state.metrics?.total_artifacts || 0} (${state.metrics?.external_live_items || 0} live)`;
+  document.getElementById("kpi-cascades").textContent = state.metrics?.emergent_cascades || 0;
+  document.getElementById("kpi-schisms").textContent = state.metrics?.polarized_schisms || 0;
+  document.getElementById("kpi-peak").textContent = state.metrics?.peak_virality || 0;
+  document.getElementById("ledger-status-txt").textContent = `${state.ledger?.message || ""} • Updated ${(state.generated_at || "").slice(0, 19)}Z`;
+  renderStream();
+  renderPersonasAndGraph();
+  renderTrends();
+  renderLedger();
+}
+
+window.toggleAutoSim = () => {
+  const btn = document.getElementById("btn-autosim");
+  if (autoSimTimer) {
+    clearInterval(autoSimTimer); autoSimTimer = null;
+    btn.textContent = "▶ Auto-Simulate";
+  } else {
+    btn.textContent = "⏸ Pause Loop";
+    presetSim(); runBrowserSimTick();
+    autoSimTimer = setInterval(() => { presetSim(); runBrowserSimTick(); }, 3500);
+  }
+};
+
+window.toggleLivePoll = () => {
+  const btn = document.getElementById("btn-poll");
+  if (pollTimer) {
+    clearInterval(pollTimer); pollTimer = null;
+    btn.textContent = "Live Sync: OFF";
+  } else {
+    btn.textContent = "Live Sync: 15s ✓";
+    pollTimer = setInterval(loadStateFromServer, 15000);
+  }
+};
+
 window.runBrowserSimTick = () => {
   const text = document.getElementById("sim-input").value.trim();
   if (!text) return;
@@ -442,12 +524,40 @@ window.runBrowserSimTick = () => {
   const ups = results.filter(r => r.vote > 0).length;
   const downs = results.length - ups;
   const remixes = results.filter(r => r.act === "REMIX_SPAWNED").length;
-  const vir = ((ups * 2.2 - downs * 0.7 + remixes * 4.5) * 1.4).toFixed(1);
+  const vir = Number(((ups * 2.2 - downs * 0.7 + remixes * 4.5) * 1.4).toFixed(2));
+  const nextTick = (state.tick || 0) + 1;
+  state.tick = nextTick;
+  state.metrics = state.metrics || {};
+  state.metrics.total_artifacts = (state.metrics.total_artifacts || 0) + 1 + remixes;
+  state.metrics.total_remixes = (state.metrics.total_remixes || 0) + remixes;
+  if (vir >= 11) state.metrics.emergent_cascades = (state.metrics.emergent_cascades || 0) + 1;
+  state.metrics.peak_virality = Math.max(state.metrics.peak_virality || 0, vir);
+  state.ledger = state.ledger || { verified: true, total_events: 0, recent_events: [] };
+  state.ledger.total_events += results.length + 2;
+  const fakeHash = Array.from(text + nextTick).reduce((a, c) => ((a * 31 + c.charCodeAt(0)) >>> 0).toString(16), "a7c").padEnd(20, "9");
+  (state.media = state.media || []).unshift({
+    id: `sb-${nextTick}`, tick: nextTick, title: text, text: `Interactive Browser Sandbox evaluation at Tick #${nextTick}`,
+    author_id: "live-observer", source_stream: "browser-sandbox", depth: 0, concepts: ["ai_autonomy"],
+    embedding_preview: Array.from({ length: 16 }, (_, i) => Number((((i * 7 + ups) % 9 - 4) / 10).toFixed(2))),
+    upvotes: ups, downvotes: downs, remix_ids: Array.from({ length: remixes }, (_, i) => `rx-${i}`),
+    virality_score: vir, trend_state: vir >= 11 ? "EMERGENT_CASCADE" : "RISING_SIGNAL",
+    analyses: results.slice(0, 2).map(r => ({ handle: r.p.handle, vote: r.vote, summary: `cos=${r.sim}, resonance=${r.res} -> ${r.act}` })),
+  });
+  (state.dag = state.dag || { verified: true, shards: [], recent_nodes: [], state_blocks: [] });
+  (state.dag.shards || []).forEach(sh => { sh.height += 1; sh.last_event = `T${nextTick}_SYNC`; });
+  state.dag.total_nodes = (state.dag.total_nodes || 0) + (state.dag.shards || []).length;
+  state.dag.total_edges = (state.dag.total_edges || 0) + (state.dag.shards || []).length * 2;
+  state.dag.latest_block_root = fakeHash;
+  (state.dag.state_blocks = state.dag.state_blocks || []).unshift({
+    tick: nextTick, block_root: fakeHash, consensus_root: fakeHash.split("").reverse().join(""),
+    dag_nodes: state.dag.total_nodes, dag_edges: state.dag.total_edges, finalized_certs: results.length + 1, hooks_passed: true,
+  });
+  renderAll();
   document.getElementById("sim-result").innerHTML = `
     <div style="padding:10px;background:var(--bg);border:1px solid var(--cyan);border-radius:10px">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-        <strong>Sandbox Simulation Reaction: "${esc(text)}"</strong>
-        <span class="pill p-cascade">Virality ${vir} • +${ups} / -${downs} • ${remixes} Remixes</span>
+        <strong>Sandbox Tick #${nextTick}: "${esc(text)}"</strong>
+        <span class="pill p-cascade">Virality ${vir} • +${ups} / -${downs} • ${remixes} Remixes • Block Root ${esc(fakeHash.slice(0, 12))}...</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">
         ${results.map(r => `
@@ -460,23 +570,13 @@ window.runBrowserSimTick = () => {
     </div>`;
 };
 
-fetch("data/universe_state.json")
-  .then(r => r.json())
-  .then(d => {
-    state = d;
-    document.getElementById("kpi-tick").textContent = `#${d.tick || 0}`;
-    document.getElementById("kpi-events").textContent = `${d.ledger?.total_events || 0} ${d.ledger?.verified ? "✓" : "!"}`;
-    document.getElementById("kpi-artifacts").textContent = `${d.metrics?.total_artifacts || 0} (${d.metrics?.external_live_items || 0} live)`;
-    document.getElementById("kpi-cascades").textContent = d.metrics?.emergent_cascades || 0;
-    document.getElementById("kpi-schisms").textContent = d.metrics?.polarized_schisms || 0;
-    document.getElementById("kpi-peak").textContent = d.metrics?.peak_virality || 0;
-    document.getElementById("ledger-status-txt").textContent = `${d.ledger?.message || ""} • Updated ${(d.generated_at || "").slice(0, 19)}Z`;
-    renderStream();
-    renderPersonasAndGraph();
-    renderTrends();
-    renderLedger();
-  })
-  .catch(() => {});
+function loadStateFromServer() {
+  fetch(`data/universe_state.json?t=${Date.now()}`)
+    .then(r => r.json())
+    .then(d => { state = d; renderAll(); })
+    .catch(() => {});
+}
+loadStateFromServer();
 </script>
 </body>
 </html>

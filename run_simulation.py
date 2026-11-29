@@ -14,9 +14,11 @@ from universe.dag_ledger import verify_dag
 from universe.engine import run_tick
 from universe.ledger import verify_ledger
 from universe.streams import poll_realtime_streams
+from universe.visualizer import render_dag_and_metrics_svg
 
 REPO_ROOT = Path(__file__).resolve().parent
 DATA_DIR = REPO_ROOT / "data"
+SVG_PATH = REPO_ROOT / "assets" / "maya_observatory.svg"
 README_PATH = REPO_ROOT / "README.md"
 
 STATS_START = "<!-- UNIVERSE_STATS:START -->"
@@ -59,6 +61,7 @@ def update_readme_snapshot(state: dict[str, Any], readme_path: Path = README_PAT
     txt = _replace_block(txt, STATS_START, STATS_END, stats_md)
     txt = _replace_block(txt, TRENDS_START, TRENDS_END, "\n".join(lines))
     readme_path.write_text(txt, encoding="utf-8")
+    render_dag_and_metrics_svg(state, SVG_PATH)
 
 
 def _load_seen_keys(data_dir: Path) -> set[str]:
