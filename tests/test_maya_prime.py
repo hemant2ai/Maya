@@ -128,27 +128,6 @@ class MayaPrimeAcceptanceTests(unittest.TestCase):
         self.assertEqual(sim_live["decision_report"]["top_objections"][0], "Latency on rural 4G networks")
         self.assertEqual(sim_live["sample_feed"][0]["role"], "CTO")
 
-    def test_06_multiverse_and_timeline_fork(self) -> None:
-        from maya_prime.multiverse import fork_universe_timeline, init_multiverse, tick_multiverse
-
-        st = init_multiverse(agents_per_universe=100, seed=42)
-        self.assertEqual(st["total_agents"], 300)
-        self.assertEqual(set(st["universes"].keys()), {"the-delta", "siliconia", "agora"})
-        for u in st["universes"].values():
-            self.assertEqual(len(u["agents"]), 100)
-            self.assertEqual(u["epoch"], 6)
-
-        with tempfile.TemporaryDirectory() as tmp:
-            mpath = Path(tmp) / "multiverse_state.json"
-            st2 = tick_multiverse(mpath, steps=2, agents_per_universe=50)
-            self.assertEqual(st2["total_agents"], 150)
-            self.assertEqual(st2["universes"]["siliconia"]["epoch"], 7)
-
-        fk = fork_universe_timeline(st["universes"]["siliconia"], "truth_reveal", "Core-0", steps=8)
-        self.assertEqual(len(fk["timeline_a"]), 8)
-        self.assertEqual(len(fk["timeline_b"]), 8)
-        self.assertIn("truth_accuracy_delta", fk["divergence"])
-
         sim = simulate_seeded_scenario(scn, ticks=24)
         dr = sim["decision_report"]
         self.assertEqual(dr["support_pct"] + dr["skeptical_pct"] + dr["undecided_pct"], 100)
@@ -180,6 +159,27 @@ class MayaPrimeAcceptanceTests(unittest.TestCase):
         )
         self.assertEqual(wf["projected_risk"]["Saltmarsh"], 0.4)
         self.assertGreater(wf["projected_risk"]["Eastbank"], 0.2)
+
+    def test_06_multiverse_and_timeline_fork(self) -> None:
+        from maya_prime.multiverse import fork_universe_timeline, init_multiverse, tick_multiverse
+
+        st = init_multiverse(agents_per_universe=100, seed=42)
+        self.assertEqual(st["total_agents"], 300)
+        self.assertEqual(set(st["universes"].keys()), {"the-delta", "siliconia", "agora"})
+        for u in st["universes"].values():
+            self.assertEqual(len(u["agents"]), 100)
+            self.assertEqual(u["epoch"], 6)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mpath = Path(tmp) / "multiverse_state.json"
+            st2 = tick_multiverse(mpath, steps=2, agents_per_universe=50)
+            self.assertEqual(st2["total_agents"], 150)
+            self.assertEqual(st2["universes"]["siliconia"]["epoch"], 7)
+
+        fk = fork_universe_timeline(st["universes"]["siliconia"], "truth_reveal", "Core-0", steps=8)
+        self.assertEqual(len(fk["timeline_a"]), 8)
+        self.assertEqual(len(fk["timeline_b"]), 8)
+        self.assertIn("truth_accuracy_delta", fk["divergence"])
 
 
 if __name__ == "__main__":
