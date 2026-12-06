@@ -8,6 +8,34 @@ Maya-Prime is an artificial-world simulation & emergence-science harness. **40+ 
 
 ---
 
+## Why Is Maya Useful? (Plain-English Tutorial)
+
+Think of Maya as a **flight simulator for human/group reactions** — with mathematical proof attached:
+- **Test before you launch:** Founders, PMs, and policy thinkers can see how skeptics, traders, regulators, and communities react to a rule change, rumor, or product launch before going live.
+- **Separate real teamwork from luck:** Unlike normal AI agent demos, Maya runs **80 null-baseline checks (`N0..N3`)** and signs every action with **Ed25519 + replay cassettes** so nobody can fake or cherry-pick results.
+
+### 60-Second Tutorial
+
+#### Option A: Try in Your Browser (Zero Install)
+1. Open **[Simple Story Portal](https://hemant2ai.github.io/Maya/simple.html)**.
+2. **Watch the 4-day simulation:** Click **Play 4-Day Story** to see how 40 agents uncover hidden truth and vote on community rules.
+3. **Interview any agent:** Click any villager card and ask *"Why did you make that decision?"* or *"Who do you trust most?"* — answers come directly from their stored memories and evidence.
+4. **Seed your own scenario & test "What-If" shocks:** Scroll to **Seed Your Own Scenario (MiroFish Mode)**, pick a preset (*RBI Stablecoin Rule*, *India AI Startup Launch*, *EV Subsidy Cut*) or paste your own text, then drag the **What-If Shock** slider to see spillover across neighbors.
+
+#### Option B: Run Locally with Python
+```bash
+# 1. Start the interactive local sandbox (http://127.0.0.1:8765/simple.html)
+python maya.py serve --port 8765
+
+# 2. Seed any custom news, policy, or startup brief into stakeholder hubs & 36 personas
+python maya.py seed --text "RBI proposes 100% INR reserve rules for Indian Stablecoin issuers..."
+
+# 3. Interview any simulated agent from the terminal
+python maya.py interview --agent agent-01 --question "Why did you make that decision?"
+```
+
+---
+
 ## Claims Policy & Non-Negotiables
 
 1. **Simulated Agents Only:** No claims of consciousness, sentience, feelings, or suffering appear in the simulation, UI, logs, or docs. Every actor is a **simulated agent**.
