@@ -310,5 +310,139 @@
       "skepticism": 0.55,
       "private_goal": "Protect day-to-day liquidity around Fintech UPI"
     }
-  ]
+  ],
+  "simulation": {
+    "scenario_id": "scn-500c8f0d856f",
+    "title": "RBI proposes 100% INR reserve rules for Indian Stablecoin issuers an...",
+    "domain": "Fintech & Regulation",
+    "ticks": 24,
+    "persona_count": 36,
+    "decision_report": {
+      "support_pct": 19,
+      "skeptical_pct": 17,
+      "undecided_pct": 64,
+      "top_objections": [
+        "Merchant Guild pushback: unclear impact & compliance burden around RBI.",
+        "Rumor risk in Retail Investors: unverified claims spread faster than official guidance on INR.",
+        "Wait-and-see hesitation from undecided groups asking for concrete proof or transition timelines."
+      ],
+      "recommended_action": "Large undecided bloc (64%). Share verifiable metrics on RBI to convert cautious stakeholders.",
+      "hub_breakdown": [
+        {
+          "hub": "Retail Investors",
+          "avg_sentiment": -0.16,
+          "label": "Resistant",
+          "rumor_events": 0
+        },
+        {
+          "hub": "Regulators",
+          "avg_sentiment": -0.05,
+          "label": "Mixed / Cautious",
+          "rumor_events": 0
+        },
+        {
+          "hub": "Fintech Founders",
+          "avg_sentiment": 0.03,
+          "label": "Mixed / Cautious",
+          "rumor_events": 0
+        },
+        {
+          "hub": "Commercial Banks",
+          "avg_sentiment": -0.13,
+          "label": "Mixed / Cautious",
+          "rumor_events": 0
+        },
+        {
+          "hub": "Media & Analysts",
+          "avg_sentiment": -0.07,
+          "label": "Mixed / Cautious",
+          "rumor_events": 0
+        },
+        {
+          "hub": "Merchant Guild",
+          "avg_sentiment": -0.17,
+          "label": "Resistant",
+          "rumor_events": 0
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "tick": 1,
+        "support_pct": 36,
+        "skeptical_pct": 0,
+        "undecided_pct": 64
+      },
+      {
+        "tick": 12,
+        "support_pct": 44,
+        "skeptical_pct": 11,
+        "undecided_pct": 44
+      },
+      {
+        "tick": 24,
+        "support_pct": 19,
+        "skeptical_pct": 17,
+        "undecided_pct": 64
+      }
+    ],
+    "sample_feed": [
+      {
+        "tick": 24,
+        "hub": "Merchant Guild",
+        "role": "Independent Researcher",
+        "stance": "Undecided",
+        "text": "Verification check in Merchant Guild: published clear metrics around Indian Stablecoin to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Merchant Guild",
+        "role": "Evidence Auditor",
+        "stance": "Undecided",
+        "text": "Verification check in Merchant Guild: published clear metrics around Indian Stablecoin to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Media & Analysts",
+        "role": "Independent Researcher",
+        "stance": "Support",
+        "text": "Verification check in Media & Analysts: published clear metrics around RBI to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Media & Analysts",
+        "role": "Evidence Auditor",
+        "stance": "Support",
+        "text": "Verification check in Media & Analysts: published clear metrics around RBI to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Commercial Banks",
+        "role": "Independent Researcher",
+        "stance": "Undecided",
+        "text": "Verification check in Commercial Banks: published clear metrics around Indian Stablecoin to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Commercial Banks",
+        "role": "Evidence Auditor",
+        "stance": "Undecided",
+        "text": "Verification check in Commercial Banks: published clear metrics around Indian Stablecoin to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Fintech Founders",
+        "role": "Independent Researcher",
+        "stance": "Support",
+        "text": "Verification check in Fintech Founders: published clear metrics around RBI to counter speculation."
+      },
+      {
+        "tick": 24,
+        "hub": "Fintech Founders",
+        "role": "Evidence Auditor",
+        "stance": "Support",
+        "text": "Verification check in Fintech Founders: published clear metrics around RBI to counter speculation."
+      }
+    ]
+  }
 }

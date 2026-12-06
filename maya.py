@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from maya_prime.runner import run_full_suite, run_simulation, verify_run
-from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_what_if
+from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_seeded_scenario, simulate_what_if
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -104,6 +104,8 @@ def cmd_seed(args: argparse.Namespace) -> int:
         print("Provide --text or --file with scenario content.", file=sys.stderr)
         return 2
     scn = build_scenario_from_text(text, title=args.title or "", seed=args.seed)
+    if args.run:
+        scn["simulation"] = simulate_seeded_scenario(scn, ticks=args.ticks)
     out_path = Path(args.out) if args.out else (ROOT_DIR / "data" / "seeded_scenario.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scn, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -111,6 +113,10 @@ def cmd_seed(args: argparse.Namespace) -> int:
     print(f"Entities ({len(scn['entities'])}): {', '.join(scn['entities'])}")
     print(f"Stakeholder Hubs ({len(scn['stakeholder_hubs'])}): {', '.join(scn['stakeholder_hubs'])}")
     print(f"Generated {scn['persona_count']} personas -> {out_path}")
+    if args.run:
+        dr = scn["simulation"]["decision_report"]
+        print(f"Simulation ({args.ticks} ticks) -> Support: {dr['support_pct']}% | Skeptical: {dr['skeptical_pct']}% | Undecided: {dr['undecided_pct']}%")
+        print(f"Recommended Action: {dr['recommended_action']}")
     return 0
 
 
@@ -151,6 +157,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
             if self.path == "/api/seed":
                 try:
                     scn = build_scenario_from_text(str(body.get("text") or ""), title=str(body.get("title") or ""))
+                    if body.get("run", True):
+                        scn["simulation"] = simulate_seeded_scenario(scn, ticks=int(body.get("ticks") or 24))
                     self._send_json(200, scn)
                 except ValueError as exc:
                     self._send_json(400, {"error": str(exc)})
@@ -211,6 +219,8 @@ def main(argv: list[str] | None = None) -> int:
     p_seed.add_argument("--file", default="", help="Path to scenario brief text file")
     p_seed.add_argument("--title", default="", help="Optional scenario title")
     p_seed.add_argument("--seed", type=int, default=2026)
+    p_seed.add_argument("--run", action="store_true", help="Run 24-tick stakeholder simulation and print Decision Report")
+    p_seed.add_argument("--ticks", type=int, default=24, help="Simulation ticks when --run is set")
     p_seed.add_argument("--out", default="", help="Output JSON path (default: data/seeded_scenario.json)")
     p_seed.set_defaults(func=cmd_seed)
 

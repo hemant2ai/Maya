@@ -322,8 +322,8 @@
         </div>
         <textarea id="seed-input" rows="3" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.88rem;" placeholder="Paste any policy, news, or market brief..."></textarea>
         <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
-          <button class="btn primary" onclick="runClientSeed()">Extract World &amp; Personas</button>
-          <span style="font-size:0.78rem; color:var(--muted);">Or run <code>python maya.py seed --text "..."</code></span>
+          <button class="btn primary" onclick="runClientSeed()">Simulate &amp; Get Decision Report</button>
+          <span style="font-size:0.78rem; color:var(--muted);">Or run <code>python maya.py seed --run --text "..."</code></span>
         </div>
         <div id="seed-output" style="margin-top:12px;"></div>
       </div>
@@ -630,25 +630,55 @@
       if (!txt) return;
       let scn = null;
       try {
-        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt }) });
+        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt, run: true, ticks: 24 }) });
         if (res.ok) scn = await res.json();
       } catch {}
       if (!scn) {
         const ents = [...new Set((txt.match(/\b([A-Z][a-zA-Z0-9]{2,}|[A-Z]{2,6})\b/g) || []).filter(w => !["The","This","That","And","For","With"].includes(w)))].slice(0, 8);
         const isFin = /\b(rbi|upi|bank|fintech|stablecoin|tax|market)\b/i.test(txt);
         const isAi = /\b(ai|llm|startup|agent|developer|model)\b/i.test(txt);
+        const hubs = isFin ? ["Retail Investors","Regulators","Fintech Founders","Banks","Media","Merchants"] : (isAi ? ["Builders","Enterprise","Open-Source","VCs","Press","Skeptics"] : ["Citizens","Policy Board","Operators","Guild","Watchdogs","Media"]);
+        const neg = (txt.match(/\b(ban|cut|risk|crisis|crash|fine|penalty|shortage|delay|halt|tax|strict|warning)\b/gi) || []).length;
+        const pos = (txt.match(/\b(launch|growth|approve|grant|boost|adopt|open|verify|profit|relief)\b/gi) || []).length;
+        const skep = Math.max(15, Math.min(70, 30 + neg * 10 - pos * 6));
+        const sup = Math.max(15, Math.min(75, 52 - neg * 7 + pos * 8));
+        const und = Math.max(5, 100 - sup - skep);
+        const topEnt = ents[0] || "this proposal";
         scn = {
           domain: isFin ? "Fintech & Regulation" : (isAi ? "AI & Startup Launch" : "Public Policy & Market"),
           entities: ents,
-          stakeholder_hubs: isFin ? ["Retail Investors","Regulators","Fintech Founders","Banks","Media","Merchants"] : (isAi ? ["Builders","Enterprise","Open-Source","VCs","Press","Skeptics"] : ["Citizens","Policy Board","Operators","Guild","Watchdogs","Media"]),
-          persona_count: 36
+          stakeholder_hubs: hubs,
+          persona_count: 36,
+          simulation: {
+            decision_report: {
+              support_pct: sup,
+              skeptical_pct: skep,
+              undecided_pct: und,
+              top_objections: [
+                `${hubs[hubs.length - 1]} pushback: unclear impact around ${topEnt}.`,
+                `Rumor risk in ${hubs[0]}: unverified claims spread faster than official guidance.`
+              ],
+              recommended_action: skep >= 40
+                ? `High resistance (${skep}% skeptical). Publish a clear FAQ & pilot with ${hubs[hubs.length - 1]} before full rollout.`
+                : `Favorable (${sup}% support). Address ${hubs[hubs.length - 1]} concerns early to prevent rumor drift.`
+            }
+          }
         };
       }
+      const dr = (scn.simulation || {}).decision_report;
       out.innerHTML = `
-        <div style="background:var(--soft); border-radius:10px; padding:10px 12px; font-size:0.84rem;">
-          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Personas Spawned:</strong> ${scn.persona_count}</div>
-          <div style="margin-top:6px;"><strong>Extracted Entities:</strong> ${(scn.entities || []).map(e => `<span class="pill purple">${e}</span>`).join(" ") || "None"}</div>
-          <div style="margin-top:6px;"><strong>6 Stakeholder Hubs:</strong> ${(scn.stakeholder_hubs || []).join(" &bull; ")}</div>
+        <div style="background:var(--soft); border-radius:10px; padding:12px; font-size:0.84rem;">
+          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Personas Simulated:</strong> ${scn.persona_count}</div>
+          <div style="margin-top:6px;"><strong>Entities:</strong> ${(scn.entities || []).map(e => `<span class="pill purple">${e}</span>`).join(" ") || "None"}</div>
+          ${dr ? `
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="pill good">Support: ${dr.support_pct}%</span>
+              <span class="pill warn">Skeptical: ${dr.skeptical_pct}%</span>
+              <span class="pill blue">Undecided: ${dr.undecided_pct}%</span>
+            </div>
+            <div style="margin-top:8px;"><strong>Top Objections:</strong><ul style="margin:4px 0 0; padding-left:18px;">${(dr.top_objections || []).map(o => `<li>${o}</li>`).join("")}</ul></div>
+            <div style="margin-top:8px; background:#eff6ff; border:1px solid #bfdbfe; padding:7px 9px; border-radius:8px;"><strong>Recommended Action:</strong> ${dr.recommended_action}</div>
+          ` : ""}
         </div>`;
     }
 

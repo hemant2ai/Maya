@@ -194,3 +194,121 @@ def simulate_what_if(portal_data: dict[str, Any], target_settlement: str, shock_
         "baseline_risk": base_belief,
         "projected_risk": projected,
     }
+
+
+def simulate_seeded_scenario(scenario: dict[str, Any], *, ticks: int = 24) -> dict[str, Any]:
+    """Run a deterministic multi-tick stakeholder simulation on a seeded scenario and produce a Decision Report."""
+    import random
+
+    rng = random.Random(int(scenario.get("seed") or 2026))
+    hubs = list(scenario.get("stakeholder_hubs") or ["Core Group"])
+    personas = list(scenario.get("personas") or [])
+    entities = list(scenario.get("entities") or ["the proposal"])
+    tension = float(scenario.get("initial_tension") or 0.45)
+    domain = str(scenario.get("domain") or "General Collective Scenario")
+
+    # Initialize each persona's sentiment (-1.0 to +1.0)
+    states: list[dict[str, Any]] = []
+    for p in personas:
+        skep = float(p.get("skepticism") or 0.5)
+        init_sent = max(-0.95, min(0.95, (0.55 - tension) + (0.5 - skep) * 0.55 + rng.uniform(-0.18, 0.18)))
+        states.append({**p, "sentiment": init_sent, "rumor_hits": 0})
+
+    timeline: list[dict[str, Any]] = []
+    feed: list[dict[str, Any]] = []
+    rumor_by_hub: dict[str, int] = {h: 0 for h in hubs}
+
+    for t in range(1, max(4, ticks) + 1):
+        hub_means = {}
+        for h in hubs:
+            hs = [s["sentiment"] for s in states if s["hub"] == h]
+            hub_means[h] = sum(hs) / len(hs) if hs else 0.0
+
+        for s in states:
+            role = s["role"]
+            h_mean = hub_means[s["hub"]]
+            if role == "Rumour Amplifier":
+                delta = -0.06 * tension + rng.uniform(-0.08, 0.04)
+                if tension >= 0.45 and t % 6 == 0:
+                    rumor_by_hub[s["hub"]] = rumor_by_hub.get(s["hub"], 0) + 1
+                    s["rumor_hits"] += 1
+                    feed.append({
+                        "tick": t,
+                        "hub": s["hub"],
+                        "role": role,
+                        "stance": "Skeptical",
+                        "text": f"Unverified warning in {s['hub']}: {s['focus_entity']} could trigger disruption before safeguards are ready.",
+                    })
+            elif role in ("Evidence Auditor", "Independent Researcher"):
+                delta = 0.03 * (1.0 - tension) + 0.15 * (h_mean - s["sentiment"])
+                if t % 8 == 0:
+                    feed.append({
+                        "tick": t,
+                        "hub": s["hub"],
+                        "role": role,
+                        "stance": "Support" if s["sentiment"] > 0.15 else "Undecided",
+                        "text": f"Verification check in {s['hub']}: published clear metrics around {s['focus_entity']} to counter speculation.",
+                    })
+            else:
+                delta = 0.22 * (h_mean - s["sentiment"]) + rng.uniform(-0.03, 0.03)
+            s["sentiment"] = max(-1.0, min(1.0, s["sentiment"] + delta))
+
+        sup = sum(1 for s in states if s["sentiment"] >= 0.15)
+        skp = sum(1 for s in states if s["sentiment"] <= -0.15)
+        und = len(states) - sup - skp
+        if t in (1, ticks // 2, ticks):
+            timeline.append({
+                "tick": t,
+                "support_pct": round(sup * 100 / max(1, len(states))),
+                "skeptical_pct": round(skp * 100 / max(1, len(states))),
+                "undecided_pct": round(und * 100 / max(1, len(states))),
+            })
+
+    total = max(1, len(states))
+    sup_n = sum(1 for s in states if s["sentiment"] >= 0.15)
+    skp_n = sum(1 for s in states if s["sentiment"] <= -0.15)
+    support_pct = round(sup_n * 100 / total)
+    skeptical_pct = round(skp_n * 100 / total)
+    undecided_pct = max(0, 100 - support_pct - skeptical_pct)
+
+    hub_breakdown = []
+    for h in hubs:
+        hs = [s for s in states if s["hub"] == h]
+        avg_s = sum(x["sentiment"] for x in hs) / max(1, len(hs))
+        lbl = "Supportive" if avg_s >= 0.15 else ("Resistant" if avg_s <= -0.15 else "Mixed / Cautious")
+        hub_breakdown.append({"hub": h, "avg_sentiment": round(avg_s, 2), "label": lbl, "rumor_events": rumor_by_hub.get(h, 0)})
+
+    worst_hubs = sorted(hub_breakdown, key=lambda x: x["avg_sentiment"])
+    top_ent = entities[0] if entities else "the rollout"
+    second_ent = entities[1] if len(entities) > 1 else top_ent
+
+    top_objections = [
+        f"{worst_hubs[0]['hub']} pushback: unclear impact & compliance burden around {top_ent}.",
+        f"Rumor risk in {max(rumor_by_hub, key=rumor_by_hub.get)}: unverified claims spread faster than official guidance on {second_ent}.",
+        "Wait-and-see hesitation from undecided groups asking for concrete proof or transition timelines.",
+    ]
+
+    if skeptical_pct >= 45:
+        rec = f"High resistance ({skeptical_pct}% skeptical). Publish a clear FAQ & pilot with {worst_hubs[0]['hub']} before full rollout."
+    elif undecided_pct >= 35:
+        rec = f"Large undecided bloc ({undecided_pct}%). Share verifiable metrics on {top_ent} to convert cautious stakeholders."
+    else:
+        rec = f"Favorable reception ({support_pct}% support). Address {worst_hubs[0]['hub']} concerns early to prevent rumor drift."
+
+    return {
+        "scenario_id": scenario.get("scenario_id", ""),
+        "title": scenario.get("title", ""),
+        "domain": domain,
+        "ticks": ticks,
+        "persona_count": len(states),
+        "decision_report": {
+            "support_pct": support_pct,
+            "skeptical_pct": skeptical_pct,
+            "undecided_pct": undecided_pct,
+            "top_objections": top_objections,
+            "recommended_action": rec,
+            "hub_breakdown": hub_breakdown,
+        },
+        "timeline": timeline,
+        "sample_feed": feed[-8:][::-1],
+    }

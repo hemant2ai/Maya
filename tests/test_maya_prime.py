@@ -100,12 +100,19 @@ class MayaPrimeAcceptanceTests(unittest.TestCase):
             self.assertTrue(ver["verified"], f"runs/run-0001 verification failed: {ver}")
 
     def test_05_seeder_interview_and_what_if(self) -> None:
-        from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_what_if
+        from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_seeded_scenario, simulate_what_if
 
         scn = build_scenario_from_text("RBI proposes 100% INR reserve rules for Indian Stablecoin issuers and Fintech UPI apps.")
         self.assertEqual(scn["domain"], "Fintech & Regulation")
         self.assertIn("RBI", scn["entities"])
         self.assertEqual(scn["persona_count"], 36)
+
+        sim = simulate_seeded_scenario(scn, ticks=24)
+        dr = sim["decision_report"]
+        self.assertEqual(dr["support_pct"] + dr["skeptical_pct"] + dr["undecided_pct"], 100)
+        self.assertTrue(dr["top_objections"])
+        self.assertTrue(dr["recommended_action"])
+        self.assertEqual(len(dr["hub_breakdown"]), 6)
 
         ag = {
             "agent_id": "ag-01",
