@@ -1,4 +1,4 @@
-"""MiroFish-inspired Scenario Seeder, Grounded Agent Interviewer & What-If Simulator for Maya-Prime."""
+"""Scenario Seeder, Grounded Agent Interviewer & What-If Simulator for Maya."""
 
 from __future__ import annotations
 

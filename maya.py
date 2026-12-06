@@ -219,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     p_tam.add_argument("--run", default="run-0001")
     p_tam.set_defaults(func=cmd_tamper_demo)
 
-    p_seed = sub.add_parser("seed", help="Seed a MiroFish-style scenario (entities, hubs, personas) from text or file")
+    p_seed = sub.add_parser("seed", help="Seed and simulate a custom scenario (entities, hubs, personas) from text or file")
     p_seed.add_argument("--text", default="", help="Scenario brief text")
     p_seed.add_argument("--file", default="", help="Path to scenario brief text file")
     p_seed.add_argument("--title", default="", help="Optional scenario title")

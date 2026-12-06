@@ -310,7 +310,7 @@
 
     <section class="grid-2" style="margin-top:20px;">
       <div class="card">
-        <h3>Seed Your Own Scenario (MiroFish Mode)</h3>
+        <h3>Test Your Own Scenario (Multi-Agent Simulator)</h3>
         <p style="margin:0 0 10px; color:var(--muted); font-size:0.88rem;">
           Paste any news story, policy draft, or startup launch to extract entities, stakeholder hubs &amp; simulated personas.
         </p>
@@ -654,18 +654,81 @@
         const hubs = isFin ? ["Retail Investors","Regulators","Fintech Founders","Banks","Media","Merchants"] : (isAi ? ["Builders","Enterprise","Open-Source","VCs","Press","Skeptics"] : ["Citizens","Policy Board","Operators","Guild","Watchdogs","Media"]);
         const neg = (txt.match(/\b(ban|cut|risk|crisis|crash|fine|penalty|shortage|delay|halt|tax|strict|warning)\b/gi) || []).length;
         const pos = (txt.match(/\b(launch|growth|approve|grant|boost|adopt|open|verify|profit|relief)\b/gi) || []).length;
-        const skep = Math.max(15, Math.min(70, 30 + neg * 10 - pos * 6));
-        const sup = Math.max(15, Math.min(75, 52 - neg * 7 + pos * 8));
-        const und = Math.max(5, 100 - sup - skep);
+        const tension = Math.max(0.20, Math.min(0.85, 0.42 + 0.08 * neg - 0.05 * pos));
+        const roles = [
+          ["Evidence Auditor", 0.25, 1.8, 0.70], ["Investigative Journalist", 0.35, 2.8, 0.55],
+          ["Viral Influencer", 0.75, 3.2, 0.35], ["Skeptical Trader", 0.30, 1.4, 0.65],
+          ["Retail Participant", 0.55, 0.9, 0.30], ["Policy Wonk", 0.40, 1.6, 0.60],
+          ["Early Adopter", 0.80, 1.3, 0.40], ["Senior Engineer", 0.45, 1.5, 0.60],
+          ["Founder / Operator", 0.70, 2.0, 0.50], ["Rumour Amplifier", 0.85, 2.5, 0.25],
+          ["SME Owner", 0.35, 1.2, 0.65], ["Silent Lurker", 0.50, 0.4, 0.40]
+        ];
+        let seedState = 2026 + txt.length;
+        const rand = () => { seedState = (seedState * 1664525 + 1013904223) % 4294967296; return seedState / 4294967296; };
+        const agents = Array.from({ length: agentCount }, (_, i) => {
+          const h = hubs[i % hubs.length];
+          const [role, bias, infl, stub] = roles[(Math.floor(i / hubs.length) + i) % roles.length];
+          const sent = Math.max(-0.95, Math.min(0.95, (0.55 - tension) + (0.5 - (1 - bias)) * 0.55 + (rand() - 0.5) * 0.36));
+          return { hub: h, role, infl, stub, sent, ent: ents[i % Math.max(1, ents.length)] || h };
+        });
+        const rumorByHub = Object.fromEntries(hubs.map(h => [h, 0]));
+        const timeline = [];
+        for (let t = 1; t <= 24; t++) {
+          const hMeans = {};
+          let gNum = 0, gDen = 0;
+          hubs.forEach(h => {
+            const hs = agents.filter(a => a.hub === h);
+            const ws = hs.reduce((s, a) => s + a.infl, 0) || 1;
+            hMeans[h] = hs.reduce((s, a) => s + a.sent * a.infl, 0) / ws;
+            gNum += hs.reduce((s, a) => s + a.sent * a.infl, 0);
+            gDen += ws;
+          });
+          const gViral = gNum / (gDen || 1);
+          agents.forEach(a => {
+            let d = 0;
+            if (a.role === "Rumour Amplifier" || a.role === "Viral Influencer") {
+              d = (a.role === "Rumour Amplifier" ? -0.06 * tension : 0.04 * (0.5 - tension)) + (rand() - 0.6) * 0.12;
+              if (tension >= 0.40 && t % 6 === 0) rumorByHub[a.hub]++;
+            } else if (a.role === "Evidence Auditor" || a.role === "Investigative Journalist") {
+              d = 0.03 * (1 - tension) + 0.14 * (hMeans[a.hub] - a.sent);
+            } else {
+              d = ((0.18 * (hMeans[a.hub] - a.sent) + 0.07 * (gViral - a.sent)) + (rand() - 0.5) * 0.06) * (1 - a.stub * 0.55);
+            }
+            a.sent = Math.max(-1, Math.min(1, a.sent + d));
+          });
+          if (t === 1 || t === 12 || t === 24) {
+            const supN = agents.filter(a => a.sent >= 0.15).length;
+            const skpN = agents.filter(a => a.sent <= -0.15).length;
+            const sp = Math.round(supN * 100 / agentCount), sk = Math.round(skpN * 100 / agentCount);
+            timeline.push({ tick: t, support_pct: sp, skeptical_pct: sk, undecided_pct: Math.max(0, 100 - sp - sk) });
+          }
+        }
+        const hubBreakdown = hubs.map(h => {
+          const hs = agents.filter(a => a.hub === h);
+          const avg = hs.reduce((s, a) => s + a.sent, 0) / (hs.length || 1);
+          return { hub: h, avg_sentiment: Number(avg.toFixed(2)), label: avg >= 0.15 ? "Supportive" : (avg <= -0.15 ? "Resistant" : "Mixed / Cautious"), rumor_events: rumorByHub[h] };
+        });
+        const worst = [...hubBreakdown].sort((a, b) => a.avg_sentiment - b.avg_sentiment)[0];
+        const lastT = timeline[timeline.length - 1];
         const topEnt = ents[0] || "this proposal";
         let topObj = [
-          `${hubs[hubs.length - 1]} pushback: unclear impact around ${topEnt}.`,
-          `Rumor risk in ${hubs[0]}: unverified claims spread faster than official guidance.`
+          `${worst.hub} pushback (sentiment ${worst.avg_sentiment}): unclear impact & burden around ${topEnt}.`,
+          `Rumor hotspots: ${rumorByHub[worst.hub] || 0} unverified amplification waves in ${worst.hub}.`,
+          `Undecided bloc (${lastT.undecided_pct}%) waiting for verifiable proof or pilot numbers.`
         ];
-        let recAct = skep >= 40
-          ? `High resistance (${skep}% skeptical). Publish a clear FAQ & pilot with ${hubs[hubs.length - 1]} before full rollout.`
-          : `Favorable (${sup}% support). Address ${hubs[hubs.length - 1]} concerns early to prevent rumor drift.`;
-        let feed = [];
+        let recAct = lastT.skeptical_pct >= 40
+          ? `High resistance (${lastT.skeptical_pct}% skeptical). Publish a clear FAQ & pilot with ${worst.hub} before full rollout.`
+          : (lastT.undecided_pct >= 35
+            ? `Large undecided bloc (${lastT.undecided_pct}%). Share verifiable metrics on ${topEnt} to convert cautious groups.`
+            : `Favorable (${lastT.support_pct}% support). Address ${worst.hub} concerns early to prevent rumor drift.`);
+        let feed = hubs.map((h, idx) => {
+          const rep = agents.find(a => a.hub === h && (idx % 2 === 0 ? a.sent <= -0.1 : a.sent >= 0.1)) || agents.find(a => a.hub === h);
+          const stance = rep.sent >= 0.15 ? "Support" : (rep.sent <= -0.15 ? "Skeptical" : "Undecided");
+          const msg = stance === "Skeptical"
+            ? `Raising concerns about ${rep.ent} — need clearer safeguards before ${h} backs this.`
+            : (stance === "Support" ? `Backing ${rep.ent} rollout if transparency stays consistent across ${h}.` : `Watching ${rep.ent} closely; waiting for verified numbers from ${h}.`);
+          return { hub: h, role: rep.role, stance, text: msg };
+        });
         let llmPowered = false;
         if (apiKey) {
           try {
@@ -673,7 +736,7 @@
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: `Return ONLY valid JSON with keys: top_objections (array of 3 concise objections), recommended_action (1 string), sample_feed (array of 4 objects with hub, role, stance, text). Hubs: ${hubs.join(", ")}. Brief: ${txt}` }] }],
+                contents: [{ parts: [{ text: `Return ONLY valid JSON with keys: top_objections (array of 3 concise objections), recommended_action (1 string), sample_feed (array of 5 objects with hub, role, stance, text). Hubs: ${hubs.join(", ")}. Brief: ${txt}` }] }],
                 generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
               })
             });
@@ -683,7 +746,7 @@
               if (parsed.top_objections && parsed.recommended_action) {
                 topObj = parsed.top_objections.slice(0, 3);
                 recAct = parsed.recommended_action;
-                feed = (parsed.sample_feed || []).slice(0, 4);
+                feed = (parsed.sample_feed || []).slice(0, 5);
                 llmPowered = true;
               }
             }
@@ -697,22 +760,30 @@
           simulation: {
             llm_powered: llmPowered,
             decision_report: {
-              support_pct: sup,
-              skeptical_pct: skep,
-              undecided_pct: und,
+              support_pct: lastT.support_pct,
+              skeptical_pct: lastT.skeptical_pct,
+              undecided_pct: lastT.undecided_pct,
               top_objections: topObj,
-              recommended_action: recAct
+              recommended_action: recAct,
+              hub_breakdown: hubBreakdown
             },
+            timeline,
             sample_feed: feed
           }
         };
       }
       const sim = scn.simulation || {};
       const dr = sim.decision_report;
-      const feedHtml = (sim.sample_feed || []).slice(0, 4).map(f => `<div style="padding:5px 0; border-bottom:1px solid var(--border); font-size:0.8rem;"><strong>${f.hub} (${f.role || f.stance}):</strong> ${f.text}</div>`).join("");
+      const tlHtml = (sim.timeline || []).map(t => `<span style="margin-right:10px;"><strong>Hr ${t.tick}:</strong> ${t.support_pct}% Sup / ${t.skeptical_pct}% Skep</span>`).join(" &rarr; ");
+      const hubHtml = (dr?.hub_breakdown || []).map(h => `
+        <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--border); font-size:0.8rem;">
+          <span><strong>${h.hub}</strong> (${h.rumor_events} rumors)</span>
+          <span><span class="pill ${h.label === 'Supportive' ? 'good' : (h.label === 'Resistant' ? 'warn' : 'blue')}">${h.label}</span> (${h.avg_sentiment})</span>
+        </div>`).join("");
+      const feedHtml = (sim.sample_feed || []).slice(0, 6).map(f => `<div style="padding:5px 0; border-bottom:1px solid var(--border); font-size:0.8rem;"><strong>${f.hub} &bull; ${f.role} (${f.stance}):</strong> ${f.text}</div>`).join("");
       out.innerHTML = `
         <div style="background:var(--soft); border-radius:10px; padding:12px; font-size:0.84rem;">
-          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Personas Simulated:</strong> ${scn.persona_count} ${sim.llm_powered ? '<span class="pill good">Gemini Live</span>' : '<span class="pill warn">Offline Sim</span>'}</div>
+          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Agents:</strong> ${scn.persona_count} ${sim.llm_powered ? '<span class="pill good">Gemini Live</span>' : '<span class="pill warn">Offline Multi-Agent Sim</span>'}</div>
           <div style="margin-top:6px;"><strong>Entities:</strong> ${(scn.entities || []).map(e => `<span class="pill purple">${e}</span>`).join(" ") || "None"}</div>
           ${dr ? `
             <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
@@ -720,9 +791,11 @@
               <span class="pill warn">Skeptical: ${dr.skeptical_pct}%</span>
               <span class="pill blue">Undecided: ${dr.undecided_pct}%</span>
             </div>
+            ${tlHtml ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--muted);">${tlHtml}</div>` : ""}
+            ${hubHtml ? `<div style="margin-top:8px;"><strong>6-Hub Breakdown:</strong>${hubHtml}</div>` : ""}
             <div style="margin-top:8px;"><strong>Top Objections:</strong><ul style="margin:4px 0 0; padding-left:18px;">${(dr.top_objections || []).map(o => `<li>${o}</li>`).join("")}</ul></div>
             <div style="margin-top:8px; background:#eff6ff; border:1px solid #bfdbfe; padding:7px 9px; border-radius:8px;"><strong>Recommended Action:</strong> ${dr.recommended_action}</div>
-            ${feedHtml ? `<div style="margin-top:8px;"><strong>Sample Stakeholder Voices:</strong>${feedHtml}</div>` : ""}
+            ${feedHtml ? `<div style="margin-top:8px;"><strong>Simulated Stakeholder Debate:</strong>${feedHtml}</div>` : ""}
           ` : ""}
         </div>`;
     }
