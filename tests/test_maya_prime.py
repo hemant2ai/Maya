@@ -105,7 +105,12 @@ class MayaPrimeAcceptanceTests(unittest.TestCase):
         scn = build_scenario_from_text("RBI proposes 100% INR reserve rules for Indian Stablecoin issuers and Fintech UPI apps.")
         self.assertEqual(scn["domain"], "Fintech & Regulation")
         self.assertIn("RBI", scn["entities"])
-        self.assertEqual(scn["persona_count"], 36)
+        self.assertEqual(scn["persona_count"], 120)
+
+        scn_big = build_scenario_from_text("Sarvam AI launches open-weight voice agents for Bharat.", num_agents=300)
+        self.assertEqual(scn_big["persona_count"], 300)
+        sim_big = simulate_seeded_scenario(scn_big, ticks=24)
+        self.assertEqual(sim_big["persona_count"], 300)
 
         sim = simulate_seeded_scenario(scn, ticks=24)
         dr = sim["decision_report"]

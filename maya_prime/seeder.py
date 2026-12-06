@@ -36,20 +36,37 @@ _DOMAIN_PROFILES = (
 )
 
 _PERSONA_ROLES = [
-    ("Evidence Auditor", 0.15, "Verify primary sources before reacting"),
-    ("Skeptical Trader", 0.35, "Hedge downside risk early"),
-    ("Community Organizer", 0.50, "Build consensus rules in Public Square"),
-    ("Rumour Amplifier", 0.80, "Spread breaking claims rapidly"),
-    ("Independent Researcher", 0.25, "Cross-check neighboring hubs"),
-    ("Pragmatic Operator", 0.45, "Protect day-to-day liquidity"),
+    ("Evidence Auditor", 0.25, 1.8, 0.70, "Verify primary sources before reacting"),
+    ("Investigative Journalist", 0.35, 2.8, 0.55, "Expose hidden trade-offs & fact-check claims"),
+    ("Viral Influencer", 0.75, 3.2, 0.35, "Amplify dramatic angles for maximum reach"),
+    ("Skeptical Trader", 0.30, 1.4, 0.65, "Hedge downside risk early"),
+    ("Retail Participant", 0.55, 0.9, 0.30, "Follow trusted peers & protect savings"),
+    ("Policy Wonk", 0.40, 1.6, 0.60, "Check regulatory & compliance feasibility"),
+    ("Early Adopter", 0.80, 1.3, 0.40, "Test new tools & champion upside"),
+    ("Senior Engineer", 0.45, 1.5, 0.60, "Audit technical architecture & edge cases"),
+    ("Student / Fresher", 0.65, 0.8, 0.25, "Look for learning & career opportunities"),
+    ("Founder / Operator", 0.70, 2.0, 0.50, "Ship fast & adapt to market feedback"),
+    ("VC / Angel", 0.60, 2.2, 0.55, "Evaluate defensibility & macro tailwinds"),
+    ("SME Owner", 0.35, 1.2, 0.65, "Protect day-to-day margins & cash flow"),
+    ("Community Organizer", 0.50, 1.9, 0.45, "Build consensus rules in Public Square"),
+    ("Rumour Amplifier", 0.85, 2.5, 0.25, "Spread breaking claims rapidly"),
+    ("Whistleblower", 0.20, 2.1, 0.75, "Flag unaddressed risks & conflicts"),
+    ("Independent Researcher", 0.30, 1.7, 0.65, "Cross-check neighboring hubs"),
+    ("Pragmatic Operator", 0.45, 1.1, 0.50, "Protect day-to-day liquidity"),
+    ("Silent Lurker", 0.50, 0.4, 0.40, "Observe sentiment before committing"),
 ]
 
+_FIRST = ["Aarav", "Bhavna", "Chirag", "Deepa", "Eshan", "Farah", "Gaurav", "Hina", "Ishan", "Jaya", "Kabir", "Leela", "Manav", "Naina", "Omkar", "Priya", "Rhea", "Samar", "Tara", "Uday", "Vidya", "Zain", "Ananya", "Dev"]
+_LAST = ["Mehta", "Rao", "Nair", "Patel", "Verma", "Menon", "Joshi", "Iyer", "Gill", "Sen", "Das", "Kapoor", "Bhatt", "Sinha", "Malhotra", "Kulkarni"]
 
-def build_scenario_from_text(text: str, *, title: str = "", seed: int = 2026) -> dict[str, Any]:
-    """Extract entities, stakeholder hubs, and heterogeneous personas from any real-world brief."""
+
+def build_scenario_from_text(text: str, *, title: str = "", seed: int = 2026, num_agents: int = 120) -> dict[str, Any]:
+    """Extract entities, stakeholder hubs, and scalable heterogeneous personas from any real-world brief."""
     clean = re.sub(r"\s+", " ", (text or "").strip())
     if not clean:
         raise ValueError("Scenario text cannot be empty.")
+
+    target_agents = max(12, min(2000, int(num_agents or 120)))
 
     entities: list[str] = []
     seen: set[str] = set()
@@ -76,24 +93,28 @@ def build_scenario_from_text(text: str, *, title: str = "", seed: int = 2026) ->
     pos_hits = len(re.findall(r"\b(launch|growth|approve|grant|boost|adopt|open|verify|profit|relief)\b", clean, re.I))
     base_tension = round(max(0.20, min(0.85, 0.42 + 0.08 * neg_hits - 0.05 * pos_hits)), 2)
 
-    scenario_id = hashlib.sha256(f"{seed}:{clean}".encode("utf-8")).hexdigest()[:12]
+    scenario_id = hashlib.sha256(f"{seed}:{target_agents}:{clean}".encode("utf-8")).hexdigest()[:12]
     inferred_title = title.strip() or (clean[:68].rstrip(" .,;:") + ("..." if len(clean) > 68 else ""))
 
     personas = []
-    for i, hub in enumerate(hubs):
-        for j, (role_name, bias, goal) in enumerate(_PERSONA_ROLES):
-            idx = i * len(_PERSONA_ROLES) + j + 1
-            ent_focus = entities[(idx - 1) % len(entities)] if entities else hub
-            personas.append(
-                {
-                    "persona_id": f"sim-{idx:02d}",
-                    "role": role_name,
-                    "hub": hub,
-                    "focus_entity": ent_focus,
-                    "skepticism": round(1.0 - bias, 2),
-                    "private_goal": f"{goal} around {ent_focus}",
-                }
-            )
+    for idx in range(1, target_agents + 1):
+        hub = hubs[(idx - 1) % len(hubs)]
+        role_name, bias, infl, stub, goal = _PERSONA_ROLES[((idx - 1) // len(hubs) + (idx - 1)) % len(_PERSONA_ROLES)]
+        ent_focus = entities[(idx - 1) % len(entities)] if entities else hub
+        pname = f"{_FIRST[(idx - 1) % len(_FIRST)]} {_LAST[((idx - 1) // len(_FIRST)) % len(_LAST)]}"
+        personas.append(
+            {
+                "persona_id": f"sim-{idx:04d}",
+                "name": pname,
+                "role": role_name,
+                "hub": hub,
+                "focus_entity": ent_focus,
+                "skepticism": round(1.0 - bias, 2),
+                "influence": infl,
+                "stubbornness": stub,
+                "private_goal": f"{goal} around {ent_focus}",
+            }
+        )
 
     return {
         "scenario_id": f"scn-{scenario_id}",
@@ -220,37 +241,46 @@ def simulate_seeded_scenario(scenario: dict[str, Any], *, ticks: int = 24) -> di
 
     for t in range(1, max(4, ticks) + 1):
         hub_means = {}
+        global_num = 0.0
+        global_den = 0.0
         for h in hubs:
-            hs = [s["sentiment"] for s in states if s["hub"] == h]
-            hub_means[h] = sum(hs) / len(hs) if hs else 0.0
+            hs = [s for s in states if s["hub"] == h]
+            w_sum = sum(float(x.get("influence") or 1.0) for x in hs) or 1.0
+            hub_means[h] = sum(x["sentiment"] * float(x.get("influence") or 1.0) for x in hs) / w_sum
+            global_num += sum(x["sentiment"] * float(x.get("influence") or 1.0) for x in hs)
+            global_den += w_sum
+        global_viral = global_num / max(1.0, global_den)
 
         for s in states:
             role = s["role"]
             h_mean = hub_means[s["hub"]]
-            if role == "Rumour Amplifier":
-                delta = -0.06 * tension + rng.uniform(-0.08, 0.04)
-                if tension >= 0.45 and t % 6 == 0:
+            stub = float(s.get("stubbornness") or 0.4)
+            if role in ("Rumour Amplifier", "Viral Influencer"):
+                delta = (-0.06 * tension if role == "Rumour Amplifier" else 0.04 * (0.5 - tension)) + rng.uniform(-0.08, 0.05)
+                if tension >= 0.40 and t % 6 == 0 and len(feed) < 40:
                     rumor_by_hub[s["hub"]] = rumor_by_hub.get(s["hub"], 0) + 1
                     s["rumor_hits"] += 1
                     feed.append({
                         "tick": t,
                         "hub": s["hub"],
                         "role": role,
-                        "stance": "Skeptical",
-                        "text": f"Unverified warning in {s['hub']}: {s['focus_entity']} could trigger disruption before safeguards are ready.",
+                        "stance": "Skeptical" if s["sentiment"] < 0 else "Support",
+                        "text": f"{s.get('name', role)} ({s['hub']}): {s['focus_entity']} could trigger rapid shifts before safeguards are ready.",
                     })
-            elif role in ("Evidence Auditor", "Independent Researcher"):
-                delta = 0.03 * (1.0 - tension) + 0.15 * (h_mean - s["sentiment"])
-                if t % 8 == 0:
+            elif role in ("Evidence Auditor", "Independent Researcher", "Investigative Journalist"):
+                delta = 0.03 * (1.0 - tension) + 0.14 * (h_mean - s["sentiment"])
+                if t % 8 == 0 and len(feed) < 40:
                     feed.append({
                         "tick": t,
                         "hub": s["hub"],
                         "role": role,
                         "stance": "Support" if s["sentiment"] > 0.15 else "Undecided",
-                        "text": f"Verification check in {s['hub']}: published clear metrics around {s['focus_entity']} to counter speculation.",
+                        "text": f"{s.get('name', role)} ({s['hub']}): fact-checked metrics around {s['focus_entity']} to counter speculation.",
                     })
             else:
-                delta = 0.22 * (h_mean - s["sentiment"]) + rng.uniform(-0.03, 0.03)
+                # Blend local hub consensus + cross-hub viral signal, damped by stubbornness
+                peer_pull = 0.18 * (h_mean - s["sentiment"]) + 0.07 * (global_viral - s["sentiment"])
+                delta = (peer_pull + rng.uniform(-0.03, 0.03)) * (1.0 - stub * 0.55)
             s["sentiment"] = max(-1.0, min(1.0, s["sentiment"] + delta))
 
         sup = sum(1 for s in states if s["sentiment"] >= 0.15)

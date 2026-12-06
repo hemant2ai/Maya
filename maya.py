@@ -103,7 +103,7 @@ def cmd_seed(args: argparse.Namespace) -> int:
     if not text.strip():
         print("Provide --text or --file with scenario content.", file=sys.stderr)
         return 2
-    scn = build_scenario_from_text(text, title=args.title or "", seed=args.seed)
+    scn = build_scenario_from_text(text, title=args.title or "", seed=args.seed, num_agents=args.agents)
     if args.run:
         scn["simulation"] = simulate_seeded_scenario(scn, ticks=args.ticks)
     out_path = Path(args.out) if args.out else (ROOT_DIR / "data" / "seeded_scenario.json")
@@ -156,7 +156,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
             body = json.loads(self.rfile.read(ln).decode("utf-8")) if ln > 0 else {}
             if self.path == "/api/seed":
                 try:
-                    scn = build_scenario_from_text(str(body.get("text") or ""), title=str(body.get("title") or ""))
+                    scn = build_scenario_from_text(str(body.get("text") or ""), title=str(body.get("title") or ""), num_agents=int(body.get("agents") or 120))
                     if body.get("run", True):
                         scn["simulation"] = simulate_seeded_scenario(scn, ticks=int(body.get("ticks") or 24))
                     self._send_json(200, scn)
@@ -219,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     p_seed.add_argument("--file", default="", help="Path to scenario brief text file")
     p_seed.add_argument("--title", default="", help="Optional scenario title")
     p_seed.add_argument("--seed", type=int, default=2026)
+    p_seed.add_argument("--agents", type=int, default=120, help="Number of diverse personas to spawn (12-2000)")
     p_seed.add_argument("--run", action="store_true", help="Run 24-tick stakeholder simulation and print Decision Report")
     p_seed.add_argument("--ticks", type=int, default=24, help="Simulation ticks when --run is set")
     p_seed.add_argument("--out", default="", help="Output JSON path (default: data/seeded_scenario.json)")

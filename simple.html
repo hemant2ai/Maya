@@ -321,9 +321,16 @@
           <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="loadSeedPreset('ev')">EV Subsidy Cut</button>
         </div>
         <textarea id="seed-input" rows="3" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.88rem;" placeholder="Paste any policy, news, or market brief..."></textarea>
-        <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+        <div style="margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="seed-agents" style="padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.84rem;">
+            <option value="120" selected>120 Agents</option>
+            <option value="300">300 Agents</option>
+            <option value="500">500 Agents</option>
+            <option value="1000">1000 Agents</option>
+            <option value="36">36 Agents (Fast)</option>
+          </select>
           <button class="btn primary" onclick="runClientSeed()">Simulate &amp; Get Decision Report</button>
-          <span style="font-size:0.78rem; color:var(--muted);">Or run <code>python maya.py seed --run --text "..."</code></span>
+          <span style="font-size:0.78rem; color:var(--muted);">Or <code>python maya.py seed --run --agents 300 --text "..."</code></span>
         </div>
         <div id="seed-output" style="margin-top:12px;"></div>
       </div>
@@ -626,11 +633,12 @@
     };
     async function runClientSeed() {
       const txt = document.getElementById("seed-input").value.trim();
+      const agentCount = Number((document.getElementById("seed-agents") || {}).value || 120);
       const out = document.getElementById("seed-output");
       if (!txt) return;
       let scn = null;
       try {
-        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt, run: true, ticks: 24 }) });
+        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt, agents: agentCount, run: true, ticks: 24 }) });
         if (res.ok) scn = await res.json();
       } catch {}
       if (!scn) {
@@ -648,7 +656,7 @@
           domain: isFin ? "Fintech & Regulation" : (isAi ? "AI & Startup Launch" : "Public Policy & Market"),
           entities: ents,
           stakeholder_hubs: hubs,
-          persona_count: 36,
+          persona_count: agentCount,
           simulation: {
             decision_report: {
               support_pct: sup,
