@@ -105,7 +105,7 @@ def cmd_seed(args: argparse.Namespace) -> int:
         return 2
     scn = build_scenario_from_text(text, title=args.title or "", seed=args.seed, num_agents=args.agents)
     if args.run:
-        scn["simulation"] = simulate_seeded_scenario(scn, ticks=args.ticks)
+        scn["simulation"] = simulate_seeded_scenario(scn, ticks=args.ticks, use_live=args.live)
     out_path = Path(args.out) if args.out else (ROOT_DIR / "data" / "seeded_scenario.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scn, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -158,7 +158,12 @@ def cmd_serve(args: argparse.Namespace) -> int:
                 try:
                     scn = build_scenario_from_text(str(body.get("text") or ""), title=str(body.get("title") or ""), num_agents=int(body.get("agents") or 120))
                     if body.get("run", True):
-                        scn["simulation"] = simulate_seeded_scenario(scn, ticks=int(body.get("ticks") or 24))
+                        scn["simulation"] = simulate_seeded_scenario(
+                            scn,
+                            ticks=int(body.get("ticks") or 24),
+                            use_live=bool(body.get("use_live", False)),
+                            api_key=str(body.get("api_key") or ""),
+                        )
                     self._send_json(200, scn)
                 except ValueError as exc:
                     self._send_json(400, {"error": str(exc)})
@@ -220,7 +225,8 @@ def main(argv: list[str] | None = None) -> int:
     p_seed.add_argument("--title", default="", help="Optional scenario title")
     p_seed.add_argument("--seed", type=int, default=2026)
     p_seed.add_argument("--agents", type=int, default=120, help="Number of diverse personas to spawn (12-2000)")
-    p_seed.add_argument("--run", action="store_true", help="Run 24-tick stakeholder simulation and print Decision Report")
+    p_seed.add_argument("--run", action="store_true", help="Run stakeholder simulation and print Decision Report")
+    p_seed.add_argument("--live", action="store_true", help="Use GEMINI_API_KEY for domain-specific objections & stakeholder quotes")
     p_seed.add_argument("--ticks", type=int, default=24, help="Simulation ticks when --run is set")
     p_seed.add_argument("--out", default="", help="Output JSON path (default: data/seeded_scenario.json)")
     p_seed.set_defaults(func=cmd_seed)

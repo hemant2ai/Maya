@@ -329,7 +329,10 @@
             <option value="36">36 Agents (Fast)</option>
           </select>
           <button class="btn primary" onclick="runClientSeed()">Simulate &amp; Get Decision Report</button>
-          <span style="font-size:0.78rem; color:var(--muted);">Or <code>python maya.py seed --run --agents 300 --text "..."</code></span>
+          <span style="font-size:0.78rem; color:var(--muted);">Or <code>python maya.py seed --run --live --agents 300 --text "..."</code></span>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <input id="seed-gemini-key" type="password" placeholder="Optional Gemini API Key (for live AI stakeholder quotes, stored in browser only)" style="flex:1; min-width:220px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.78rem;" onchange="localStorage.setItem('maya_gemini_key', this.value.trim())" />
         </div>
         <div id="seed-output" style="margin-top:12px;"></div>
       </div>
@@ -633,11 +636,15 @@
     async function runClientSeed() {
       const txt = document.getElementById("seed-input").value.trim();
       const agentCount = Number((document.getElementById("seed-agents") || {}).value || 120);
+      const keyEl = document.getElementById("seed-gemini-key");
+      const apiKey = (keyEl ? keyEl.value.trim() : "") || (localStorage.getItem("maya_gemini_key") || "");
+      if (keyEl && !keyEl.value && apiKey) keyEl.value = apiKey;
       const out = document.getElementById("seed-output");
       if (!txt) return;
+      out.innerHTML = `<div style="font-size:0.84rem; color:var(--muted);">Simulating ${agentCount} personas...</div>`;
       let scn = null;
       try {
-        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt, agents: agentCount, run: true, ticks: 24 }) });
+        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt, agents: agentCount, use_live: !!apiKey, api_key: apiKey, run: true, ticks: 24 }) });
         if (res.ok) scn = await res.json();
       } catch {}
       if (!scn) {
@@ -651,31 +658,61 @@
         const sup = Math.max(15, Math.min(75, 52 - neg * 7 + pos * 8));
         const und = Math.max(5, 100 - sup - skep);
         const topEnt = ents[0] || "this proposal";
+        let topObj = [
+          `${hubs[hubs.length - 1]} pushback: unclear impact around ${topEnt}.`,
+          `Rumor risk in ${hubs[0]}: unverified claims spread faster than official guidance.`
+        ];
+        let recAct = skep >= 40
+          ? `High resistance (${skep}% skeptical). Publish a clear FAQ & pilot with ${hubs[hubs.length - 1]} before full rollout.`
+          : `Favorable (${sup}% support). Address ${hubs[hubs.length - 1]} concerns early to prevent rumor drift.`;
+        let feed = [];
+        let llmPowered = false;
+        if (apiKey) {
+          try {
+            const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `Return ONLY valid JSON with keys: top_objections (array of 3 concise objections), recommended_action (1 string), sample_feed (array of 4 objects with hub, role, stance, text). Hubs: ${hubs.join(", ")}. Brief: ${txt}` }] }],
+                generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
+              })
+            });
+            if (gRes.ok) {
+              const gd = await gRes.json();
+              const parsed = JSON.parse(gd.candidates[0].content.parts[0].text);
+              if (parsed.top_objections && parsed.recommended_action) {
+                topObj = parsed.top_objections.slice(0, 3);
+                recAct = parsed.recommended_action;
+                feed = (parsed.sample_feed || []).slice(0, 4);
+                llmPowered = true;
+              }
+            }
+          } catch {}
+        }
         scn = {
           domain: isFin ? "Fintech & Regulation" : (isAi ? "AI & Startup Launch" : "Public Policy & Market"),
           entities: ents,
           stakeholder_hubs: hubs,
           persona_count: agentCount,
           simulation: {
+            llm_powered: llmPowered,
             decision_report: {
               support_pct: sup,
               skeptical_pct: skep,
               undecided_pct: und,
-              top_objections: [
-                `${hubs[hubs.length - 1]} pushback: unclear impact around ${topEnt}.`,
-                `Rumor risk in ${hubs[0]}: unverified claims spread faster than official guidance.`
-              ],
-              recommended_action: skep >= 40
-                ? `High resistance (${skep}% skeptical). Publish a clear FAQ & pilot with ${hubs[hubs.length - 1]} before full rollout.`
-                : `Favorable (${sup}% support). Address ${hubs[hubs.length - 1]} concerns early to prevent rumor drift.`
-            }
+              top_objections: topObj,
+              recommended_action: recAct
+            },
+            sample_feed: feed
           }
         };
       }
-      const dr = (scn.simulation || {}).decision_report;
+      const sim = scn.simulation || {};
+      const dr = sim.decision_report;
+      const feedHtml = (sim.sample_feed || []).slice(0, 4).map(f => `<div style="padding:5px 0; border-bottom:1px solid var(--border); font-size:0.8rem;"><strong>${f.hub} (${f.role || f.stance}):</strong> ${f.text}</div>`).join("");
       out.innerHTML = `
         <div style="background:var(--soft); border-radius:10px; padding:12px; font-size:0.84rem;">
-          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Personas Simulated:</strong> ${scn.persona_count}</div>
+          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Personas Simulated:</strong> ${scn.persona_count} ${sim.llm_powered ? '<span class="pill good">Gemini Live</span>' : '<span class="pill warn">Offline Sim</span>'}</div>
           <div style="margin-top:6px;"><strong>Entities:</strong> ${(scn.entities || []).map(e => `<span class="pill purple">${e}</span>`).join(" ") || "None"}</div>
           ${dr ? `
             <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
@@ -685,6 +722,7 @@
             </div>
             <div style="margin-top:8px;"><strong>Top Objections:</strong><ul style="margin:4px 0 0; padding-left:18px;">${(dr.top_objections || []).map(o => `<li>${o}</li>`).join("")}</ul></div>
             <div style="margin-top:8px; background:#eff6ff; border:1px solid #bfdbfe; padding:7px 9px; border-radius:8px;"><strong>Recommended Action:</strong> ${dr.recommended_action}</div>
+            ${feedHtml ? `<div style="margin-top:8px;"><strong>Sample Stakeholder Voices:</strong>${feedHtml}</div>` : ""}
           ` : ""}
         </div>`;
     }

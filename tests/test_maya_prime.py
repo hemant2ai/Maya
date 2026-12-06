@@ -111,6 +111,22 @@ class MayaPrimeAcceptanceTests(unittest.TestCase):
         self.assertEqual(scn_big["persona_count"], 300)
         sim_big = simulate_seeded_scenario(scn_big, ticks=24)
         self.assertEqual(sim_big["persona_count"], 300)
+        self.assertFalse(sim_big["llm_powered"])
+
+        sim_live = simulate_seeded_scenario(
+            scn_big,
+            ticks=12,
+            use_live=True,
+            api_key="test-key",
+            post_fn=lambda u, b: {
+                "top_objections": ["Latency on rural 4G networks", "Enterprise data residency", "Pricing clarity"],
+                "recommended_action": "Publish 4G latency benchmarks and SOC2 roadmap before launch.",
+                "sample_feed": [{"hub": "Enterprise Buyers", "role": "CTO", "stance": "Skeptical", "text": "Need on-prem option."}],
+            },
+        )
+        self.assertTrue(sim_live["llm_powered"])
+        self.assertEqual(sim_live["decision_report"]["top_objections"][0], "Latency on rural 4G networks")
+        self.assertEqual(sim_live["sample_feed"][0]["role"], "CTO")
 
         sim = simulate_seeded_scenario(scn, ticks=24)
         dr = sim["decision_report"]

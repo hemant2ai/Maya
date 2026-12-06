@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 import re
+import urllib.request
 from typing import Any
 
 _ENTITY_RE = re.compile(r"\b([A-Z][a-zA-Z0-9]{2,}(?:\s+[A-Z][a-zA-Z0-9]{2,})?|[A-Z]{2,6})\b")
@@ -217,7 +220,59 @@ def simulate_what_if(portal_data: dict[str, Any], target_settlement: str, shock_
     }
 
 
-def simulate_seeded_scenario(scenario: dict[str, Any], *, ticks: int = 24) -> dict[str, Any]:
+def _optional_gemini_debate(
+    scenario: dict[str, Any],
+    *,
+    api_key: str = "",
+    post_fn: Any = None,
+) -> dict[str, Any] | None:
+    """Enrich stakeholder objections, feed quotes & action with live Gemini reasoning when enabled."""
+    key = (api_key or os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not key:
+        return None
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
+    prompt = (
+        "You are simulating diverse stakeholder reactions to a real-world proposal. "
+        "Return ONLY valid JSON with keys: "
+        "top_objections (array of 3 concise, domain-specific objections), "
+        "recommended_action (1 concrete pre-launch action string), "
+        "sample_feed (array of 5 objects with keys: hub, role, stance, text).\n"
+        f"Scenario Title: {scenario.get('title')}\n"
+        f"Domain: {scenario.get('domain')}\n"
+        f"Stakeholder Hubs: {scenario.get('stakeholder_hubs')}\n"
+        f"Entities: {scenario.get('entities')}\n"
+        f"Brief: {scenario.get('source_excerpt')}"
+    )
+    body = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"},
+        }
+    ).encode("utf-8")
+    try:
+        if post_fn is not None:
+            parsed = post_fn(url, body)
+        else:
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw = json.loads(resp.read().decode("utf-8", "replace"))
+            txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(txt)
+        if isinstance(parsed, dict) and parsed.get("top_objections") and parsed.get("recommended_action"):
+            return parsed
+    except Exception:
+        return None
+    return None
+
+
+def simulate_seeded_scenario(
+    scenario: dict[str, Any],
+    *,
+    ticks: int = 24,
+    use_live: bool = False,
+    api_key: str = "",
+    post_fn: Any = None,
+) -> dict[str, Any]:
     """Run a deterministic multi-tick stakeholder simulation on a seeded scenario and produce a Decision Report."""
     import random
 
@@ -325,12 +380,34 @@ def simulate_seeded_scenario(scenario: dict[str, Any], *, ticks: int = 24) -> di
     else:
         rec = f"Favorable reception ({support_pct}% support). Address {worst_hubs[0]['hub']} concerns early to prevent rumor drift."
 
+    llm_powered = False
+    final_feed = feed[-8:][::-1]
+    if use_live or os.environ.get("MAYA_USE_LIVE_LLM") == "1" or api_key:
+        gem = _optional_gemini_debate(scenario, api_key=api_key, post_fn=post_fn)
+        if gem:
+            llm_powered = True
+            top_objections = [str(x) for x in gem.get("top_objections", top_objections)[:3]]
+            rec = str(gem.get("recommended_action") or rec)
+            if isinstance(gem.get("sample_feed"), list) and gem["sample_feed"]:
+                final_feed = [
+                    {
+                        "tick": ticks,
+                        "hub": str(it.get("hub") or hubs[0]),
+                        "role": str(it.get("role") or "Stakeholder"),
+                        "stance": str(it.get("stance") or "Mixed"),
+                        "text": str(it.get("text") or ""),
+                    }
+                    for it in gem["sample_feed"][:6]
+                    if isinstance(it, dict) and it.get("text")
+                ] or final_feed
+
     return {
         "scenario_id": scenario.get("scenario_id", ""),
         "title": scenario.get("title", ""),
         "domain": domain,
         "ticks": ticks,
         "persona_count": len(states),
+        "llm_powered": llm_powered,
         "decision_report": {
             "support_pct": support_pct,
             "skeptical_pct": skeptical_pct,
@@ -340,5 +417,5 @@ def simulate_seeded_scenario(scenario: dict[str, Any], *, ticks: int = 24) -> di
             "hub_breakdown": hub_breakdown,
         },
         "timeline": timeline,
-        "sample_feed": feed[-8:][::-1],
+        "sample_feed": final_feed,
     }
