@@ -1,34 +1,33 @@
-# Maya-Prime (Maya v2)
+# Maya — Multi-Agent Scenario Simulator & Verifiable Emergence Engine
 
-> **Simple Story Portal (For Everyone):** https://hemant2ai.github.io/Maya/simple.html  
+> **Interactive Sandbox & Story Portal:** https://hemant2ai.github.io/Maya/simple.html  
 > **Sakshi Observatory (Full Science & Proofs View):** https://hemant2ai.github.io/Maya/  
-> **Latest Run Report:** [RUN_REPORT.md](RUN_REPORT.md)
+> **Latest Benchmark Report:** [RUN_REPORT.md](RUN_REPORT.md)
 
-Maya-Prime is an artificial-world simulation & emergence-science harness. **40+ simulated agents** live across 6 interconnected Delta settlements (`Eastbank`, `Mill Ford`, `Saltmarsh`, `Highridge`, `Port Reed`, `Ashgrove`), sample scarce hidden environmental states (salinity, market price indices, harvest yields), form persistent 4-tier memories, publish evidence-backed claims, enact world-enforced institutional rules, and undergo automated statistical hypothesis testing against four null baselines (`N0..N3`) and counterfactual observer interventions (**Sakshi**).
+Maya lets you **test how diverse stakeholders react to a startup launch, policy draft, or market event** before going live — scaling from **120 to 2,000 simulated personas** across 18 archetypes — backed by a **cryptographically verifiable emergence-science engine** (`Ed25519` signed logs, deterministic `cassette.jsonl` replay, and `N0..N3` null baselines).
 
 ---
 
-## Why Is Maya Useful? (Plain-English Tutorial)
+## Why Is Maya Useful? (Honest Value & 60-Second Tutorial)
 
-Think of Maya as a **flight simulator for human/group reactions** — with mathematical proof attached:
-- **Test before you launch:** Founders, PMs, and policy thinkers can see how skeptics, traders, regulators, and communities react to a rule change, rumor, or product launch before going live.
-- **Separate real teamwork from luck:** Unlike normal AI agent demos, Maya runs **80 null-baseline checks (`N0..N3`)** and signs every action with **Ed25519 + replay cassettes** so nobody can fake or cherry-pick results.
+Think of Maya as a **flight simulator for collective reactions**:
+- **Pre-Launch & Policy Stress-Testing (`maya.py seed --run`):** Paste any news brief, pricing change, or policy draft → Maya extracts entities, maps 6 stakeholder hubs, spawns **120–2,000 diverse personas** (skeptics, influencers, regulators, founders, retail users), simulates viral/rumor dynamics, and outputs a **Decision Report** (Support/Skeptical/Undecided %, Top Objections, Recommended Action).
+- **Verifiable Multi-Agent Science (`maya.py run`):** Unlike black-box LLM demos, Maya's core Delta benchmark tests emergent coordination across **40 deeply instrumented agents** against **80 null-baseline runs (`N0..N3`)** with tamper-evident **Ed25519** signatures.
 
 ### 60-Second Tutorial
 
 #### Option A: Try in Your Browser (Zero Install)
-1. Open **[Simple Story Portal](https://hemant2ai.github.io/Maya/simple.html)**.
-2. **Watch the 4-day simulation:** Click **Play 4-Day Story** to see how 40 agents uncover hidden truth and vote on community rules.
-3. **Interview any agent:** Click any villager card and ask *"Why did you make that decision?"* or *"Who do you trust most?"* — answers come directly from their stored memories and evidence.
-4. **Seed your own scenario & test "What-If" shocks:** Scroll to **Seed Your Own Scenario (MiroFish Mode)**, pick a preset (*RBI Stablecoin Rule*, *India AI Startup Launch*, *EV Subsidy Cut*) or paste your own text, then drag the **What-If Shock** slider to see spillover across neighbors.
+1. Open **[Interactive Sandbox](https://hemant2ai.github.io/Maya/simple.html)**.
+2. **Simulate your own scenario:** Pick a preset (*RBI Stablecoin Rule*, *India AI Startup Launch*, *EV Subsidy Cut*) or paste your own text, choose **120 / 300 / 500 / 1000 Agents**, and click **Simulate & Get Decision Report**.
+3. **Play the 96-hour Emergence Benchmark & Interview Agents:** Watch how the 40-agent benchmark uncovers hidden risk and passes rules, click any villager to **interview them** from their 4-tier memory, and test the **God's-Eye What-If Shock** slider.
 
 #### Option B: Run Locally with Python
 ```bash
 # 1. Start the interactive local sandbox (http://127.0.0.1:8765/simple.html)
 python maya.py serve --port 8765
 
-# 2. Seed any custom news, policy, or startup brief into stakeholder hubs & 36 personas
-python maya.py seed --text "RBI proposes 100% INR reserve rules for Indian Stablecoin issuers..."
+# 2. Simulate any custom scenario with 300 diverse personas + Decision Report
+python maya.py seed --run --agents 300 --text "RBI proposes 100% INR reserve rules for Indian Stablecoin issuers..."
 
 # 3. Interview any simulated agent from the terminal
 python maya.py interview --agent agent-01 --question "Why did you make that decision?"
