@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya Matrix — Multiverse Watchtower (300 Autonomous Agents)</title>
+  <style>
+    :root {
+      --bg: #030712;
+      --surface: #0b1120;
+      --surface-2: #111827;
+      --border: #1f2937;
+      --ink: #e5e7eb;
+      --muted: #9ca3af;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: Inter, system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header {
+      background: rgba(11, 17, 32, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; color: var(--emerald); font-family: var(--mono); }
+    .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--emerald); }
+    .btn.primary { background: var(--emerald); color: #030712; border-color: var(--emerald); }
+    .btn.active { background: rgba(16, 185, 129, 0.16); border-color: var(--emerald); color: var(--emerald); }
+    main { max-width: 1280px; margin: 0 auto; padding: 20px 18px 60px; }
+    .univ-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .univ-tab {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+    .univ-tab.active { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35); background: #071915; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--cyan); font-family: var(--mono); }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; font-family: var(--mono); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: var(--mono); }
+    .p-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .p-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .p-red { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .p-purple { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
+    .feed { max-height: 310px; overflow-y: auto; font-family: var(--mono); font-size: 0.78rem; display: grid; gap: 6px; }
+    .feed-item { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; }
+    .agent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; max-height: 320px; overflow-y: auto; }
+    .agent-card { padding: 9px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 0.78rem; }
+    .agent-card:hover { border-color: var(--cyan); }
+    select, input { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>MAYA // MATRIX WATCHTOWER</h1>
+      <p id="hdr-meta">Loading 3 parallel universes &amp; 300 autonomous agents...</p>
+    </div>
+    <div class="nav">
+      <button class="btn primary" onclick="advanceMatrix(1)">+1 Tick</button>
+      <button class="btn" onclick="advanceMatrix(5)">+5 Ticks</button>
+      <a class="btn" href="./simple.html">Simple Story Mode</a>
+      <a class="btn" href="./index.html">Science Proofs</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="univ-tabs" id="univ-tabs"></section>
+
+    <section class="grid-4" id="univ-kpis"></section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>6-District Live Topology</h3>
+        <svg id="matrix-map" viewBox="0 0 640 300"></svg>
+      </div>
+      <div class="card">
+        <h3>Matrix Event Stream (Auto-Evolving Chronicle)</h3>
+        <div class="feed" id="matrix-feed"></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>God-Eye / Sakshi Timeline Splitter</h3>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+          Fork this universe into <strong>Timeline A (Untouched)</strong> vs <strong>Timeline B (Divine Intervention)</strong> for 12 future ticks.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <select id="fork-type">
+            <option value="truth_reveal">Truth Revelation (Expose Ground Truth)</option>
+            <option value="resource_boom">Resource Boom (+Supplies, -28% Risk)</option>
+            <option value="rumor_anomaly">Rumor Anomaly (+Panic Seed)</option>
+            <option value="rule_decree">Rule Decree (Enforce Charter)</option>
+          </select>
+          <select id="fork-district"></select>
+          <button class="btn primary" onclick="runTimelineFork()">Split Timeline</button>
+        </div>
+        <div id="fork-output" style="font-size:0.84rem; color:var(--muted);">Click <strong>Split Timeline</strong> to compare diverging realities.</div>
+      </div>
+
+      <div class="card">
+        <h3>Mind Inspector (<span id="agent-count">100</span> Autonomous Agents)</h3>
+        <div style="margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="agent-filter" type="text" placeholder="Filter by name, role, or district..." oninput="renderAgents()" style="flex:1;" />
+        </div>
+        <div id="agent-thought-box" style="margin-bottom:10px; padding:9px 11px; background:#071915; border:1px solid var(--emerald); border-radius:8px; font-size:0.82rem; display:none;"></div>
+        <div class="agent-grid" id="agent-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let MV = null;
+    let activeUid = "the-delta";
+    const HEX_COORDS = [[130,75],[320,55],[510,75],[510,225],[320,245],[130,225]];
+
+    function colorForRisk(r) { return r >= 0.60 ? "#ef4444" : (r >= 0.38 ? "#f59e0b" : "#10b981"); }
+
+    function renderAll() {
+      if (!MV || !MV.universes) return;
+      document.getElementById("hdr-meta").textContent = `${MV.total_agents} Autonomous Agents · 3 Parallel Universes · Last Synced ${MV.updated_at}`;
+
+      document.getElementById("univ-tabs").innerHTML = Object.entries(MV.universes).map(([uid, u]) => {
+        const last = (u.history || []).slice(-1)[0] || {};
+        return `
+          <button class="univ-tab ${uid === activeUid ? 'active' : ''}" onclick="selectUniverse('${uid}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#fff;">${u.name}</strong>
+              <span class="pill p-green">Epoch ${u.epoch}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">${u.theme}</div>
+            <div style="font-size:0.76rem; color:var(--cyan); margin-top:6px; font-family:var(--mono);">
+              ${u.agents.length} Agents · Truth ${((last.truth_accuracy||0)*100).toFixed(0)}% · ${u.rule_active ? 'Law Active' : 'No Law'}
+            </div>
+          </button>`;
+      }).join("");
+
+      const u = MV.universes[activeUid];
+      if (!u) return;
+      const last = (u.history || []).slice(-1)[0] || {};
+      document.getElementById("univ-kpis").innerHTML = `
+        <div class="card"><div style="font-size:0.78rem; color:var(--muted);">EPOCH</div><div class="kpi-val" style="color:var(--emerald)">#${u.epoch}</div></div>
+        <div class="card"><div style="font-size:0.78rem; color:var(--muted);">TRUTH ACCURACY</div><div class="kpi-val" style="color:var(--cyan)">${((last.truth_accuracy||0)*100).toFixed(1)}%</div></div>
+        <div class="card"><div style="font-size:0.78rem; color:var(--muted);">STABILITY INDEX</div><div class="kpi-val" style="color:var(--purple)">${((last.stability||0)*100).toFixed(1)}%</div></div>
+        <div class="card"><div style="font-size:0.78rem; color:var(--muted);">INSTITUTION</div><div class="kpi-val" style="font-size:1.05rem; margin-top:6px; color:${u.rule_active ? 'var(--emerald)' : 'var(--amber)'}">${u.rule_active ? u.rule_name : 'Emergence Pending'}</div></div>
+      `;
+
+      // Map
+      const svg = document.getElementById("matrix-map");
+      let svgHtml = "";
+      for (let i = 0; i < 6; i++) {
+        const [x1, y1] = HEX_COORDS[i], [x2, y2] = HEX_COORDS[(i + 1) % 6];
+        svgHtml += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1f2937" stroke-width="3" />`;
+        if (i < 3) {
+          const [x3, y3] = HEX_COORDS[i + 3];
+          svgHtml += `<line x1="${x1}" y1="${y1}" x2="${x3}" y2="${y3}" stroke="#111827" stroke-width="2" stroke-dasharray="4 4" />`;
+        }
+      }
+      u.districts.forEach((d, idx) => {
+        const [x, y] = HEX_COORDS[idx];
+        const tr = u.true_risk[d] || 0;
+        const da = u.agents.filter(a => a.district === d);
+        const est = da.length ? da.reduce((s, a) => s + a.belief_risk, 0) / da.length : 0;
+        const col = colorForRisk(tr);
+        svgHtml += `
+          <rect x="${x-74}" y="${y-34}" width="148" height="68" rx="10" fill="#0b1120" stroke="${col}" stroke-width="2.5" />
+          <text x="${x}" y="${y-12}" fill="#f9fafb" font-size="13" font-weight="700" text-anchor="middle">${d}</text>
+          <text x="${x}" y="${y+6}" fill="${col}" font-size="11.5" font-family="monospace" text-anchor="middle">True ${(tr*100).toFixed(0)}% | Est ${(est*100).toFixed(0)}%</text>
+          <text x="${x}" y="${y+22}" fill="#9ca3af" font-size="11" text-anchor="middle">${da.length} agents</text>
+        `;
+      });
+      svg.innerHTML = svgHtml;
+
+      // Feed
+      document.getElementById("matrix-feed").innerHTML = (u.events || []).slice().reverse().map(ev => {
+        const cls = ev.type === "LAW_ENACTED" ? "p-purple" : (ev.type === "DIVINE_INTERVENTION" ? "p-amber" : (ev.type === "DISCOVERY" ? "p-green" : "p-red"));
+        return `<div class="feed-item"><span class="pill ${cls}">${ev.type}</span> <strong>[Ep ${ev.epoch}]</strong> ${ev.text}</div>`;
+      }).join("");
+
+      // Fork district options
+      const fSel = document.getElementById("fork-district");
+      fSel.innerHTML = u.districts.map(d => `<option value="${d}">${d}</option>`).join("");
+      renderAgents();
+    }
+
+    window.selectUniverse = (uid) => { activeUid = uid; document.getElementById("agent-thought-box").style.display = "none"; renderAll(); };
+
+    window.renderAgents = () => {
+      const u = MV.universes[activeUid];
+      const q = (document.getElementById("agent-filter").value || "").toLowerCase();
+      const list = u.agents.filter(a => !q || `${a.name} ${a.role} ${a.district}`.toLowerCase().includes(q));
+      document.getElementById("agent-count").textContent = list.length;
+      document.getElementById("agent-grid").innerHTML = list.slice(0, 60).map(a => `
+        <div class="agent-card" onclick="inspectAgent('${a.agent_id}')">
+          <div style="display:flex; justify-content:space-between;"><strong>${a.name}</strong><span style="color:var(--cyan)">${a.district}</span></div>
+          <div style="color:var(--muted); font-size:0.74rem;">${a.role}</div>
+          <div style="margin-top:4px; font-family:var(--mono); font-size:0.72rem;">Risk ${(a.belief_risk*100).toFixed(0)}% · E:${a.energy}</div>
+        </div>`).join("");
+    };
+
+    window.inspectAgent = (aid) => {
+      const u = MV.universes[activeUid];
+      const a = u.agents.find(x => x.agent_id === aid);
+      if (!a) return;
+      const box = document.getElementById("agent-thought-box");
+      box.style.display = "block";
+      box.innerHTML = `<strong>${a.name}</strong> (${a.role} in ${a.district}) · Influence ${a.influence}x · Rep ${a.reputation}<br/><span style="color:var(--emerald)">Thought:</span> "${a.last_thought}"`;
+    };
+
+    window.advanceMatrix = async (steps) => {
+      try {
+        const res = await fetch("/api/multiverse/tick", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ steps }) });
+        if (res.ok) { MV = await res.json(); renderAll(); return; }
+      } catch {}
+      // Client-side fallback on GitHub Pages
+      for (let s = 0; s < steps; s++) {
+        Object.values(MV.universes).forEach(u => {
+          u.epoch++;
+          u.agents.forEach(a => {
+            const tr = u.true_risk[a.district];
+            a.belief_risk = Number(Math.max(0.02, Math.min(0.98, 0.7 * a.belief_risk + 0.3 * tr + (Math.random() - 0.5) * 0.08)).toFixed(3));
+            a.energy = Number(Math.max(20, Math.min(100, a.energy + (Math.random() - 0.48) * 5)).toFixed(1));
+          });
+          const err = u.agents.reduce((acc, a) => acc + Math.abs(a.belief_risk - u.true_risk[a.district]), 0) / u.agents.length;
+          u.history.push({ epoch: u.epoch, truth_accuracy: Number((1 - err).toFixed(3)), stability: Number((u.agents.reduce((acc, a) => acc + a.energy, 0) / (u.agents.length * 100)).toFixed(3)), avg_risk: 0.45, rule_active: u.rule_active });
+          u.events.push({ epoch: u.epoch, type: "SIGNAL", text: `Browser simulation advanced ${u.name} to Epoch ${u.epoch}.` });
+        });
+      }
+      renderAll();
+    };
+
+    window.runTimelineFork = async () => {
+      const itype = document.getElementById("fork-type").value;
+      const dist = document.getElementById("fork-district").value;
+      let fk = null;
+      try {
+        const res = await fetch("/api/multiverse/fork", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ universe_id: activeUid, intervention: itype, district: dist, steps: 12 }) });
+        if (res.ok) fk = await res.json();
+      } catch {}
+      if (!fk) {
+        const u = MV.universes[activeUid];
+        const last = u.history[u.history.length - 1];
+        const dAcc = itype === "truth_reveal" ? 0.085 : (itype === "rumor_anomaly" ? -0.11 : 0.04);
+        const dStab = itype === "resource_boom" ? 0.12 : (itype === "rumor_anomaly" ? -0.09 : 0.05);
+        fk = {
+          description: `Simulated ${itype.replace('_',' ')} in ${dist} (browser projection).`,
+          timeline_a: [last],
+          timeline_b: [{ truth_accuracy: Math.min(1, Math.max(0, last.truth_accuracy + dAcc)), stability: Math.min(1, Math.max(0, last.stability + dStab)) }],
+          divergence: { truth_accuracy_delta: dAcc, stability_delta: dStab }
+        };
+      }
+      const aEnd = fk.timeline_a[fk.timeline_a.length - 1], bEnd = fk.timeline_b[fk.timeline_b.length - 1];
+      document.getElementById("fork-output").innerHTML = `
+        <div style="padding:10px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px;">
+          <div style="color:var(--amber); font-weight:700;">Intervention: ${fk.description}</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+            <div style="padding:8px; background:var(--bg); border-radius:6px;">
+              <strong>Timeline A (Untouched)</strong><br/>
+              Truth: ${(aEnd.truth_accuracy*100).toFixed(1)}% · Stability: ${(aEnd.stability*100).toFixed(1)}%
+            </div>
+            <div style="padding:8px; background:#071915; border:1px solid var(--emerald); border-radius:6px;">
+              <strong>Timeline B (Intervened)</strong><br/>
+              Truth: ${(bEnd.truth_accuracy*100).toFixed(1)}% · Stability: ${(bEnd.stability*100).toFixed(1)}%
+            </div>
+          </div>
+          <div style="margin-top:8px; font-family:var(--mono); color:var(--cyan);">
+            Divergence: Truth ${(fk.divergence.truth_accuracy_delta>=0?'+':'')}${(fk.divergence.truth_accuracy_delta*100).toFixed(1)}% · Stability ${(fk.divergence.stability_delta>=0?'+':'')}${(fk.divergence.stability_delta*100).toFixed(1)}%
+          </div>
+        </div>`;
+    };
+
+    fetch("data/multiverse_state.json").then(r => r.json()).then(d => { MV = d; renderAll(); }).catch(() => {
+      document.getElementById("hdr-meta").textContent = "Run `python maya.py multiverse-tick` to generate data/multiverse_state.json";
+    });
+  </script>
+</body>
+</html>

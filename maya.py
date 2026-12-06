@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from maya_prime.runner import run_full_suite, run_simulation, verify_run
+from maya_prime.multiverse import fork_universe_timeline, tick_multiverse
 from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_seeded_scenario, simulate_what_if
 
 
@@ -136,11 +137,22 @@ def cmd_interview(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_multiverse_tick(args: argparse.Namespace) -> int:
+    state_path = ROOT_DIR / "data" / "multiverse_state.json"
+    st = tick_multiverse(state_path, steps=args.steps, agents_per_universe=args.agents)
+    print(f"Multiverse Updated -> {st['total_agents']} autonomous agents across {len(st['universes'])} universes")
+    for uid, u in st["universes"].items():
+        h = u["history"][-1] if u["history"] else {}
+        print(f"  - {u['name']}: Epoch {u['epoch']} | Truth={h.get('truth_accuracy', 0):.3f} | Stability={h.get('stability', 0):.3f} | Rule={u['rule_active']}")
+    return 0
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     from functools import partial
     from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
     portal_path = ROOT_DIR / "data" / "maya_prime_portal.json"
+    mv_path = ROOT_DIR / "data" / "multiverse_state.json"
 
     class MayaHandler(SimpleHTTPRequestHandler):
         def _send_json(self, code: int, payload: dict) -> None:
@@ -151,9 +163,30 @@ def cmd_serve(args: argparse.Namespace) -> int:
             self.end_headers()
             self.wfile.write(raw)
 
+        def do_GET(self) -> None:
+            if self.path == "/api/multiverse":
+                st = json.loads(mv_path.read_text(encoding="utf-8")) if mv_path.exists() else tick_multiverse(mv_path, steps=1)
+                self._send_json(200, st)
+                return
+            super().do_GET()
+
         def do_POST(self) -> None:
             ln = int(self.headers.get("Content-Length") or 0)
             body = json.loads(self.rfile.read(ln).decode("utf-8")) if ln > 0 else {}
+            if self.path == "/api/multiverse/tick":
+                st = tick_multiverse(mv_path, steps=max(1, min(20, int(body.get("steps") or 1))))
+                self._send_json(200, st)
+                return
+            if self.path == "/api/multiverse/fork":
+                st = json.loads(mv_path.read_text(encoding="utf-8")) if mv_path.exists() else tick_multiverse(mv_path, steps=1)
+                uid = str(body.get("universe_id") or "the-delta")
+                u = st["universes"].get(uid)
+                if not u:
+                    self._send_json(404, {"error": "Universe not found"})
+                    return
+                res = fork_universe_timeline(u, str(body.get("intervention") or "truth_reveal"), str(body.get("district") or u["districts"][0]), steps=int(body.get("steps") or 12))
+                self._send_json(200, res)
+                return
             if self.path == "/api/seed":
                 try:
                     scn = build_scenario_from_text(str(body.get("text") or ""), title=str(body.get("title") or ""), num_agents=int(body.get("agents") or 120))
@@ -236,7 +269,12 @@ def main(argv: list[str] | None = None) -> int:
     p_int.add_argument("--question", required=True, help="Question to ask")
     p_int.set_defaults(func=cmd_interview)
 
-    p_srv = sub.add_parser("serve", help="Start local interactive Maya sandbox server with /api/seed, /api/interview, /api/whatif")
+    p_mv = sub.add_parser("multiverse-tick", help="Advance all 3 parallel universes (300+ agents) & save data/multiverse_state.json")
+    p_mv.add_argument("--steps", type=int, default=3, help="Number of ticks to advance")
+    p_mv.add_argument("--agents", type=int, default=100, help="Agents per universe when initializing")
+    p_mv.set_defaults(func=cmd_multiverse_tick)
+
+    p_srv = sub.add_parser("serve", help="Start local interactive Maya Matrix server")
     p_srv.add_argument("--port", type=int, default=8765)
     p_srv.set_defaults(func=cmd_serve)
 
