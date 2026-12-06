@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from maya_prime.runner import run_full_suite, run_simulation, verify_run
+from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_what_if
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -95,6 +96,91 @@ def cmd_tamper_demo(args: argparse.Namespace) -> int:
         return 0 if (before["verified"] and not after["verified"]) else 1
 
 
+def cmd_seed(args: argparse.Namespace) -> int:
+    text = args.text or ""
+    if args.file:
+        text = Path(args.file).read_text(encoding="utf-8")
+    if not text.strip():
+        print("Provide --text or --file with scenario content.", file=sys.stderr)
+        return 2
+    scn = build_scenario_from_text(text, title=args.title or "", seed=args.seed)
+    out_path = Path(args.out) if args.out else (ROOT_DIR / "data" / "seeded_scenario.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(scn, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Seeded Scenario: {scn['title']} ({scn['domain']})")
+    print(f"Entities ({len(scn['entities'])}): {', '.join(scn['entities'])}")
+    print(f"Stakeholder Hubs ({len(scn['stakeholder_hubs'])}): {', '.join(scn['stakeholder_hubs'])}")
+    print(f"Generated {scn['persona_count']} personas -> {out_path}")
+    return 0
+
+
+def cmd_interview(args: argparse.Namespace) -> int:
+    portal_path = ROOT_DIR / "data" / "maya_prime_portal.json"
+    if not portal_path.exists():
+        print(f"Portal JSON not found at {portal_path}. Run `python maya.py run` first.", file=sys.stderr)
+        return 2
+    portal = json.loads(portal_path.read_text(encoding="utf-8"))
+    agents = portal.get("agents") or []
+    target = next((a for a in agents if a.get("agent_id") == args.agent or a.get("name", "").lower() == args.agent.lower()), None)
+    if not target:
+        print(f"Agent '{args.agent}' not found.", file=sys.stderr)
+        return 2
+    res = interview_agent(target, args.question, portal_data=portal)
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    portal_path = ROOT_DIR / "data" / "maya_prime_portal.json"
+
+    class MayaHandler(SimpleHTTPRequestHandler):
+        def _send_json(self, code: int, payload: dict) -> None:
+            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_POST(self) -> None:
+            ln = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(ln).decode("utf-8")) if ln > 0 else {}
+            if self.path == "/api/seed":
+                try:
+                    scn = build_scenario_from_text(str(body.get("text") or ""), title=str(body.get("title") or ""))
+                    self._send_json(200, scn)
+                except ValueError as exc:
+                    self._send_json(400, {"error": str(exc)})
+                return
+            portal = json.loads(portal_path.read_text(encoding="utf-8")) if portal_path.exists() else {}
+            if self.path == "/api/interview":
+                aid = str(body.get("agent_id") or "")
+                ag = next((a for a in portal.get("agents", []) if a.get("agent_id") == aid), None)
+                if not ag:
+                    self._send_json(404, {"error": "Agent not found"})
+                    return
+                self._send_json(200, interview_agent(ag, str(body.get("question") or ""), portal_data=portal))
+                return
+            if self.path == "/api/whatif":
+                self._send_json(200, simulate_what_if(portal, str(body.get("settlement") or ""), float(body.get("delta") or 0.0)))
+                return
+            self._send_json(404, {"error": "Unknown endpoint"})
+
+    handler = partial(MayaHandler, directory=str(ROOT_DIR))
+    srv = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    print(f"Maya Interactive Sandbox running at http://127.0.0.1:{args.port}/simple.html (Ctrl+C to stop)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="maya.py", description="Maya-Prime Artificial World & Emergence Engine")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -119,6 +205,23 @@ def main(argv: list[str] | None = None) -> int:
     p_tam = sub.add_parser("tamper-demo", help="Verify a single-byte tamper in ledger.jsonl is immediately caught")
     p_tam.add_argument("--run", default="run-0001")
     p_tam.set_defaults(func=cmd_tamper_demo)
+
+    p_seed = sub.add_parser("seed", help="Seed a MiroFish-style scenario (entities, hubs, personas) from text or file")
+    p_seed.add_argument("--text", default="", help="Scenario brief text")
+    p_seed.add_argument("--file", default="", help="Path to scenario brief text file")
+    p_seed.add_argument("--title", default="", help="Optional scenario title")
+    p_seed.add_argument("--seed", type=int, default=2026)
+    p_seed.add_argument("--out", default="", help="Output JSON path (default: data/seeded_scenario.json)")
+    p_seed.set_defaults(func=cmd_seed)
+
+    p_int = sub.add_parser("interview", help="Interview a simulated agent grounded in its 4-tier memory")
+    p_int.add_argument("--agent", required=True, help="Agent ID or name")
+    p_int.add_argument("--question", required=True, help="Question to ask")
+    p_int.set_defaults(func=cmd_interview)
+
+    p_srv = sub.add_parser("serve", help="Start local interactive Maya sandbox server with /api/seed, /api/interview, /api/whatif")
+    p_srv.add_argument("--port", type=int, default=8765)
+    p_srv.set_defaults(func=cmd_serve)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

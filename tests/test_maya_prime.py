@@ -99,6 +99,39 @@ class MayaPrimeAcceptanceTests(unittest.TestCase):
             ver = verify_run(rdir)
             self.assertTrue(ver["verified"], f"runs/run-0001 verification failed: {ver}")
 
+    def test_05_seeder_interview_and_what_if(self) -> None:
+        from maya_prime.seeder import build_scenario_from_text, interview_agent, simulate_what_if
+
+        scn = build_scenario_from_text("RBI proposes 100% INR reserve rules for Indian Stablecoin issuers and Fintech UPI apps.")
+        self.assertEqual(scn["domain"], "Fintech & Regulation")
+        self.assertIn("RBI", scn["entities"])
+        self.assertEqual(scn["persona_count"], 36)
+
+        ag = {
+            "agent_id": "ag-01",
+            "name": "Asha Rao",
+            "settlement": "Saltmarsh",
+            "occupation": "well_tester",
+            "local_belief_risk": 0.62,
+            "reputation": 0.8,
+            "violations": 0,
+            "trust": {"ag-02": 0.91},
+            "recent_episodes": [{"tick": 5, "summary": "Tested Saltmarsh well.", "evidence_ids": ["obs-5"]}],
+            "reflections": ["Salinity is rising."],
+            "last_decision": {"action": "test_well", "critique": "Verified sample obs-5."},
+        }
+        rep = interview_agent(ag, "Who do you trust most?")
+        self.assertIn("ag-02", rep["answer"])
+        self.assertEqual(rep["cited_evidence"], ["obs-5"])
+
+        wf = simulate_what_if(
+            {"snapshots": [{"mean_belief_risk": {"Saltmarsh": 0.2, "Eastbank": 0.2}}], "settlement_graph": {"Saltmarsh": {"Eastbank": 0.5}}},
+            "Saltmarsh",
+            0.2,
+        )
+        self.assertEqual(wf["projected_risk"]["Saltmarsh"], 0.4)
+        self.assertGreater(wf["projected_risk"]["Eastbank"], 0.2)
+
 
 if __name__ == "__main__":
     unittest.main()

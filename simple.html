@@ -285,6 +285,46 @@
       </div>
     </section>
 
+    <section class="grid-2" style="margin-top:20px;">
+      <div class="card">
+        <h3>Seed Your Own Scenario (MiroFish Mode)</h3>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.88rem;">
+          Paste any news story, policy draft, or startup launch to extract entities, stakeholder hubs &amp; simulated personas.
+        </p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="loadSeedPreset('rbi')">RBI Stablecoin Rule</button>
+          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="loadSeedPreset('ai')">India AI Startup Launch</button>
+          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="loadSeedPreset('ev')">EV Subsidy Cut</button>
+        </div>
+        <textarea id="seed-input" rows="3" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.88rem;" placeholder="Paste any policy, news, or market brief..."></textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+          <button class="btn primary" onclick="runClientSeed()">Extract World &amp; Personas</button>
+          <span style="font-size:0.78rem; color:var(--muted);">Or run <code>python maya.py seed --text "..."</code></span>
+        </div>
+        <div id="seed-output" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>God's-Eye "What-If" Shock Simulator</h3>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:0.88rem;">
+          Inject a counterfactual shock into any town and watch how risk ripples across connected neighbors.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+          <select id="whatif-town" style="padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+            <option value="Saltmarsh">Saltmarsh</option>
+            <option value="Eastbank">Eastbank</option>
+            <option value="Mill Ford">Mill Ford</option>
+            <option value="Highridge">Highridge</option>
+            <option value="Port Reed">Port Reed</option>
+            <option value="Ashgrove">Ashgrove</option>
+          </select>
+          <input id="whatif-delta" type="range" min="-0.4" max="0.4" step="0.05" value="0.2" oninput="runWhatIf()" />
+          <strong id="whatif-label" style="font-size:0.86rem;">+20% Shock</strong>
+        </div>
+        <div id="whatif-output" style="font-size:0.86rem; color:var(--muted);">Adjust the slider to test counterfactual spillover.</div>
+      </div>
+    </section>
+
     <section class="card" id="trust-card"></section>
   </main>
 
@@ -496,7 +536,114 @@
             ${a.recent_episodes.slice(-4).reverse().map(e => `<li><strong>Hour ${e.tick}:</strong> ${e.summary}</li>`).join("")}
           </ul>
         </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <strong style="font-size:0.88rem;">Ask ${a.name.split(' ')[0]} Directly (Grounded Interview)</strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin:6px 0;">
+            <button class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="askAgent('${a.agent_id}', 'Why did you make that decision?')">Why that action?</button>
+            <button class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="askAgent('${a.agent_id}', 'Who do you trust most?')">Who do you trust?</button>
+            <button class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="askAgent('${a.agent_id}', 'What evidence do you remember?')">Memory &amp; proof?</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input id="ask-input-${a.agent_id}" type="text" placeholder="Ask about risk, trust, or memories..." style="flex:1; padding:6px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.84rem;" />
+            <button class="btn primary" style="padding:6px 12px; font-size:0.82rem;" onclick="askAgent('${a.agent_id}')">Ask</button>
+          </div>
+          <div id="ask-reply-${a.agent_id}" style="margin-top:8px; font-size:0.85rem; color:var(--ink);"></div>
+        </div>
       `;
+    }
+
+    async function askAgent(aid, presetQ) {
+      const inp = document.getElementById(`ask-input-${aid}`);
+      const q = (presetQ || (inp ? inp.value : "")).trim();
+      if (!q) return;
+      if (inp && presetQ) inp.value = presetQ;
+      const outEl = document.getElementById(`ask-reply-${aid}`);
+      const a = DATA.agents.find(x => x.agent_id === aid);
+      if (!a || !outEl) return;
+
+      let answer = "";
+      try {
+        const res = await fetch("/api/interview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agent_id: aid, question: q })
+        });
+        if (res.ok) {
+          const d = await res.json();
+          answer = d.answer || "";
+        }
+      } catch {}
+
+      if (!answer) {
+        const ql = q.toLowerCase();
+        const eps = a.recent_episodes || [];
+        const trustPairs = Object.entries(a.trust || {}).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => `${k} (${Number(v).toFixed(2)})`).join(", ");
+        if (ql.includes("trust") || ql.includes("who")) {
+          answer = `As a ${a.occupation.replace('_',' ')} in ${a.settlement}, my top trust ties are: ${trustPairs || 'none yet'}. Reputation: ${a.reputation}, Rule fines: ${a.violations}.`;
+        } else if (ql.includes("memory") || ql.includes("evidence") || ql.includes("proof")) {
+          const lastEp = eps.length ? eps[eps.length - 1].summary : "No recent episodes.";
+          const lastRef = (a.reflections || []).slice(-1)[0] || "Still gathering observations.";
+          answer = `Latest memory: "${lastEp}" | Reflection: "${lastRef}"`;
+        } else {
+          answer = `I chose '${(a.last_decision?.action || 'observe').replace('_',' ')}' in ${a.settlement} with local risk ${(a.local_belief_risk*100).toFixed(0)}%. Reasoning: "${a.last_decision?.critique || ''}"`;
+        }
+      }
+      outEl.innerHTML = `<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px;"><strong>${a.name.split(' ')[0]}:</strong> ${answer}</div>`;
+    }
+
+    const SEED_PRESETS = {
+      rbi: "RBI proposes strict 100% INR reserve rules and instant reporting for Indian Stablecoin issuers and Fintech UPI gateways, sparking debate among Retail Investors, Banks, and Founders.",
+      ai: "Sarvam AI and Bengaluru Seed startups launch open-weight Indic voice agents for Bharat enterprises, challenging global LLM APIs across Developers and Enterprise Buyers.",
+      ev: "Government announces sudden 20% EV subsidy reduction across Delhi NCR and Pune, impacting Fleet Operators, Auto Makers, and Citizens."
+    };
+    window.loadSeedPreset = (k) => {
+      document.getElementById("seed-input").value = SEED_PRESETS[k] || "";
+      runClientSeed();
+    };
+    async function runClientSeed() {
+      const txt = document.getElementById("seed-input").value.trim();
+      const out = document.getElementById("seed-output");
+      if (!txt) return;
+      let scn = null;
+      try {
+        const res = await fetch("/api/seed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt }) });
+        if (res.ok) scn = await res.json();
+      } catch {}
+      if (!scn) {
+        const ents = [...new Set((txt.match(/\b([A-Z][a-zA-Z0-9]{2,}|[A-Z]{2,6})\b/g) || []).filter(w => !["The","This","That","And","For","With"].includes(w)))].slice(0, 8);
+        const isFin = /\b(rbi|upi|bank|fintech|stablecoin|tax|market)\b/i.test(txt);
+        const isAi = /\b(ai|llm|startup|agent|developer|model)\b/i.test(txt);
+        scn = {
+          domain: isFin ? "Fintech & Regulation" : (isAi ? "AI & Startup Launch" : "Public Policy & Market"),
+          entities: ents,
+          stakeholder_hubs: isFin ? ["Retail Investors","Regulators","Fintech Founders","Banks","Media","Merchants"] : (isAi ? ["Builders","Enterprise","Open-Source","VCs","Press","Skeptics"] : ["Citizens","Policy Board","Operators","Guild","Watchdogs","Media"]),
+          persona_count: 36
+        };
+      }
+      out.innerHTML = `
+        <div style="background:var(--soft); border-radius:10px; padding:10px 12px; font-size:0.84rem;">
+          <div><strong>Domain:</strong> <span class="pill blue">${scn.domain}</span> &bull; <strong>Personas Spawned:</strong> ${scn.persona_count}</div>
+          <div style="margin-top:6px;"><strong>Extracted Entities:</strong> ${(scn.entities || []).map(e => `<span class="pill purple">${e}</span>`).join(" ") || "None"}</div>
+          <div style="margin-top:6px;"><strong>6 Stakeholder Hubs:</strong> ${(scn.stakeholder_hubs || []).join(" &bull; ")}</div>
+        </div>`;
+    }
+
+    function runWhatIf() {
+      if (!DATA || !DATA.snapshots || !DATA.snapshots.length) return;
+      const town = document.getElementById("whatif-town").value;
+      const delta = Number(document.getElementById("whatif-delta").value);
+      document.getElementById("whatif-label").textContent = `${delta >= 0 ? "+" : ""}${Math.round(delta * 100)}% Shock`;
+      const base = DATA.snapshots[DATA.snapshots.length - 1].mean_belief_risk || {};
+      const nbrs = (DATA.settlement_graph || {})[town] || {};
+      const rows = Object.keys(base).map(c => {
+        const b = base[c] || 0;
+        let p = b;
+        if (c === town) p = Math.max(0, Math.min(1, b + delta));
+        else if (nbrs[c]) p = Math.max(0, Math.min(1, b + delta * Number(nbrs[c]) * 0.45));
+        const diff = ((p - b) * 100).toFixed(1);
+        return `<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--border);"><span><strong>${c}</strong>${c === town ? ' (Target)' : (nbrs[c] ? ' (Neighbor)' : '')}</span><span>${(b*100).toFixed(0)}% &rarr; <strong>${(p*100).toFixed(0)}%</strong> (${Number(diff) >= 0 ? '+' : ''}${diff}%)</span></div>`;
+      }).join("");
+      document.getElementById("whatif-output").innerHTML = rows;
     }
 
     function togglePlay() {
@@ -523,7 +670,7 @@
 
     fetch("data/maya_prime_portal.json")
       .then(r => r.json())
-      .then(d => { DATA = d; renderSimple(); })
+      .then(d => { DATA = d; renderSimple(); runWhatIf(); })
       .catch(err => {
         document.getElementById("big-answers").innerHTML = `<div class="card">Could not load simulation data (${err}).</div>`;
       });

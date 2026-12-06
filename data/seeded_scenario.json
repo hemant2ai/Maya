@@ -1,0 +1,314 @@
+{
+  "scenario_id": "scn-500c8f0d856f",
+  "title": "RBI proposes 100% INR reserve rules for Indian Stablecoin issuers an...",
+  "domain": "Fintech & Regulation",
+  "risk_label": "Regulatory & Liquidity Risk",
+  "initial_tension": 0.42,
+  "seed": 2026,
+  "source_excerpt": "RBI proposes 100% INR reserve rules for Indian Stablecoin issuers and Fintech UPI apps.",
+  "entities": [
+    "RBI",
+    "INR",
+    "Indian Stablecoin",
+    "Fintech UPI"
+  ],
+  "stakeholder_hubs": [
+    "Retail Investors",
+    "Regulators",
+    "Fintech Founders",
+    "Commercial Banks",
+    "Media & Analysts",
+    "Merchant Guild"
+  ],
+  "persona_count": 36,
+  "personas": [
+    {
+      "persona_id": "sim-01",
+      "role": "Evidence Auditor",
+      "hub": "Retail Investors",
+      "focus_entity": "RBI",
+      "skepticism": 0.85,
+      "private_goal": "Verify primary sources before reacting around RBI"
+    },
+    {
+      "persona_id": "sim-02",
+      "role": "Skeptical Trader",
+      "hub": "Retail Investors",
+      "focus_entity": "INR",
+      "skepticism": 0.65,
+      "private_goal": "Hedge downside risk early around INR"
+    },
+    {
+      "persona_id": "sim-03",
+      "role": "Community Organizer",
+      "hub": "Retail Investors",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.5,
+      "private_goal": "Build consensus rules in Public Square around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-04",
+      "role": "Rumour Amplifier",
+      "hub": "Retail Investors",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.2,
+      "private_goal": "Spread breaking claims rapidly around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-05",
+      "role": "Independent Researcher",
+      "hub": "Retail Investors",
+      "focus_entity": "RBI",
+      "skepticism": 0.75,
+      "private_goal": "Cross-check neighboring hubs around RBI"
+    },
+    {
+      "persona_id": "sim-06",
+      "role": "Pragmatic Operator",
+      "hub": "Retail Investors",
+      "focus_entity": "INR",
+      "skepticism": 0.55,
+      "private_goal": "Protect day-to-day liquidity around INR"
+    },
+    {
+      "persona_id": "sim-07",
+      "role": "Evidence Auditor",
+      "hub": "Regulators",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.85,
+      "private_goal": "Verify primary sources before reacting around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-08",
+      "role": "Skeptical Trader",
+      "hub": "Regulators",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.65,
+      "private_goal": "Hedge downside risk early around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-09",
+      "role": "Community Organizer",
+      "hub": "Regulators",
+      "focus_entity": "RBI",
+      "skepticism": 0.5,
+      "private_goal": "Build consensus rules in Public Square around RBI"
+    },
+    {
+      "persona_id": "sim-10",
+      "role": "Rumour Amplifier",
+      "hub": "Regulators",
+      "focus_entity": "INR",
+      "skepticism": 0.2,
+      "private_goal": "Spread breaking claims rapidly around INR"
+    },
+    {
+      "persona_id": "sim-11",
+      "role": "Independent Researcher",
+      "hub": "Regulators",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.75,
+      "private_goal": "Cross-check neighboring hubs around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-12",
+      "role": "Pragmatic Operator",
+      "hub": "Regulators",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.55,
+      "private_goal": "Protect day-to-day liquidity around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-13",
+      "role": "Evidence Auditor",
+      "hub": "Fintech Founders",
+      "focus_entity": "RBI",
+      "skepticism": 0.85,
+      "private_goal": "Verify primary sources before reacting around RBI"
+    },
+    {
+      "persona_id": "sim-14",
+      "role": "Skeptical Trader",
+      "hub": "Fintech Founders",
+      "focus_entity": "INR",
+      "skepticism": 0.65,
+      "private_goal": "Hedge downside risk early around INR"
+    },
+    {
+      "persona_id": "sim-15",
+      "role": "Community Organizer",
+      "hub": "Fintech Founders",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.5,
+      "private_goal": "Build consensus rules in Public Square around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-16",
+      "role": "Rumour Amplifier",
+      "hub": "Fintech Founders",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.2,
+      "private_goal": "Spread breaking claims rapidly around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-17",
+      "role": "Independent Researcher",
+      "hub": "Fintech Founders",
+      "focus_entity": "RBI",
+      "skepticism": 0.75,
+      "private_goal": "Cross-check neighboring hubs around RBI"
+    },
+    {
+      "persona_id": "sim-18",
+      "role": "Pragmatic Operator",
+      "hub": "Fintech Founders",
+      "focus_entity": "INR",
+      "skepticism": 0.55,
+      "private_goal": "Protect day-to-day liquidity around INR"
+    },
+    {
+      "persona_id": "sim-19",
+      "role": "Evidence Auditor",
+      "hub": "Commercial Banks",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.85,
+      "private_goal": "Verify primary sources before reacting around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-20",
+      "role": "Skeptical Trader",
+      "hub": "Commercial Banks",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.65,
+      "private_goal": "Hedge downside risk early around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-21",
+      "role": "Community Organizer",
+      "hub": "Commercial Banks",
+      "focus_entity": "RBI",
+      "skepticism": 0.5,
+      "private_goal": "Build consensus rules in Public Square around RBI"
+    },
+    {
+      "persona_id": "sim-22",
+      "role": "Rumour Amplifier",
+      "hub": "Commercial Banks",
+      "focus_entity": "INR",
+      "skepticism": 0.2,
+      "private_goal": "Spread breaking claims rapidly around INR"
+    },
+    {
+      "persona_id": "sim-23",
+      "role": "Independent Researcher",
+      "hub": "Commercial Banks",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.75,
+      "private_goal": "Cross-check neighboring hubs around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-24",
+      "role": "Pragmatic Operator",
+      "hub": "Commercial Banks",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.55,
+      "private_goal": "Protect day-to-day liquidity around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-25",
+      "role": "Evidence Auditor",
+      "hub": "Media & Analysts",
+      "focus_entity": "RBI",
+      "skepticism": 0.85,
+      "private_goal": "Verify primary sources before reacting around RBI"
+    },
+    {
+      "persona_id": "sim-26",
+      "role": "Skeptical Trader",
+      "hub": "Media & Analysts",
+      "focus_entity": "INR",
+      "skepticism": 0.65,
+      "private_goal": "Hedge downside risk early around INR"
+    },
+    {
+      "persona_id": "sim-27",
+      "role": "Community Organizer",
+      "hub": "Media & Analysts",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.5,
+      "private_goal": "Build consensus rules in Public Square around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-28",
+      "role": "Rumour Amplifier",
+      "hub": "Media & Analysts",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.2,
+      "private_goal": "Spread breaking claims rapidly around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-29",
+      "role": "Independent Researcher",
+      "hub": "Media & Analysts",
+      "focus_entity": "RBI",
+      "skepticism": 0.75,
+      "private_goal": "Cross-check neighboring hubs around RBI"
+    },
+    {
+      "persona_id": "sim-30",
+      "role": "Pragmatic Operator",
+      "hub": "Media & Analysts",
+      "focus_entity": "INR",
+      "skepticism": 0.55,
+      "private_goal": "Protect day-to-day liquidity around INR"
+    },
+    {
+      "persona_id": "sim-31",
+      "role": "Evidence Auditor",
+      "hub": "Merchant Guild",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.85,
+      "private_goal": "Verify primary sources before reacting around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-32",
+      "role": "Skeptical Trader",
+      "hub": "Merchant Guild",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.65,
+      "private_goal": "Hedge downside risk early around Fintech UPI"
+    },
+    {
+      "persona_id": "sim-33",
+      "role": "Community Organizer",
+      "hub": "Merchant Guild",
+      "focus_entity": "RBI",
+      "skepticism": 0.5,
+      "private_goal": "Build consensus rules in Public Square around RBI"
+    },
+    {
+      "persona_id": "sim-34",
+      "role": "Rumour Amplifier",
+      "hub": "Merchant Guild",
+      "focus_entity": "INR",
+      "skepticism": 0.2,
+      "private_goal": "Spread breaking claims rapidly around INR"
+    },
+    {
+      "persona_id": "sim-35",
+      "role": "Independent Researcher",
+      "hub": "Merchant Guild",
+      "focus_entity": "Indian Stablecoin",
+      "skepticism": 0.75,
+      "private_goal": "Cross-check neighboring hubs around Indian Stablecoin"
+    },
+    {
+      "persona_id": "sim-36",
+      "role": "Pragmatic Operator",
+      "hub": "Merchant Guild",
+      "focus_entity": "Fintech UPI",
+      "skepticism": 0.55,
+      "private_goal": "Protect day-to-day liquidity around Fintech UPI"
+    }
+  ]
+}
