@@ -1,18 +1,37 @@
 # Maya — Matrix Multiverse Agent Sandbox
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 > **Live Matrix Watchtower:** https://hemant2ai.github.io/Maya/  
 > **Scenario Sandbox:** https://hemant2ai.github.io/Maya/simple.html  
 > **Technical Proofs & Logs:** https://hemant2ai.github.io/Maya/observatory.html
 
-**Maya is an interactive Matrix-style multiverse sandbox.** Observe **3 parallel simulated universes** (*The Delta*, *Siliconia*, *Agora* — 100 agents each) side-by-side, watch agents cluster and react across districts on a live canvas, toggle institutional rules, and drop God's-eye shocks to see how timelines diverge.
+**Maya is an interactive sandbox for exploring how rule-based agents diffuse beliefs, enforce institutional rules, and diverge under external shocks across 3 parallel simulated universes.**
 
 ---
 
-## Known Limits & Honest Framing
+## What Problem Does Maya Solve?
 
-- **Simulated Deterministic / Rule-Based Agents (Not Sentient):** Agents are bounded software actors. When `MAYA_USE_LIVE_LLM` is unset (the default), agent decisions are generated deterministically by local causal rules rather than remote LLM weights.
-- **Sandbox Visualization, Not Production Forecasting:** Maya is an interactive simulation and visualization sandbox for exploring how rules, rumors, and shocks ripple through groups—not a predictive oracle for real-world markets.
-- **Technical Appendix (`RUN_REPORT.md`):** Includes an offline Ed25519 signed-log & `N0..N3` null-baseline test suite (`12/12` unit tests passing in `tests/`), where non-significant or failed metrics are explicitly reported rather than hidden.
+Concepts like *"echo chambers,"* *"institutional trust,"* and *"rumor cascades"* are usually explained with static charts. Maya turns them into a **playable visual lab**:
+- Compare **3 parallel universes** (*The Delta*, *Siliconia*, *Agora* — 100 agents each) side-by-side.
+- Trigger a **God's-eye shock** (`+20%` risk) with verification rules **ON vs OFF** and watch whether the crowd's **Mean Belief** tracks **True Risk** or drifts into miscalibration.
+- Click any agent node on the live Matrix canvas to inspect its role, district, belief risk, and latest thought.
+
+## How the Watchtower Metrics Are Computed
+
+| Metric | Range | Formula / Meaning |
+| :--- | :--- | :--- |
+| **True Risk** | `0–100%` | Underlying latent hazard in the universe (e.g., water salinity, alignment drift, or misinformation). |
+| **Mean Belief** | `0–100%` | Arithmetic mean of `belief_risk` across all 100 agents in the active universe. |
+| **Belief Gap** | `0–100 pts` | `|Mean Belief - True Risk|` — measures how miscalibrated the crowd is relative to ground truth. |
+| **Tick Update** | Per tick | `Δbelief = 0.14 × (mean_belief - belief) + 0.22 × (true_risk - belief if Rule ON) + uniform_noise(-0.03, +0.03)` |
+
+## Known Limits & Experimental Modes
+
+- **Default Mode (Deterministic / Rule-Based):** By default (`MAYA_USE_LIVE_LLM` unset), Maya runs 100% locally using deterministic causal rules — zero API keys required and zero sentience/consciousness claims.
+- **Experimental Live LLM Mode:** Setting `MAYA_USE_LIVE_LLM=1` and `GEMINI_API_KEY` routes backend benchmark decisions (`maya.py run`) through live Gemini API calls (incurring API usage) and records them to `cassette.jsonl`.
+- **Sandbox Scope:** Designed as an educational/exploration sandbox, not a predictive oracle for real-world financial or social outcomes.
+- **Technical Appendix (`RUN_REPORT.md`):** Documents the offline `Ed25519` signed-log and `N0..N3` null-baseline test suite (`12/12` unit tests passing in `tests/`), explicitly reporting both passing and non-significant metrics.
 
 ## Quickstart
 
@@ -20,6 +39,6 @@
 # Serve the Matrix Universe Watchtower locally (http://127.0.0.1:8765/)
 python maya.py serve --port 8765
 
-# Run the acceptance test suite
+# Run the full backend unit & acceptance test suite
 python -m unittest discover -s tests -v
 ```

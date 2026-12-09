@@ -1,0 +1,24 @@
+name: Simulation Observation / Anomaly
+description: Report an interesting universe divergence, belief-propagation anomaly, or metric bug.
+title: "[Observation] "
+labels: ["observation"]
+body:
+  - type: input
+    id: universe
+    attributes:
+      label: Universe & Epoch
+      description: e.g. The Delta at Epoch 12, or Siliconia after Shock
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened?
+      description: Describe the belief shift, divergence, or unexpected behavior you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: e.g. Disabled Rule at Epoch 5, dropped +20% shock, stepped 10 ticks.

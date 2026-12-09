@@ -98,7 +98,8 @@
 
   <main>
     <div class="notice">
-      <strong>Simulated Agent Sandbox:</strong> Agents are bounded deterministic/rule-driven software actors (no sentience or consciousness claims). Watch how district rules, social diffusion, and God's-eye shocks create divergent timelines across parallel universes.
+      <strong>What Maya Helps You Explore:</strong> See how <strong>institutional rules</strong> and <strong>social rumor diffusion</strong> shape collective belief across 3 parallel simulated universes.
+      <br /><strong>30-Second Experiment:</strong> (1) Click <strong>⚡ Drop Shock</strong> with <strong>Rule ACTIVE</strong> and press <strong>▶ Play</strong> — watch <em>Mean Belief</em> calibrate toward <em>True Risk</em>. (2) Click <strong>Disable Rule</strong> and drop another shock — watch belief drift and stay miscalibrated. (3) Click any glowing node to inspect an agent.
     </div>
 
     <div id="univTabs" class="univ-tabs"></div>
@@ -125,10 +126,14 @@
       <div class="card">
         <h3>UNIVERSE TELEMETRY &amp; INSPECTOR</h3>
         <div class="kpis">
-          <div class="kpi"><div class="v" id="kEpoch">0</div><div class="l">Epoch / Tick</div></div>
-          <div class="kpi"><div class="v" id="kRisk">—</div><div class="l">True Risk</div></div>
-          <div class="kpi"><div class="v" id="kBelief">—</div><div class="l">Mean Belief</div></div>
-          <div class="kpi"><div class="v" id="kRule">—</div><div class="l">Rule Status</div></div>
+          <div class="kpi" title="Current simulation step"><div class="v" id="kEpoch">0</div><div class="l">Epoch / Tick</div></div>
+          <div class="kpi" title="Hidden ground-truth hazard level in the universe (0-100%)"><div class="v" id="kRisk">—</div><div class="l">True Risk (Ground Truth)</div></div>
+          <div class="kpi" title="Average perceived risk across all 100 agents"><div class="v" id="kBelief">—</div><div class="l">Mean Belief (Crowd)</div></div>
+          <div class="kpi" title="Whether the district verification/fact-check rule pulls beliefs toward truth"><div class="v" id="kRule">—</div><div class="l">Rule Status</div></div>
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); margin:-6px 0 10px;">
+          <strong>How it updates each tick:</strong> <code>Δbelief = 0.14×(crowd − belief) + 0.22×(true_risk − belief if Rule ON) + noise</code>.
+          <span id="beliefGapBadge" style="color:var(--cyan); font-weight:600;"></span>
         </div>
 
         <div id="agentInspector" class="agent-box">
@@ -291,6 +296,8 @@
       document.getElementById("kEpoch").textContent = u.epoch;
       document.getElementById("kRisk").textContent = `${(u.true_risk * 100).toFixed(0)}%`;
       document.getElementById("kBelief").textContent = `${(meanBelief * 100).toFixed(1)}%`;
+      const gap = Math.abs(meanBelief - u.true_risk) * 100;
+      document.getElementById("beliefGapBadge").textContent = `Current Belief Gap: ${gap.toFixed(1)} pts`;
       document.getElementById("kRule").textContent = u.rule_active ? "ACTIVE" : "OFF";
       document.getElementById("ruleBtn").textContent = u.rule_active ? "Disable Rule" : "Enable Rule";
 
