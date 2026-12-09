@@ -1,6 +1,6 @@
 {
   "version": "maya-matrix-v1",
-  "updated_at": "2026-12-08T17:27:03Z",
+  "updated_at": "2026-12-09T03:02:43Z",
   "seed": 2026,
   "total_agents": 300,
   "universes": {
@@ -11,7 +11,7 @@
       "hidden_metric": "Salinity Risk",
       "rule_name": "Water Verification Guild",
       "rule_active": true,
-      "epoch": 31,
+      "epoch": 35,
       "districts": [
         "Eastbank",
         "Mill Ford",
@@ -21,76 +21,76 @@
         "Ashgrove"
       ],
       "true_risk": {
-        "Eastbank": 0.359,
-        "Mill Ford": 0.37,
-        "Saltmarsh": 0.456,
-        "Highridge": 0.827,
-        "Port Reed": 0.439,
-        "Ashgrove": 0.4
+        "Eastbank": 0.356,
+        "Mill Ford": 0.388,
+        "Saltmarsh": 0.413,
+        "Highridge": 0.847,
+        "Port Reed": 0.429,
+        "Ashgrove": 0.43
       },
       "agents": [
         {
           "agent_id": "the-001",
           "name": "Aarav Rao",
           "role": "Well Tester",
-          "district": "Eastbank",
-          "belief_risk": 0.35,
-          "energy": 83.1,
-          "reputation": 0.951,
+          "district": "Ashgrove",
+          "belief_risk": 0.331,
+          "energy": 82.1,
+          "reputation": 0.983,
           "influence": 1.15,
-          "last_thought": "Verified Eastbank reading at 32%."
+          "last_thought": "Migrated from Eastbank to Ashgrove."
         },
         {
           "agent_id": "the-002",
           "name": "Bhavna Nair",
           "role": "Grain Trader",
           "district": "Saltmarsh",
-          "belief_risk": 0.39,
-          "energy": 90.5,
+          "belief_risk": 0.453,
+          "energy": 97.8,
           "reputation": 0.688,
           "influence": 1.19,
-          "last_thought": "Adapted to Saltmarsh consensus (39%)."
+          "last_thought": "Adapted to Saltmarsh consensus (45%)."
         },
         {
           "agent_id": "the-003",
           "name": "Chirag Patel",
           "role": "Hydrologist",
           "district": "Highridge",
-          "belief_risk": 0.826,
-          "energy": 82.1,
-          "reputation": 0.648,
+          "belief_risk": 0.853,
+          "energy": 85.1,
+          "reputation": 0.68,
           "influence": 1.42,
-          "last_thought": "Verified Highridge reading at 85%."
+          "last_thought": "Verified Highridge reading at 89%."
         },
         {
           "agent_id": "the-004",
           "name": "Deepa Verma",
           "role": "Guild Warden",
           "district": "Eastbank",
-          "belief_risk": 0.304,
-          "energy": 90.6,
+          "belief_risk": 0.321,
+          "energy": 97.2,
           "reputation": 0.658,
           "influence": 1.28,
-          "last_thought": "Adapted to Eastbank consensus (30%)."
+          "last_thought": "Adapted to Eastbank consensus (32%)."
         },
         {
           "agent_id": "the-005",
           "name": "Eshan Joshi",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.36,
-          "energy": 50.6,
+          "belief_risk": 0.389,
+          "energy": 56.0,
           "reputation": 0.791,
           "influence": 1.53,
-          "last_thought": "Adapted to Port Reed consensus (36%)."
+          "last_thought": "Adapted to Port Reed consensus (39%)."
         },
         {
           "agent_id": "the-006",
           "name": "Farah Iyer",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.399,
-          "energy": 94.2,
+          "belief_risk": 0.405,
+          "energy": 97.6,
           "reputation": 0.581,
           "influence": 0.68,
           "last_thought": "Broadcasting Ashgrove alert (40%)."
@@ -100,75 +100,75 @@
           "name": "Gaurav Gill",
           "role": "Well Tester",
           "district": "Eastbank",
-          "belief_risk": 0.321,
-          "energy": 83.7,
-          "reputation": 0.729,
+          "belief_risk": 0.342,
+          "energy": 91.1,
+          "reputation": 0.761,
           "influence": 1.06,
-          "last_thought": "Verified Eastbank reading at 31%."
+          "last_thought": "Verified Eastbank reading at 33%."
         },
         {
           "agent_id": "the-008",
           "name": "Hina Sen",
           "role": "Grain Trader",
-          "district": "Mill Ford",
-          "belief_risk": 0.397,
-          "energy": 89.4,
+          "district": "Highridge",
+          "belief_risk": 0.586,
+          "energy": 86.0,
           "reputation": 0.61,
           "influence": 0.62,
-          "last_thought": "Adapted to Mill Ford consensus (40%)."
+          "last_thought": "Adapted to Highridge consensus (59%)."
         },
         {
           "agent_id": "the-009",
           "name": "Ishan Das",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.43,
-          "energy": 69.7,
-          "reputation": 0.788,
+          "belief_risk": 0.424,
+          "energy": 72.7,
+          "reputation": 0.82,
           "influence": 1.0,
-          "last_thought": "Verified Saltmarsh reading at 44%."
+          "last_thought": "Verified Saltmarsh reading at 43%."
         },
         {
           "agent_id": "the-010",
           "name": "Jaya Kapoor",
           "role": "Guild Warden",
           "district": "Ashgrove",
-          "belief_risk": 0.415,
-          "energy": 58.8,
+          "belief_risk": 0.372,
+          "energy": 54.2,
           "reputation": 0.402,
           "influence": 1.11,
-          "last_thought": "Adapted to Ashgrove consensus (42%)."
+          "last_thought": "Adapted to Ashgrove consensus (37%)."
         },
         {
           "agent_id": "the-011",
           "name": "Kabir Bhatt",
           "role": "Artisan",
           "district": "Eastbank",
-          "belief_risk": 0.389,
-          "energy": 70.0,
+          "belief_risk": 0.338,
+          "energy": 70.1,
           "reputation": 0.571,
           "influence": 1.52,
-          "last_thought": "Adapted to Eastbank consensus (39%)."
+          "last_thought": "Adapted to Eastbank consensus (34%)."
         },
         {
           "agent_id": "the-012",
           "name": "Leela Sinha",
           "role": "Rumour Broker",
           "district": "Mill Ford",
-          "belief_risk": 0.362,
-          "energy": 70.3,
+          "belief_risk": 0.384,
+          "energy": 78.9,
           "reputation": 0.767,
           "influence": 1.08,
-          "last_thought": "Broadcasting Mill Ford alert (36%)."
+          "last_thought": "Broadcasting Mill Ford alert (38%)."
         },
         {
           "agent_id": "the-013",
           "name": "Manav Malhotra",
           "role": "Well Tester",
           "district": "Eastbank",
-          "belief_risk": 0.336,
-          "energy": 28.5,
-          "reputation": 0.699,
+          "belief_risk": 0.342,
+          "energy": 31.3,
+          "reputation": 0.731,
           "influence": 0.73,
           "last_thought": "Verified Eastbank reading at 32%."
         },
@@ -177,20 +177,20 @@
           "name": "Naina Kulkarni",
           "role": "Grain Trader",
           "district": "Saltmarsh",
-          "belief_risk": 0.398,
-          "energy": 95.5,
+          "belief_risk": 0.412,
+          "energy": 93.4,
           "reputation": 0.749,
           "influence": 0.7,
-          "last_thought": "Adapted to Saltmarsh consensus (40%)."
+          "last_thought": "Adapted to Saltmarsh consensus (41%)."
         },
         {
           "agent_id": "the-015",
           "name": "Omkar Bose",
           "role": "Hydrologist",
           "district": "Eastbank",
-          "belief_risk": 0.361,
-          "energy": 79.2,
-          "reputation": 0.815,
+          "belief_risk": 0.36,
+          "energy": 87.6,
+          "reputation": 0.847,
           "influence": 0.83,
           "last_thought": "Verified Eastbank reading at 36%."
         },
@@ -199,118 +199,118 @@
           "name": "Priya Menon",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.699,
-          "energy": 66.5,
+          "belief_risk": 0.687,
+          "energy": 67.1,
           "reputation": 0.556,
           "influence": 1.07,
-          "last_thought": "Adapted to Highridge consensus (70%)."
+          "last_thought": "Adapted to Highridge consensus (69%)."
         },
         {
           "agent_id": "the-017",
           "name": "Rhea Rao",
           "role": "Artisan",
           "district": "Highridge",
-          "belief_risk": 0.698,
-          "energy": 93.0,
+          "belief_risk": 0.691,
+          "energy": 98.6,
           "reputation": 0.596,
           "influence": 1.16,
-          "last_thought": "Adapted to Highridge consensus (70%)."
+          "last_thought": "Adapted to Highridge consensus (69%)."
         },
         {
           "agent_id": "the-018",
           "name": "Samar Nair",
           "role": "Rumour Broker",
-          "district": "Port Reed",
-          "belief_risk": 0.358,
-          "energy": 90.7,
+          "district": "Ashgrove",
+          "belief_risk": 0.401,
+          "energy": 82.4,
           "reputation": 0.71,
           "influence": 1.1,
-          "last_thought": "Migrated from Ashgrove to Port Reed."
+          "last_thought": "Migrated from Port Reed to Ashgrove."
         },
         {
           "agent_id": "the-019",
           "name": "Tara Patel",
           "role": "Well Tester",
-          "district": "Eastbank",
-          "belief_risk": 0.364,
-          "energy": 79.7,
-          "reputation": 0.793,
+          "district": "Ashgrove",
+          "belief_risk": 0.42,
+          "energy": 81.0,
+          "reputation": 0.825,
           "influence": 0.89,
-          "last_thought": "Verified Eastbank reading at 38%."
+          "last_thought": "Verified Ashgrove reading at 42%."
         },
         {
           "agent_id": "the-020",
           "name": "Uday Verma",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.367,
-          "energy": 44.4,
+          "belief_risk": 0.393,
+          "energy": 46.6,
           "reputation": 0.645,
           "influence": 1.2,
-          "last_thought": "Adapted to Mill Ford consensus (37%)."
+          "last_thought": "Adapted to Mill Ford consensus (39%)."
         },
         {
           "agent_id": "the-021",
           "name": "Vidya Joshi",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.451,
-          "energy": 49.5,
-          "reputation": 0.818,
+          "belief_risk": 0.407,
+          "energy": 45.6,
+          "reputation": 0.85,
           "influence": 1.52,
-          "last_thought": "Verified Saltmarsh reading at 46%."
+          "last_thought": "Verified Saltmarsh reading at 40%."
         },
         {
           "agent_id": "the-022",
           "name": "Zain Iyer",
           "role": "Guild Warden",
-          "district": "Highridge",
-          "belief_risk": 0.673,
-          "energy": 72.4,
+          "district": "Ashgrove",
+          "belief_risk": 0.494,
+          "energy": 69.8,
           "reputation": 0.58,
           "influence": 1.43,
-          "last_thought": "Adapted to Highridge consensus (67%)."
+          "last_thought": "Migrated from Mill Ford to Ashgrove."
         },
         {
           "agent_id": "the-023",
           "name": "Ananya Gill",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.412,
-          "energy": 86.2,
+          "belief_risk": 0.393,
+          "energy": 84.6,
           "reputation": 0.758,
           "influence": 1.43,
-          "last_thought": "Adapted to Port Reed consensus (41%)."
+          "last_thought": "Adapted to Port Reed consensus (39%)."
         },
         {
           "agent_id": "the-024",
           "name": "Dev Sen",
           "role": "Rumour Broker",
-          "district": "Ashgrove",
-          "belief_risk": 0.38,
-          "energy": 91.4,
+          "district": "Mill Ford",
+          "belief_risk": 0.482,
+          "energy": 92.9,
           "reputation": 0.394,
           "influence": 1.29,
-          "last_thought": "Broadcasting Ashgrove alert (38%)."
+          "last_thought": "Broadcasting Mill Ford alert (48%)."
         },
         {
           "agent_id": "the-025",
           "name": "Kavya Das",
           "role": "Well Tester",
-          "district": "Mill Ford",
-          "belief_risk": 0.359,
-          "energy": 92.6,
-          "reputation": 0.802,
+          "district": "Highridge",
+          "belief_risk": 0.36,
+          "energy": 89.1,
+          "reputation": 0.834,
           "influence": 1.57,
-          "last_thought": "Verified Mill Ford reading at 35%."
+          "last_thought": "Migrated from Mill Ford to Highridge."
         },
         {
           "agent_id": "the-026",
           "name": "Aarav Bhatt",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.401,
-          "energy": 85.0,
+          "belief_risk": 0.397,
+          "energy": 91.4,
           "reputation": 0.566,
           "influence": 0.66,
           "last_thought": "Adapted to Mill Ford consensus (40%)."
@@ -320,53 +320,53 @@
           "name": "Bhavna Sinha",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.44,
-          "energy": 91.7,
-          "reputation": 0.641,
+          "belief_risk": 0.415,
+          "energy": 88.3,
+          "reputation": 0.673,
           "influence": 1.35,
-          "last_thought": "Verified Saltmarsh reading at 45%."
+          "last_thought": "Verified Saltmarsh reading at 43%."
         },
         {
           "agent_id": "the-028",
           "name": "Chirag Malhotra",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.672,
-          "energy": 78.9,
+          "belief_risk": 0.675,
+          "energy": 81.1,
           "reputation": 0.356,
           "influence": 0.6,
-          "last_thought": "Adapted to Highridge consensus (67%)."
+          "last_thought": "Adapted to Highridge consensus (68%)."
         },
         {
           "agent_id": "the-029",
           "name": "Deepa Kulkarni",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.389,
-          "energy": 94.6,
+          "belief_risk": 0.436,
+          "energy": 92.4,
           "reputation": 0.387,
           "influence": 1.39,
-          "last_thought": "Adapted to Port Reed consensus (39%)."
+          "last_thought": "Adapted to Port Reed consensus (44%)."
         },
         {
           "agent_id": "the-030",
           "name": "Eshan Bose",
           "role": "Rumour Broker",
           "district": "Highridge",
-          "belief_risk": 0.69,
-          "energy": 76.9,
+          "belief_risk": 0.667,
+          "energy": 78.0,
           "reputation": 0.688,
           "influence": 1.56,
-          "last_thought": "Broadcasting Highridge alert (69%)."
+          "last_thought": "Broadcasting Highridge alert (67%)."
         },
         {
           "agent_id": "the-031",
           "name": "Farah Menon",
           "role": "Well Tester",
           "district": "Eastbank",
-          "belief_risk": 0.351,
-          "energy": 67.8,
-          "reputation": 0.668,
+          "belief_risk": 0.343,
+          "energy": 71.0,
+          "reputation": 0.7,
           "influence": 0.91,
           "last_thought": "Verified Eastbank reading at 34%."
         },
@@ -374,75 +374,75 @@
           "agent_id": "the-032",
           "name": "Gaurav Rao",
           "role": "Grain Trader",
-          "district": "Highridge",
-          "belief_risk": 0.663,
-          "energy": 90.7,
+          "district": "Saltmarsh",
+          "belief_risk": 0.534,
+          "energy": 90.0,
           "reputation": 0.777,
           "influence": 1.09,
-          "last_thought": "Adapted to Highridge consensus (66%)."
+          "last_thought": "Adapted to Saltmarsh consensus (53%)."
         },
         {
           "agent_id": "the-033",
           "name": "Hina Nair",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.436,
-          "energy": 83.2,
-          "reputation": 0.698,
+          "belief_risk": 0.437,
+          "energy": 91.6,
+          "reputation": 0.73,
           "influence": 1.19,
-          "last_thought": "Verified Saltmarsh reading at 45%."
+          "last_thought": "Verified Saltmarsh reading at 44%."
         },
         {
           "agent_id": "the-034",
           "name": "Ishan Patel",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.643,
-          "energy": 97.5,
+          "belief_risk": 0.678,
+          "energy": 95.1,
           "reputation": 0.577,
           "influence": 0.68,
-          "last_thought": "Adapted to Highridge consensus (64%)."
+          "last_thought": "Adapted to Highridge consensus (68%)."
         },
         {
           "agent_id": "the-035",
           "name": "Jaya Verma",
           "role": "Artisan",
           "district": "Highridge",
-          "belief_risk": 0.661,
-          "energy": 99.7,
+          "belief_risk": 0.705,
+          "energy": 96.5,
           "reputation": 0.703,
           "influence": 1.52,
-          "last_thought": "Adapted to Highridge consensus (66%)."
+          "last_thought": "Adapted to Highridge consensus (70%)."
         },
         {
           "agent_id": "the-036",
           "name": "Kabir Joshi",
           "role": "Rumour Broker",
           "district": "Port Reed",
-          "belief_risk": 0.384,
-          "energy": 67.8,
+          "belief_risk": 0.403,
+          "energy": 70.2,
           "reputation": 0.714,
           "influence": 1.12,
-          "last_thought": "Broadcasting Port Reed alert (38%)."
+          "last_thought": "Broadcasting Port Reed alert (40%)."
         },
         {
           "agent_id": "the-037",
           "name": "Leela Iyer",
           "role": "Well Tester",
           "district": "Mill Ford",
-          "belief_risk": 0.35,
-          "energy": 51.0,
-          "reputation": 0.646,
+          "belief_risk": 0.417,
+          "energy": 56.2,
+          "reputation": 0.678,
           "influence": 1.49,
-          "last_thought": "Verified Mill Ford reading at 37%."
+          "last_thought": "Verified Mill Ford reading at 41%."
         },
         {
           "agent_id": "the-038",
           "name": "Manav Gill",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.396,
-          "energy": 70.1,
+          "belief_risk": 0.395,
+          "energy": 71.6,
           "reputation": 0.509,
           "influence": 1.37,
           "last_thought": "Adapted to Mill Ford consensus (40%)."
@@ -452,63 +452,63 @@
           "name": "Naina Sen",
           "role": "Hydrologist",
           "district": "Ashgrove",
-          "belief_risk": 0.41,
-          "energy": 65.2,
-          "reputation": 0.745,
+          "belief_risk": 0.444,
+          "energy": 61.9,
+          "reputation": 0.777,
           "influence": 0.9,
-          "last_thought": "Verified Ashgrove reading at 43%."
+          "last_thought": "Verified Ashgrove reading at 48%."
         },
         {
           "agent_id": "the-040",
           "name": "Omkar Das",
           "role": "Guild Warden",
           "district": "Saltmarsh",
-          "belief_risk": 0.442,
-          "energy": 53.1,
+          "belief_risk": 0.409,
+          "energy": 54.9,
           "reputation": 0.777,
           "influence": 1.17,
-          "last_thought": "Adapted to Saltmarsh consensus (44%)."
+          "last_thought": "Adapted to Saltmarsh consensus (41%)."
         },
         {
           "agent_id": "the-041",
           "name": "Priya Kapoor",
           "role": "Artisan",
           "district": "Mill Ford",
-          "belief_risk": 0.402,
-          "energy": 81.9,
+          "belief_risk": 0.411,
+          "energy": 87.5,
           "reputation": 0.584,
           "influence": 1.03,
-          "last_thought": "Adapted to Mill Ford consensus (40%)."
+          "last_thought": "Adapted to Mill Ford consensus (41%)."
         },
         {
           "agent_id": "the-042",
           "name": "Rhea Bhatt",
           "role": "Rumour Broker",
           "district": "Highridge",
-          "belief_risk": 0.633,
-          "energy": 82.5,
+          "belief_risk": 0.678,
+          "energy": 80.5,
           "reputation": 0.655,
           "influence": 0.67,
-          "last_thought": "Broadcasting Highridge alert (63%)."
+          "last_thought": "Broadcasting Highridge alert (68%)."
         },
         {
           "agent_id": "the-043",
           "name": "Samar Sinha",
           "role": "Well Tester",
-          "district": "Mill Ford",
-          "belief_risk": 0.371,
-          "energy": 69.0,
+          "district": "Highridge",
+          "belief_risk": 0.816,
+          "energy": 73.0,
           "reputation": 1.0,
           "influence": 0.65,
-          "last_thought": "Verified Mill Ford reading at 40%."
+          "last_thought": "Verified Highridge reading at 86%."
         },
         {
           "agent_id": "the-044",
           "name": "Tara Malhotra",
           "role": "Grain Trader",
           "district": "Saltmarsh",
-          "belief_risk": 0.412,
-          "energy": 96.7,
+          "belief_risk": 0.408,
+          "energy": 95.4,
           "reputation": 0.553,
           "influence": 1.35,
           "last_thought": "Adapted to Saltmarsh consensus (41%)."
@@ -518,327 +518,327 @@
           "name": "Uday Kulkarni",
           "role": "Hydrologist",
           "district": "Eastbank",
-          "belief_risk": 0.328,
-          "energy": 91.1,
-          "reputation": 0.993,
+          "belief_risk": 0.346,
+          "energy": 96.1,
+          "reputation": 1.0,
           "influence": 0.73,
-          "last_thought": "Verified Eastbank reading at 31%."
+          "last_thought": "Verified Eastbank reading at 32%."
         },
         {
           "agent_id": "the-046",
           "name": "Vidya Bose",
           "role": "Guild Warden",
           "district": "Saltmarsh",
-          "belief_risk": 0.522,
-          "energy": 79.8,
+          "belief_risk": 0.436,
+          "energy": 81.1,
           "reputation": 0.583,
           "influence": 1.56,
-          "last_thought": "Adapted to Saltmarsh consensus (52%)."
+          "last_thought": "Adapted to Saltmarsh consensus (44%)."
         },
         {
           "agent_id": "the-047",
           "name": "Zain Menon",
           "role": "Artisan",
           "district": "Eastbank",
-          "belief_risk": 0.356,
-          "energy": 96.5,
+          "belief_risk": 0.379,
+          "energy": 97.2,
           "reputation": 0.525,
           "influence": 1.03,
-          "last_thought": "Adapted to Eastbank consensus (36%)."
+          "last_thought": "Adapted to Eastbank consensus (38%)."
         },
         {
           "agent_id": "the-048",
           "name": "Ananya Rao",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.443,
-          "energy": 71.0,
+          "belief_risk": 0.407,
+          "energy": 70.4,
           "reputation": 0.487,
           "influence": 0.94,
-          "last_thought": "Broadcasting Ashgrove alert (44%)."
+          "last_thought": "Broadcasting Ashgrove alert (41%)."
         },
         {
           "agent_id": "the-049",
           "name": "Dev Nair",
           "role": "Well Tester",
           "district": "Saltmarsh",
-          "belief_risk": 0.43,
-          "energy": 47.7,
-          "reputation": 0.949,
+          "belief_risk": 0.406,
+          "energy": 46.4,
+          "reputation": 0.981,
           "influence": 1.02,
-          "last_thought": "Verified Saltmarsh reading at 44%."
+          "last_thought": "Verified Saltmarsh reading at 40%."
         },
         {
           "agent_id": "the-050",
           "name": "Kavya Patel",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.419,
-          "energy": 58.7,
+          "belief_risk": 0.398,
+          "energy": 51.8,
           "reputation": 0.567,
           "influence": 0.72,
-          "last_thought": "Adapted to Mill Ford consensus (42%)."
+          "last_thought": "Adapted to Mill Ford consensus (40%)."
         },
         {
           "agent_id": "the-051",
           "name": "Aarav Joshi",
           "role": "Hydrologist",
-          "district": "Ashgrove",
-          "belief_risk": 0.376,
-          "energy": 67.7,
-          "reputation": 0.965,
+          "district": "Highridge",
+          "belief_risk": 0.802,
+          "energy": 65.4,
+          "reputation": 0.997,
           "influence": 1.45,
-          "last_thought": "Verified Ashgrove reading at 40%."
+          "last_thought": "Verified Highridge reading at 82%."
         },
         {
           "agent_id": "the-052",
           "name": "Bhavna Iyer",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.666,
-          "energy": 81.2,
+          "belief_risk": 0.717,
+          "energy": 74.0,
           "reputation": 0.745,
           "influence": 1.25,
-          "last_thought": "Adapted to Highridge consensus (67%)."
+          "last_thought": "Adapted to Highridge consensus (72%)."
         },
         {
           "agent_id": "the-053",
           "name": "Chirag Gill",
           "role": "Artisan",
-          "district": "Port Reed",
-          "belief_risk": 0.364,
-          "energy": 98.9,
+          "district": "Mill Ford",
+          "belief_risk": 0.429,
+          "energy": 99.2,
           "reputation": 0.732,
           "influence": 1.27,
-          "last_thought": "Adapted to Port Reed consensus (36%)."
+          "last_thought": "Migrated from Port Reed to Mill Ford."
         },
         {
           "agent_id": "the-054",
           "name": "Deepa Sen",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.451,
-          "energy": 55.8,
+          "belief_risk": 0.397,
+          "energy": 58.3,
           "reputation": 0.421,
           "influence": 1.16,
-          "last_thought": "Broadcasting Ashgrove alert (45%)."
+          "last_thought": "Broadcasting Ashgrove alert (40%)."
         },
         {
           "agent_id": "the-055",
           "name": "Eshan Das",
           "role": "Well Tester",
           "district": "Saltmarsh",
-          "belief_risk": 0.457,
-          "energy": 100.0,
-          "reputation": 0.647,
+          "belief_risk": 0.401,
+          "energy": 98.0,
+          "reputation": 0.679,
           "influence": 1.32,
-          "last_thought": "Verified Saltmarsh reading at 48%."
+          "last_thought": "Verified Saltmarsh reading at 39%."
         },
         {
           "agent_id": "the-056",
           "name": "Farah Kapoor",
           "role": "Grain Trader",
           "district": "Eastbank",
-          "belief_risk": 0.396,
-          "energy": 72.7,
+          "belief_risk": 0.408,
+          "energy": 74.5,
           "reputation": 0.446,
           "influence": 0.89,
-          "last_thought": "Adapted to Eastbank consensus (40%)."
+          "last_thought": "Adapted to Eastbank consensus (41%)."
         },
         {
           "agent_id": "the-057",
           "name": "Gaurav Bhatt",
           "role": "Hydrologist",
           "district": "Highridge",
-          "belief_risk": 0.81,
-          "energy": 81.4,
-          "reputation": 0.644,
+          "belief_risk": 0.818,
+          "energy": 79.4,
+          "reputation": 0.676,
           "influence": 0.86,
-          "last_thought": "Verified Highridge reading at 81%."
+          "last_thought": "Verified Highridge reading at 80%."
         },
         {
           "agent_id": "the-058",
           "name": "Hina Sinha",
           "role": "Guild Warden",
           "district": "Saltmarsh",
-          "belief_risk": 0.465,
-          "energy": 63.2,
+          "belief_risk": 0.433,
+          "energy": 60.4,
           "reputation": 0.658,
           "influence": 1.36,
-          "last_thought": "Adapted to Saltmarsh consensus (46%)."
+          "last_thought": "Adapted to Saltmarsh consensus (43%)."
         },
         {
           "agent_id": "the-059",
           "name": "Ishan Malhotra",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.397,
-          "energy": 58.4,
+          "belief_risk": 0.407,
+          "energy": 57.3,
           "reputation": 0.634,
           "influence": 1.11,
-          "last_thought": "Adapted to Port Reed consensus (40%)."
+          "last_thought": "Adapted to Port Reed consensus (41%)."
         },
         {
           "agent_id": "the-060",
           "name": "Jaya Kulkarni",
           "role": "Rumour Broker",
           "district": "Mill Ford",
-          "belief_risk": 0.364,
-          "energy": 91.2,
+          "belief_risk": 0.442,
+          "energy": 90.4,
           "reputation": 0.481,
           "influence": 0.91,
-          "last_thought": "Broadcasting Mill Ford alert (36%)."
+          "last_thought": "Broadcasting Mill Ford alert (44%)."
         },
         {
           "agent_id": "the-061",
           "name": "Kabir Bose",
           "role": "Well Tester",
           "district": "Port Reed",
-          "belief_risk": 0.418,
-          "energy": 49.8,
-          "reputation": 0.783,
+          "belief_risk": 0.4,
+          "energy": 46.3,
+          "reputation": 0.815,
           "influence": 1.5,
-          "last_thought": "Verified Port Reed reading at 40%."
+          "last_thought": "Verified Port Reed reading at 39%."
         },
         {
           "agent_id": "the-062",
           "name": "Leela Menon",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.416,
-          "energy": 68.2,
+          "belief_risk": 0.383,
+          "energy": 68.7,
           "reputation": 0.357,
           "influence": 0.7,
-          "last_thought": "Adapted to Mill Ford consensus (42%)."
+          "last_thought": "Adapted to Mill Ford consensus (38%)."
         },
         {
           "agent_id": "the-063",
           "name": "Manav Rao",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.45,
-          "energy": 70.1,
-          "reputation": 0.907,
+          "belief_risk": 0.395,
+          "energy": 58.3,
+          "reputation": 0.939,
           "influence": 1.18,
-          "last_thought": "Verified Saltmarsh reading at 46%."
+          "last_thought": "Verified Saltmarsh reading at 38%."
         },
         {
           "agent_id": "the-064",
           "name": "Naina Nair",
           "role": "Guild Warden",
           "district": "Mill Ford",
-          "belief_risk": 0.397,
-          "energy": 72.7,
+          "belief_risk": 0.414,
+          "energy": 74.6,
           "reputation": 0.701,
           "influence": 1.21,
-          "last_thought": "Adapted to Mill Ford consensus (40%)."
+          "last_thought": "Adapted to Mill Ford consensus (41%)."
         },
         {
           "agent_id": "the-065",
           "name": "Omkar Patel",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.362,
-          "energy": 70.4,
+          "belief_risk": 0.406,
+          "energy": 66.6,
           "reputation": 0.766,
           "influence": 0.92,
-          "last_thought": "Adapted to Port Reed consensus (36%)."
+          "last_thought": "Adapted to Port Reed consensus (41%)."
         },
         {
           "agent_id": "the-066",
           "name": "Priya Verma",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.4,
-          "energy": 71.5,
+          "belief_risk": 0.393,
+          "energy": 68.9,
           "reputation": 0.791,
           "influence": 1.48,
-          "last_thought": "Broadcasting Ashgrove alert (40%)."
+          "last_thought": "Broadcasting Ashgrove alert (39%)."
         },
         {
           "agent_id": "the-067",
           "name": "Rhea Joshi",
           "role": "Well Tester",
           "district": "Saltmarsh",
-          "belief_risk": 0.438,
-          "energy": 95.3,
-          "reputation": 0.905,
+          "belief_risk": 0.39,
+          "energy": 86.6,
+          "reputation": 0.937,
           "influence": 1.52,
-          "last_thought": "Verified Saltmarsh reading at 44%."
+          "last_thought": "Verified Saltmarsh reading at 38%."
         },
         {
           "agent_id": "the-068",
           "name": "Samar Iyer",
           "role": "Grain Trader",
           "district": "Port Reed",
-          "belief_risk": 0.421,
+          "belief_risk": 0.435,
           "energy": 100.0,
           "reputation": 0.51,
           "influence": 1.34,
-          "last_thought": "Adapted to Port Reed consensus (42%)."
+          "last_thought": "Adapted to Port Reed consensus (44%)."
         },
         {
           "agent_id": "the-069",
           "name": "Tara Gill",
           "role": "Hydrologist",
-          "district": "Saltmarsh",
-          "belief_risk": 0.454,
-          "energy": 37.0,
-          "reputation": 0.911,
+          "district": "Ashgrove",
+          "belief_risk": 0.428,
+          "energy": 36.0,
+          "reputation": 0.943,
           "influence": 0.89,
-          "last_thought": "Verified Saltmarsh reading at 48%."
+          "last_thought": "Migrated from Saltmarsh to Ashgrove."
         },
         {
           "agent_id": "the-070",
           "name": "Uday Sen",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.663,
+          "belief_risk": 0.693,
           "energy": 86.7,
           "reputation": 0.405,
           "influence": 1.37,
-          "last_thought": "Adapted to Highridge consensus (66%)."
+          "last_thought": "Adapted to Highridge consensus (69%)."
         },
         {
           "agent_id": "the-071",
           "name": "Vidya Das",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.333,
-          "energy": 85.8,
+          "belief_risk": 0.374,
+          "energy": 84.8,
           "reputation": 0.594,
           "influence": 0.94,
-          "last_thought": "Adapted to Port Reed consensus (33%)."
+          "last_thought": "Adapted to Port Reed consensus (37%)."
         },
         {
           "agent_id": "the-072",
           "name": "Zain Kapoor",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.446,
-          "energy": 69.1,
+          "belief_risk": 0.375,
+          "energy": 70.9,
           "reputation": 0.401,
           "influence": 1.22,
-          "last_thought": "Broadcasting Ashgrove alert (45%)."
+          "last_thought": "Broadcasting Ashgrove alert (38%)."
         },
         {
           "agent_id": "the-073",
           "name": "Ananya Bhatt",
           "role": "Well Tester",
-          "district": "Eastbank",
-          "belief_risk": 0.373,
-          "energy": 65.2,
-          "reputation": 0.757,
+          "district": "Port Reed",
+          "belief_risk": 0.406,
+          "energy": 72.1,
+          "reputation": 0.789,
           "influence": 1.25,
-          "last_thought": "Verified Eastbank reading at 40%."
+          "last_thought": "Verified Port Reed reading at 40%."
         },
         {
           "agent_id": "the-074",
           "name": "Dev Sinha",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.386,
-          "energy": 52.5,
+          "belief_risk": 0.387,
+          "energy": 41.0,
           "reputation": 0.61,
           "influence": 0.96,
           "last_thought": "Adapted to Mill Ford consensus (39%)."
@@ -848,176 +848,176 @@
           "name": "Kavya Malhotra",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.41,
-          "energy": 72.1,
-          "reputation": 0.787,
+          "belief_risk": 0.422,
+          "energy": 73.9,
+          "reputation": 0.819,
           "influence": 0.82,
-          "last_thought": "Verified Saltmarsh reading at 42%."
+          "last_thought": "Verified Saltmarsh reading at 44%."
         },
         {
           "agent_id": "the-076",
           "name": "Aarav Bose",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.642,
-          "energy": 63.3,
+          "belief_risk": 0.738,
+          "energy": 70.2,
           "reputation": 0.648,
           "influence": 1.53,
-          "last_thought": "Adapted to Highridge consensus (64%)."
+          "last_thought": "Adapted to Highridge consensus (74%)."
         },
         {
           "agent_id": "the-077",
           "name": "Bhavna Menon",
           "role": "Artisan",
           "district": "Saltmarsh",
-          "belief_risk": 0.41,
-          "energy": 67.4,
+          "belief_risk": 0.44,
+          "energy": 68.7,
           "reputation": 0.465,
           "influence": 0.75,
-          "last_thought": "Adapted to Saltmarsh consensus (41%)."
+          "last_thought": "Adapted to Saltmarsh consensus (44%)."
         },
         {
           "agent_id": "the-078",
           "name": "Chirag Rao",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.417,
-          "energy": 73.7,
+          "belief_risk": 0.401,
+          "energy": 69.2,
           "reputation": 0.565,
           "influence": 0.86,
-          "last_thought": "Broadcasting Ashgrove alert (42%)."
+          "last_thought": "Broadcasting Ashgrove alert (40%)."
         },
         {
           "agent_id": "the-079",
           "name": "Deepa Nair",
           "role": "Well Tester",
           "district": "Eastbank",
-          "belief_risk": 0.344,
-          "energy": 100.0,
-          "reputation": 0.865,
+          "belief_risk": 0.355,
+          "energy": 91.9,
+          "reputation": 0.897,
           "influence": 1.44,
-          "last_thought": "Verified Eastbank reading at 33%."
+          "last_thought": "Verified Eastbank reading at 37%."
         },
         {
           "agent_id": "the-080",
           "name": "Eshan Patel",
           "role": "Grain Trader",
           "district": "Ashgrove",
-          "belief_risk": 0.438,
-          "energy": 85.6,
+          "belief_risk": 0.421,
+          "energy": 91.9,
           "reputation": 0.783,
           "influence": 1.11,
-          "last_thought": "Adapted to Ashgrove consensus (44%)."
+          "last_thought": "Adapted to Ashgrove consensus (42%)."
         },
         {
           "agent_id": "the-081",
           "name": "Farah Verma",
           "role": "Hydrologist",
           "district": "Highridge",
-          "belief_risk": 0.834,
-          "energy": 88.5,
-          "reputation": 0.938,
+          "belief_risk": 0.866,
+          "energy": 91.5,
+          "reputation": 0.97,
           "influence": 0.92,
-          "last_thought": "Verified Highridge reading at 86%."
+          "last_thought": "Verified Highridge reading at 87%."
         },
         {
           "agent_id": "the-082",
           "name": "Gaurav Joshi",
           "role": "Guild Warden",
-          "district": "Highridge",
-          "belief_risk": 0.63,
-          "energy": 62.4,
+          "district": "Saltmarsh",
+          "belief_risk": 0.466,
+          "energy": 64.8,
           "reputation": 0.79,
           "influence": 1.07,
-          "last_thought": "Adapted to Highridge consensus (63%)."
+          "last_thought": "Adapted to Saltmarsh consensus (47%)."
         },
         {
           "agent_id": "the-083",
           "name": "Hina Iyer",
           "role": "Artisan",
           "district": "Ashgrove",
-          "belief_risk": 0.421,
-          "energy": 97.0,
+          "belief_risk": 0.394,
+          "energy": 95.7,
           "reputation": 0.738,
           "influence": 1.53,
-          "last_thought": "Adapted to Ashgrove consensus (42%)."
+          "last_thought": "Adapted to Ashgrove consensus (39%)."
         },
         {
           "agent_id": "the-084",
           "name": "Ishan Gill",
           "role": "Rumour Broker",
           "district": "Port Reed",
-          "belief_risk": 0.404,
-          "energy": 64.6,
+          "belief_risk": 0.43,
+          "energy": 68.5,
           "reputation": 0.789,
           "influence": 1.55,
-          "last_thought": "Broadcasting Port Reed alert (40%)."
+          "last_thought": "Broadcasting Port Reed alert (43%)."
         },
         {
           "agent_id": "the-085",
           "name": "Jaya Sen",
           "role": "Well Tester",
           "district": "Mill Ford",
-          "belief_risk": 0.377,
-          "energy": 98.7,
-          "reputation": 0.753,
+          "belief_risk": 0.372,
+          "energy": 98.8,
+          "reputation": 0.785,
           "influence": 0.8,
-          "last_thought": "Verified Mill Ford reading at 38%."
+          "last_thought": "Verified Mill Ford reading at 37%."
         },
         {
           "agent_id": "the-086",
           "name": "Kabir Das",
           "role": "Grain Trader",
           "district": "Mill Ford",
-          "belief_risk": 0.389,
-          "energy": 92.6,
+          "belief_risk": 0.445,
+          "energy": 99.9,
           "reputation": 0.597,
           "influence": 1.07,
-          "last_thought": "Adapted to Mill Ford consensus (39%)."
+          "last_thought": "Adapted to Mill Ford consensus (44%)."
         },
         {
           "agent_id": "the-087",
           "name": "Leela Kapoor",
           "role": "Hydrologist",
           "district": "Saltmarsh",
-          "belief_risk": 0.468,
-          "energy": 83.3,
-          "reputation": 0.683,
+          "belief_risk": 0.447,
+          "energy": 70.4,
+          "reputation": 0.715,
           "influence": 1.23,
-          "last_thought": "Verified Saltmarsh reading at 49%."
+          "last_thought": "Verified Saltmarsh reading at 45%."
         },
         {
           "agent_id": "the-088",
           "name": "Manav Bhatt",
           "role": "Guild Warden",
           "district": "Ashgrove",
-          "belief_risk": 0.416,
-          "energy": 86.8,
+          "belief_risk": 0.438,
+          "energy": 82.6,
           "reputation": 0.778,
           "influence": 1.41,
-          "last_thought": "Adapted to Ashgrove consensus (42%)."
+          "last_thought": "Adapted to Ashgrove consensus (44%)."
         },
         {
           "agent_id": "the-089",
           "name": "Naina Sinha",
           "role": "Artisan",
-          "district": "Ashgrove",
-          "belief_risk": 0.421,
-          "energy": 81.1,
+          "district": "Port Reed",
+          "belief_risk": 0.398,
+          "energy": 69.7,
           "reputation": 0.708,
           "influence": 1.24,
-          "last_thought": "Adapted to Ashgrove consensus (42%)."
+          "last_thought": "Adapted to Port Reed consensus (40%)."
         },
         {
           "agent_id": "the-090",
           "name": "Omkar Malhotra",
           "role": "Rumour Broker",
           "district": "Ashgrove",
-          "belief_risk": 0.476,
-          "energy": 75.0,
+          "belief_risk": 0.401,
+          "energy": 78.3,
           "reputation": 0.679,
           "influence": 0.74,
-          "last_thought": "Broadcasting Ashgrove alert (48%)."
+          "last_thought": "Broadcasting Ashgrove alert (40%)."
         },
         {
           "agent_id": "the-091",
@@ -1025,109 +1025,109 @@
           "role": "Well Tester",
           "district": "Eastbank",
           "belief_risk": 0.333,
-          "energy": 86.2,
-          "reputation": 0.606,
+          "energy": 73.7,
+          "reputation": 0.638,
           "influence": 0.82,
-          "last_thought": "Verified Eastbank reading at 34%."
+          "last_thought": "Verified Eastbank reading at 33%."
         },
         {
           "agent_id": "the-092",
           "name": "Rhea Bose",
           "role": "Grain Trader",
           "district": "Eastbank",
-          "belief_risk": 0.334,
+          "belief_risk": 0.384,
           "energy": 100.0,
           "reputation": 0.608,
           "influence": 1.56,
-          "last_thought": "Adapted to Eastbank consensus (33%)."
+          "last_thought": "Adapted to Eastbank consensus (38%)."
         },
         {
           "agent_id": "the-093",
           "name": "Samar Menon",
           "role": "Hydrologist",
           "district": "Mill Ford",
-          "belief_risk": 0.395,
-          "energy": 83.1,
-          "reputation": 0.83,
+          "belief_risk": 0.372,
+          "energy": 74.7,
+          "reputation": 0.862,
           "influence": 1.24,
-          "last_thought": "Verified Mill Ford reading at 42%."
+          "last_thought": "Verified Mill Ford reading at 38%."
         },
         {
           "agent_id": "the-094",
           "name": "Tara Rao",
           "role": "Guild Warden",
           "district": "Eastbank",
-          "belief_risk": 0.324,
-          "energy": 63.7,
+          "belief_risk": 0.374,
+          "energy": 59.7,
           "reputation": 0.388,
           "influence": 1.33,
-          "last_thought": "Adapted to Eastbank consensus (32%)."
+          "last_thought": "Adapted to Eastbank consensus (37%)."
         },
         {
           "agent_id": "the-095",
           "name": "Uday Nair",
           "role": "Artisan",
           "district": "Port Reed",
-          "belief_risk": 0.335,
-          "energy": 39.9,
+          "belief_risk": 0.359,
+          "energy": 37.8,
           "reputation": 0.369,
           "influence": 1.19,
-          "last_thought": "Adapted to Port Reed consensus (34%)."
+          "last_thought": "Adapted to Port Reed consensus (36%)."
         },
         {
           "agent_id": "the-096",
           "name": "Vidya Patel",
           "role": "Rumour Broker",
           "district": "Port Reed",
-          "belief_risk": 0.387,
-          "energy": 69.4,
+          "belief_risk": 0.399,
+          "energy": 75.9,
           "reputation": 0.482,
           "influence": 1.14,
-          "last_thought": "Broadcasting Port Reed alert (39%)."
+          "last_thought": "Broadcasting Port Reed alert (40%)."
         },
         {
           "agent_id": "the-097",
           "name": "Zain Verma",
           "role": "Well Tester",
           "district": "Port Reed",
-          "belief_risk": 0.809,
-          "energy": 72.8,
-          "reputation": 0.683,
+          "belief_risk": 0.445,
+          "energy": 68.5,
+          "reputation": 0.715,
           "influence": 1.35,
-          "last_thought": "Migrated from Highridge to Port Reed."
+          "last_thought": "Verified Port Reed reading at 45%."
         },
         {
           "agent_id": "the-098",
           "name": "Ananya Joshi",
           "role": "Grain Trader",
           "district": "Highridge",
-          "belief_risk": 0.659,
-          "energy": 84.2,
+          "belief_risk": 0.706,
+          "energy": 88.6,
           "reputation": 0.566,
           "influence": 1.02,
-          "last_thought": "Adapted to Highridge consensus (66%)."
+          "last_thought": "Adapted to Highridge consensus (71%)."
         },
         {
           "agent_id": "the-099",
           "name": "Dev Iyer",
           "role": "Hydrologist",
           "district": "Ashgrove",
-          "belief_risk": 0.409,
-          "energy": 83.4,
+          "belief_risk": 0.402,
+          "energy": 90.8,
           "reputation": 1.0,
           "influence": 1.6,
-          "last_thought": "Verified Ashgrove reading at 44%."
+          "last_thought": "Verified Ashgrove reading at 40%."
         },
         {
           "agent_id": "the-100",
           "name": "Kavya Gill",
           "role": "Guild Warden",
           "district": "Highridge",
-          "belief_risk": 0.657,
-          "energy": 63.7,
+          "belief_risk": 0.733,
+          "energy": 66.9,
           "reputation": 0.431,
           "influence": 1.14,
-          "last_thought": "Adapted to Highridge consensus (66%)."
+          "last_thought": "Adapted to Highridge consensus (73%)."
         }
       ],
       "history": [
@@ -1347,49 +1347,37 @@
           "stability": 0.765,
           "avg_risk": 0.475,
           "rule_active": true
+        },
+        {
+          "epoch": 32,
+          "truth_accuracy": 0.943,
+          "stability": 0.768,
+          "avg_risk": 0.483,
+          "rule_active": true
+        },
+        {
+          "epoch": 33,
+          "truth_accuracy": 0.949,
+          "stability": 0.767,
+          "avg_risk": 0.467,
+          "rule_active": true
+        },
+        {
+          "epoch": 34,
+          "truth_accuracy": 0.959,
+          "stability": 0.764,
+          "avg_risk": 0.464,
+          "rule_active": true
+        },
+        {
+          "epoch": 35,
+          "truth_accuracy": 0.952,
+          "stability": 0.765,
+          "avg_risk": 0.477,
+          "rule_active": true
         }
       ],
       "events": [
-        {
-          "epoch": 13,
-          "type": "DISCOVERY",
-          "text": "Kavya Das (Well Tester) logged Eastbank metric at 21%."
-        },
-        {
-          "epoch": 13,
-          "type": "SIGNAL",
-          "text": "Ishan Patel in Highridge: \"Adapted to Highridge consensus (60%).\""
-        },
-        {
-          "epoch": 14,
-          "type": "DISCOVERY",
-          "text": "Deepa Nair (Well Tester) logged Eastbank metric at 21%."
-        },
-        {
-          "epoch": 14,
-          "type": "SIGNAL",
-          "text": "Rhea Bose in Mill Ford: \"Adapted to Mill Ford consensus (45%).\""
-        },
-        {
-          "epoch": 15,
-          "type": "DISCOVERY",
-          "text": "Farah Menon (Well Tester) logged Mill Ford metric at 40%."
-        },
-        {
-          "epoch": 15,
-          "type": "SIGNAL",
-          "text": "Deepa Nair in Eastbank: \"Verified Eastbank reading at 16%.\""
-        },
-        {
-          "epoch": 16,
-          "type": "DISCOVERY",
-          "text": "Aarav Rao (Well Tester) logged Eastbank metric at 22%."
-        },
-        {
-          "epoch": 16,
-          "type": "SIGNAL",
-          "text": "Chirag Patel in Saltmarsh: \"Verified Saltmarsh reading at 48%.\""
-        },
         {
           "epoch": 17,
           "type": "DISCOVERY",
@@ -1539,6 +1527,46 @@
           "epoch": 31,
           "type": "SIGNAL",
           "text": "Omkar Malhotra in Ashgrove: \"Broadcasting Ashgrove alert (48%).\""
+        },
+        {
+          "epoch": 32,
+          "type": "DISCOVERY",
+          "text": "Kabir Bose (Well Tester) logged Port Reed metric at 42%."
+        },
+        {
+          "epoch": 32,
+          "type": "SIGNAL",
+          "text": "Jaya Kapoor in Ashgrove: \"Adapted to Ashgrove consensus (39%).\""
+        },
+        {
+          "epoch": 33,
+          "type": "DISCOVERY",
+          "text": "Priya Kulkarni (Well Tester) logged Eastbank metric at 37%."
+        },
+        {
+          "epoch": 33,
+          "type": "SIGNAL",
+          "text": "Jaya Kulkarni in Mill Ford: \"Broadcasting Mill Ford alert (38%).\""
+        },
+        {
+          "epoch": 34,
+          "type": "DISCOVERY",
+          "text": "Priya Kulkarni (Well Tester) logged Eastbank metric at 36%."
+        },
+        {
+          "epoch": 34,
+          "type": "SIGNAL",
+          "text": "Zain Iyer in Mill Ford: \"Adapted to Mill Ford consensus (52%).\""
+        },
+        {
+          "epoch": 35,
+          "type": "DISCOVERY",
+          "text": "Zain Verma (Well Tester) logged Port Reed metric at 43%."
+        },
+        {
+          "epoch": 35,
+          "type": "SIGNAL",
+          "text": "Leela Menon in Mill Ford: \"Adapted to Mill Ford consensus (38%).\""
         }
       ]
     },
@@ -1549,7 +1577,7 @@
       "hidden_metric": "Model Drift Risk",
       "rule_name": "Compute Provenance Protocol",
       "rule_active": true,
-      "epoch": 31,
+      "epoch": 35,
       "districts": [
         "Core-0",
         "Inference-Bay",
@@ -1559,12 +1587,12 @@
         "Black-Box"
       ],
       "true_risk": {
-        "Core-0": 0.374,
-        "Inference-Bay": 0.775,
-        "Open-Weights": 0.581,
-        "Safety-Vault": 0.707,
-        "Edge-Mesh": 0.827,
-        "Black-Box": 0.354
+        "Core-0": 0.383,
+        "Inference-Bay": 0.739,
+        "Open-Weights": 0.667,
+        "Safety-Vault": 0.703,
+        "Edge-Mesh": 0.873,
+        "Black-Box": 0.275
       },
       "agents": [
         {
@@ -1572,33 +1600,33 @@
           "name": "Aarav Rao",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.396,
-          "energy": 63.5,
-          "reputation": 0.695,
+          "belief_risk": 0.381,
+          "energy": 67.7,
+          "reputation": 0.727,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 42%."
+          "last_thought": "Verified Core-0 reading at 39%."
         },
         {
           "agent_id": "sil-002",
           "name": "Bhavna Nair",
           "role": "Compute Broker",
           "district": "Core-0",
-          "belief_risk": 0.362,
-          "energy": 62.1,
+          "belief_risk": 0.388,
+          "energy": 60.3,
           "reputation": 0.407,
           "influence": 1.59,
-          "last_thought": "Broadcasting Core-0 alert (36%)."
+          "last_thought": "Broadcasting Core-0 alert (39%)."
         },
         {
           "agent_id": "sil-003",
           "name": "Chirag Patel",
           "role": "Kernel Builder",
           "district": "Core-0",
-          "belief_risk": 0.374,
-          "energy": 89.1,
+          "belief_risk": 0.385,
+          "energy": 90.1,
           "reputation": 0.677,
           "influence": 0.98,
-          "last_thought": "Adapted to Core-0 consensus (37%)."
+          "last_thought": "Adapted to Core-0 consensus (38%)."
         },
         {
           "agent_id": "sil-004",
@@ -1606,7 +1634,7 @@
           "role": "Red-Teamer",
           "district": "Safety-Vault",
           "belief_risk": 0.671,
-          "energy": 73.4,
+          "energy": 79.5,
           "reputation": 0.507,
           "influence": 1.51,
           "last_thought": "Adapted to Safety-Vault consensus (67%)."
@@ -1616,272 +1644,272 @@
           "name": "Eshan Joshi",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.761,
-          "energy": 87.5,
+          "belief_risk": 0.809,
+          "energy": 94.4,
           "reputation": 0.723,
           "influence": 1.28,
-          "last_thought": "Adapted to Edge-Mesh consensus (76%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (81%)."
         },
         {
           "agent_id": "sil-006",
           "name": "Farah Iyer",
           "role": "Leak Amplifier",
           "district": "Inference-Bay",
-          "belief_risk": 0.683,
-          "energy": 94.3,
+          "belief_risk": 0.768,
+          "energy": 97.3,
           "reputation": 0.387,
           "influence": 2.4,
-          "last_thought": "Broadcasting Inference-Bay alert (68%)."
+          "last_thought": "Broadcasting Inference-Bay alert (77%)."
         },
         {
           "agent_id": "sil-007",
           "name": "Gaurav Gill",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.371,
-          "energy": 61.9,
-          "reputation": 0.821,
+          "belief_risk": 0.372,
+          "energy": 60.0,
+          "reputation": 0.853,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 38%."
+          "last_thought": "Verified Core-0 reading at 37%."
         },
         {
           "agent_id": "sil-008",
           "name": "Hina Sen",
           "role": "Compute Broker",
           "district": "Inference-Bay",
-          "belief_risk": 0.739,
-          "energy": 67.6,
+          "belief_risk": 0.797,
+          "energy": 73.8,
           "reputation": 0.452,
           "influence": 0.93,
-          "last_thought": "Broadcasting Inference-Bay alert (74%)."
+          "last_thought": "Broadcasting Inference-Bay alert (80%)."
         },
         {
           "agent_id": "sil-009",
           "name": "Ishan Das",
           "role": "Kernel Builder",
           "district": "Safety-Vault",
-          "belief_risk": 0.612,
-          "energy": 67.5,
+          "belief_risk": 0.662,
+          "energy": 63.4,
           "reputation": 0.758,
           "influence": 1.32,
-          "last_thought": "Adapted to Safety-Vault consensus (61%)."
+          "last_thought": "Adapted to Safety-Vault consensus (66%)."
         },
         {
           "agent_id": "sil-010",
           "name": "Jaya Kapoor",
           "role": "Red-Teamer",
-          "district": "Safety-Vault",
-          "belief_risk": 0.66,
-          "energy": 82.5,
+          "district": "Core-0",
+          "belief_risk": 0.693,
+          "energy": 72.9,
           "reputation": 0.43,
           "influence": 1.41,
-          "last_thought": "Adapted to Safety-Vault consensus (66%)."
+          "last_thought": "Migrated from Safety-Vault to Core-0."
         },
         {
           "agent_id": "sil-011",
           "name": "Kabir Bhatt",
           "role": "Synthetic Miner",
           "district": "Black-Box",
-          "belief_risk": 0.558,
-          "energy": 76.9,
+          "belief_risk": 0.484,
+          "energy": 75.9,
           "reputation": 0.507,
           "influence": 1.39,
-          "last_thought": "Adapted to Black-Box consensus (56%)."
+          "last_thought": "Adapted to Black-Box consensus (48%)."
         },
         {
           "agent_id": "sil-012",
           "name": "Leela Sinha",
           "role": "Leak Amplifier",
           "district": "Open-Weights",
-          "belief_risk": 0.41,
-          "energy": 54.7,
+          "belief_risk": 0.505,
+          "energy": 53.3,
           "reputation": 0.522,
           "influence": 2.4,
-          "last_thought": "Broadcasting Open-Weights alert (41%)."
+          "last_thought": "Broadcasting Open-Weights alert (50%)."
         },
         {
           "agent_id": "sil-013",
           "name": "Manav Malhotra",
           "role": "Alignment Auditor",
           "district": "Inference-Bay",
-          "belief_risk": 0.784,
-          "energy": 97.3,
-          "reputation": 0.894,
+          "belief_risk": 0.725,
+          "energy": 99.5,
+          "reputation": 0.926,
           "influence": 2.4,
-          "last_thought": "Verified Inference-Bay reading at 81%."
+          "last_thought": "Verified Inference-Bay reading at 69%."
         },
         {
           "agent_id": "sil-014",
           "name": "Naina Kulkarni",
           "role": "Compute Broker",
           "district": "Black-Box",
-          "belief_risk": 0.42,
-          "energy": 58.7,
+          "belief_risk": 0.504,
+          "energy": 53.7,
           "reputation": 0.726,
           "influence": 0.92,
-          "last_thought": "Broadcasting Black-Box alert (42%)."
+          "last_thought": "Broadcasting Black-Box alert (50%)."
         },
         {
           "agent_id": "sil-015",
           "name": "Omkar Bose",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.475,
-          "energy": 51.7,
+          "belief_risk": 0.445,
+          "energy": 44.9,
           "reputation": 0.415,
           "influence": 1.23,
-          "last_thought": "Adapted to Open-Weights consensus (48%)."
+          "last_thought": "Adapted to Open-Weights consensus (44%)."
         },
         {
           "agent_id": "sil-016",
           "name": "Priya Menon",
           "role": "Red-Teamer",
           "district": "Safety-Vault",
-          "belief_risk": 0.702,
-          "energy": 100.0,
+          "belief_risk": 0.729,
+          "energy": 94.3,
           "reputation": 0.603,
           "influence": 0.72,
-          "last_thought": "Adapted to Safety-Vault consensus (70%)."
+          "last_thought": "Adapted to Safety-Vault consensus (73%)."
         },
         {
           "agent_id": "sil-017",
           "name": "Rhea Rao",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.789,
-          "energy": 69.1,
+          "belief_risk": 0.763,
+          "energy": 77.0,
           "reputation": 0.531,
           "influence": 0.62,
-          "last_thought": "Adapted to Edge-Mesh consensus (79%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (76%)."
         },
         {
           "agent_id": "sil-018",
           "name": "Samar Nair",
           "role": "Leak Amplifier",
-          "district": "Open-Weights",
-          "belief_risk": 0.472,
-          "energy": 100.0,
+          "district": "Edge-Mesh",
+          "belief_risk": 0.633,
+          "energy": 95.9,
           "reputation": 0.502,
           "influence": 2.4,
-          "last_thought": "Broadcasting Open-Weights alert (47%)."
+          "last_thought": "Broadcasting Edge-Mesh alert (63%)."
         },
         {
           "agent_id": "sil-019",
           "name": "Tara Patel",
           "role": "Alignment Auditor",
-          "district": "Core-0",
-          "belief_risk": 0.373,
-          "energy": 78.4,
+          "district": "Edge-Mesh",
+          "belief_risk": 0.393,
+          "energy": 82.7,
           "reputation": 1.0,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 35%."
+          "last_thought": "Migrated from Core-0 to Edge-Mesh."
         },
         {
           "agent_id": "sil-020",
           "name": "Uday Verma",
           "role": "Compute Broker",
           "district": "Black-Box",
-          "belief_risk": 0.479,
-          "energy": 93.5,
+          "belief_risk": 0.472,
+          "energy": 92.8,
           "reputation": 0.65,
           "influence": 1.15,
-          "last_thought": "Broadcasting Black-Box alert (48%)."
+          "last_thought": "Broadcasting Black-Box alert (47%)."
         },
         {
           "agent_id": "sil-021",
           "name": "Vidya Joshi",
           "role": "Kernel Builder",
           "district": "Core-0",
-          "belief_risk": 0.373,
-          "energy": 84.6,
+          "belief_risk": 0.391,
+          "energy": 81.5,
           "reputation": 0.499,
           "influence": 1.52,
-          "last_thought": "Adapted to Core-0 consensus (37%)."
+          "last_thought": "Adapted to Core-0 consensus (39%)."
         },
         {
           "agent_id": "sil-022",
           "name": "Zain Iyer",
           "role": "Red-Teamer",
-          "district": "Safety-Vault",
-          "belief_risk": 0.509,
-          "energy": 37.3,
+          "district": "Core-0",
+          "belief_risk": 0.486,
+          "energy": 37.4,
           "reputation": 0.602,
           "influence": 0.85,
-          "last_thought": "Adapted to Safety-Vault consensus (51%)."
+          "last_thought": "Adapted to Core-0 consensus (49%)."
         },
         {
           "agent_id": "sil-023",
           "name": "Ananya Gill",
           "role": "Synthetic Miner",
           "district": "Core-0",
-          "belief_risk": 0.412,
-          "energy": 100.0,
+          "belief_risk": 0.368,
+          "energy": 99.4,
           "reputation": 0.537,
           "influence": 1.38,
-          "last_thought": "Adapted to Core-0 consensus (41%)."
+          "last_thought": "Adapted to Core-0 consensus (37%)."
         },
         {
           "agent_id": "sil-024",
           "name": "Dev Sen",
           "role": "Leak Amplifier",
           "district": "Black-Box",
-          "belief_risk": 0.476,
-          "energy": 81.5,
+          "belief_risk": 0.431,
+          "energy": 79.4,
           "reputation": 0.502,
           "influence": 2.4,
-          "last_thought": "Broadcasting Black-Box alert (48%)."
+          "last_thought": "Broadcasting Black-Box alert (43%)."
         },
         {
           "agent_id": "sil-025",
           "name": "Kavya Das",
           "role": "Alignment Auditor",
-          "district": "Edge-Mesh",
-          "belief_risk": 0.825,
-          "energy": 53.0,
-          "reputation": 0.652,
+          "district": "Core-0",
+          "belief_risk": 0.548,
+          "energy": 55.9,
+          "reputation": 0.684,
           "influence": 2.4,
-          "last_thought": "Verified Edge-Mesh reading at 80%."
+          "last_thought": "Verified Core-0 reading at 35%."
         },
         {
           "agent_id": "sil-026",
           "name": "Aarav Bhatt",
           "role": "Compute Broker",
           "district": "Black-Box",
-          "belief_risk": 0.414,
-          "energy": 64.3,
+          "belief_risk": 0.459,
+          "energy": 55.1,
           "reputation": 0.358,
           "influence": 0.81,
-          "last_thought": "Broadcasting Black-Box alert (41%)."
+          "last_thought": "Broadcasting Black-Box alert (46%)."
         },
         {
           "agent_id": "sil-027",
           "name": "Bhavna Sinha",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.476,
-          "energy": 54.2,
+          "belief_risk": 0.424,
+          "energy": 53.5,
           "reputation": 0.634,
           "influence": 0.68,
-          "last_thought": "Adapted to Open-Weights consensus (48%)."
+          "last_thought": "Adapted to Open-Weights consensus (42%)."
         },
         {
           "agent_id": "sil-028",
           "name": "Chirag Malhotra",
           "role": "Red-Teamer",
-          "district": "Safety-Vault",
-          "belief_risk": 0.673,
-          "energy": 79.0,
+          "district": "Black-Box",
+          "belief_risk": 0.525,
+          "energy": 84.6,
           "reputation": 0.355,
           "influence": 0.7,
-          "last_thought": "Adapted to Safety-Vault consensus (67%)."
+          "last_thought": "Adapted to Black-Box consensus (52%)."
         },
         {
           "agent_id": "sil-029",
           "name": "Deepa Kulkarni",
           "role": "Synthetic Miner",
           "district": "Core-0",
-          "belief_risk": 0.355,
-          "energy": 93.5,
+          "belief_risk": 0.361,
+          "energy": 80.6,
           "reputation": 0.559,
           "influence": 1.21,
           "last_thought": "Adapted to Core-0 consensus (36%)."
@@ -1891,96 +1919,96 @@
           "name": "Eshan Bose",
           "role": "Leak Amplifier",
           "district": "Open-Weights",
-          "belief_risk": 0.478,
-          "energy": 62.9,
+          "belief_risk": 0.469,
+          "energy": 69.4,
           "reputation": 0.605,
           "influence": 2.4,
-          "last_thought": "Broadcasting Open-Weights alert (48%)."
+          "last_thought": "Broadcasting Open-Weights alert (47%)."
         },
         {
           "agent_id": "sil-031",
           "name": "Farah Menon",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.374,
-          "energy": 77.1,
-          "reputation": 0.85,
+          "belief_risk": 0.372,
+          "energy": 71.5,
+          "reputation": 0.882,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 38%."
+          "last_thought": "Verified Core-0 reading at 39%."
         },
         {
           "agent_id": "sil-032",
           "name": "Gaurav Rao",
           "role": "Compute Broker",
           "district": "Inference-Bay",
-          "belief_risk": 0.692,
-          "energy": 64.9,
+          "belief_risk": 0.751,
+          "energy": 70.5,
           "reputation": 0.539,
           "influence": 0.79,
-          "last_thought": "Broadcasting Inference-Bay alert (69%)."
+          "last_thought": "Broadcasting Inference-Bay alert (75%)."
         },
         {
           "agent_id": "sil-033",
           "name": "Hina Nair",
           "role": "Kernel Builder",
-          "district": "Open-Weights",
-          "belief_risk": 0.428,
-          "energy": 86.6,
+          "district": "Core-0",
+          "belief_risk": 0.396,
+          "energy": 90.0,
           "reputation": 0.795,
           "influence": 1.51,
-          "last_thought": "Adapted to Open-Weights consensus (43%)."
+          "last_thought": "Adapted to Core-0 consensus (40%)."
         },
         {
           "agent_id": "sil-034",
           "name": "Ishan Patel",
           "role": "Red-Teamer",
-          "district": "Safety-Vault",
-          "belief_risk": 0.651,
-          "energy": 82.1,
+          "district": "Open-Weights",
+          "belief_risk": 0.523,
+          "energy": 87.3,
           "reputation": 0.506,
           "influence": 1.21,
-          "last_thought": "Adapted to Safety-Vault consensus (65%)."
+          "last_thought": "Adapted to Open-Weights consensus (52%)."
         },
         {
           "agent_id": "sil-035",
           "name": "Jaya Verma",
           "role": "Synthetic Miner",
           "district": "Core-0",
-          "belief_risk": 0.432,
-          "energy": 100.0,
+          "belief_risk": 0.387,
+          "energy": 98.2,
           "reputation": 0.728,
           "influence": 0.64,
-          "last_thought": "Adapted to Core-0 consensus (43%)."
+          "last_thought": "Adapted to Core-0 consensus (39%)."
         },
         {
           "agent_id": "sil-036",
           "name": "Kabir Joshi",
           "role": "Leak Amplifier",
           "district": "Black-Box",
-          "belief_risk": 0.467,
-          "energy": 52.2,
+          "belief_risk": 0.41,
+          "energy": 53.0,
           "reputation": 0.714,
           "influence": 2.4,
-          "last_thought": "Broadcasting Black-Box alert (47%)."
+          "last_thought": "Broadcasting Black-Box alert (41%)."
         },
         {
           "agent_id": "sil-037",
           "name": "Leela Iyer",
           "role": "Alignment Auditor",
           "district": "Edge-Mesh",
-          "belief_risk": 0.81,
-          "energy": 92.0,
-          "reputation": 0.687,
+          "belief_risk": 0.834,
+          "energy": 87.2,
+          "reputation": 0.719,
           "influence": 2.4,
-          "last_thought": "Verified Edge-Mesh reading at 78%."
+          "last_thought": "Verified Edge-Mesh reading at 84%."
         },
         {
           "agent_id": "sil-038",
           "name": "Manav Gill",
           "role": "Compute Broker",
           "district": "Edge-Mesh",
-          "belief_risk": 0.758,
-          "energy": 92.6,
+          "belief_risk": 0.755,
+          "energy": 96.8,
           "reputation": 0.53,
           "influence": 0.82,
           "last_thought": "Broadcasting Edge-Mesh alert (76%)."
@@ -1990,77 +2018,77 @@
           "name": "Naina Sen",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.408,
-          "energy": 81.4,
+          "belief_risk": 0.488,
+          "energy": 72.4,
           "reputation": 0.379,
           "influence": 1.32,
-          "last_thought": "Adapted to Open-Weights consensus (41%)."
+          "last_thought": "Adapted to Open-Weights consensus (49%)."
         },
         {
           "agent_id": "sil-040",
           "name": "Omkar Das",
           "role": "Red-Teamer",
           "district": "Black-Box",
-          "belief_risk": 0.473,
-          "energy": 78.2,
+          "belief_risk": 0.496,
+          "energy": 79.9,
           "reputation": 0.695,
           "influence": 0.9,
-          "last_thought": "Adapted to Black-Box consensus (47%)."
+          "last_thought": "Adapted to Black-Box consensus (50%)."
         },
         {
           "agent_id": "sil-041",
           "name": "Priya Kapoor",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.739,
-          "energy": 70.0,
+          "belief_risk": 0.757,
+          "energy": 79.3,
           "reputation": 0.579,
           "influence": 1.12,
-          "last_thought": "Adapted to Edge-Mesh consensus (74%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (76%)."
         },
         {
           "agent_id": "sil-042",
           "name": "Rhea Bhatt",
           "role": "Leak Amplifier",
           "district": "Edge-Mesh",
-          "belief_risk": 0.777,
-          "energy": 68.3,
+          "belief_risk": 0.769,
+          "energy": 68.2,
           "reputation": 0.503,
           "influence": 2.4,
-          "last_thought": "Broadcasting Edge-Mesh alert (78%)."
+          "last_thought": "Broadcasting Edge-Mesh alert (77%)."
         },
         {
           "agent_id": "sil-043",
           "name": "Samar Sinha",
           "role": "Alignment Auditor",
           "district": "Edge-Mesh",
-          "belief_risk": 0.852,
-          "energy": 95.0,
-          "reputation": 0.987,
+          "belief_risk": 0.862,
+          "energy": 94.7,
+          "reputation": 1.0,
           "influence": 2.4,
-          "last_thought": "Verified Edge-Mesh reading at 83%."
+          "last_thought": "Verified Edge-Mesh reading at 87%."
         },
         {
           "agent_id": "sil-044",
           "name": "Tara Malhotra",
           "role": "Compute Broker",
           "district": "Inference-Bay",
-          "belief_risk": 0.699,
-          "energy": 86.4,
+          "belief_risk": 0.756,
+          "energy": 85.8,
           "reputation": 0.776,
           "influence": 1.47,
-          "last_thought": "Broadcasting Inference-Bay alert (70%)."
+          "last_thought": "Broadcasting Inference-Bay alert (76%)."
         },
         {
           "agent_id": "sil-045",
           "name": "Uday Kulkarni",
           "role": "Kernel Builder",
           "district": "Edge-Mesh",
-          "belief_risk": 0.43,
-          "energy": 58.0,
+          "belief_risk": 0.748,
+          "energy": 59.8,
           "reputation": 0.398,
           "influence": 1.21,
-          "last_thought": "Migrated from Black-Box to Edge-Mesh."
+          "last_thought": "Adapted to Edge-Mesh consensus (75%)."
         },
         {
           "agent_id": "sil-046",
@@ -2068,7 +2096,7 @@
           "role": "Red-Teamer",
           "district": "Safety-Vault",
           "belief_risk": 0.699,
-          "energy": 51.7,
+          "energy": 47.3,
           "reputation": 0.444,
           "influence": 1.11,
           "last_thought": "Adapted to Safety-Vault consensus (70%)."
@@ -2078,382 +2106,382 @@
           "name": "Zain Menon",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.768,
-          "energy": 99.3,
+          "belief_risk": 0.803,
+          "energy": 94.5,
           "reputation": 0.706,
           "influence": 0.87,
-          "last_thought": "Adapted to Edge-Mesh consensus (77%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (80%)."
         },
         {
           "agent_id": "sil-048",
           "name": "Ananya Rao",
           "role": "Leak Amplifier",
           "district": "Black-Box",
-          "belief_risk": 0.462,
-          "energy": 81.7,
+          "belief_risk": 0.486,
+          "energy": 81.1,
           "reputation": 0.601,
           "influence": 2.4,
-          "last_thought": "Broadcasting Black-Box alert (46%)."
+          "last_thought": "Broadcasting Black-Box alert (49%)."
         },
         {
           "agent_id": "sil-049",
           "name": "Dev Nair",
           "role": "Alignment Auditor",
           "district": "Safety-Vault",
-          "belief_risk": 0.676,
-          "energy": 94.6,
+          "belief_risk": 0.72,
+          "energy": 92.6,
           "reputation": 1.0,
           "influence": 2.4,
-          "last_thought": "Verified Safety-Vault reading at 67%."
+          "last_thought": "Verified Safety-Vault reading at 73%."
         },
         {
           "agent_id": "sil-050",
           "name": "Kavya Patel",
           "role": "Compute Broker",
           "district": "Inference-Bay",
-          "belief_risk": 0.654,
-          "energy": 84.9,
+          "belief_risk": 0.692,
+          "energy": 93.3,
           "reputation": 0.593,
           "influence": 0.75,
-          "last_thought": "Broadcasting Inference-Bay alert (65%)."
+          "last_thought": "Broadcasting Inference-Bay alert (69%)."
         },
         {
           "agent_id": "sil-051",
           "name": "Aarav Joshi",
           "role": "Kernel Builder",
           "district": "Safety-Vault",
-          "belief_risk": 0.67,
-          "energy": 86.0,
+          "belief_risk": 0.675,
+          "energy": 94.6,
           "reputation": 0.678,
           "influence": 0.73,
-          "last_thought": "Adapted to Safety-Vault consensus (67%)."
+          "last_thought": "Adapted to Safety-Vault consensus (68%)."
         },
         {
           "agent_id": "sil-052",
           "name": "Bhavna Iyer",
           "role": "Red-Teamer",
           "district": "Safety-Vault",
-          "belief_risk": 0.705,
-          "energy": 96.7,
+          "belief_risk": 0.723,
+          "energy": 87.5,
           "reputation": 0.377,
           "influence": 1.27,
-          "last_thought": "Adapted to Safety-Vault consensus (70%)."
+          "last_thought": "Adapted to Safety-Vault consensus (72%)."
         },
         {
           "agent_id": "sil-053",
           "name": "Chirag Gill",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.772,
-          "energy": 99.9,
+          "belief_risk": 0.752,
+          "energy": 98.4,
           "reputation": 0.773,
           "influence": 0.78,
-          "last_thought": "Adapted to Edge-Mesh consensus (77%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (75%)."
         },
         {
           "agent_id": "sil-054",
           "name": "Deepa Sen",
           "role": "Leak Amplifier",
           "district": "Open-Weights",
-          "belief_risk": 0.422,
-          "energy": 98.4,
+          "belief_risk": 0.461,
+          "energy": 92.7,
           "reputation": 0.51,
           "influence": 2.4,
-          "last_thought": "Broadcasting Open-Weights alert (42%)."
+          "last_thought": "Broadcasting Open-Weights alert (46%)."
         },
         {
           "agent_id": "sil-055",
           "name": "Eshan Das",
           "role": "Alignment Auditor",
           "district": "Edge-Mesh",
-          "belief_risk": 0.798,
-          "energy": 52.2,
-          "reputation": 0.622,
+          "belief_risk": 0.871,
+          "energy": 51.6,
+          "reputation": 0.654,
           "influence": 2.4,
-          "last_thought": "Verified Edge-Mesh reading at 78%."
+          "last_thought": "Verified Edge-Mesh reading at 90%."
         },
         {
           "agent_id": "sil-056",
           "name": "Farah Kapoor",
           "role": "Compute Broker",
           "district": "Black-Box",
-          "belief_risk": 0.422,
-          "energy": 88.9,
+          "belief_risk": 0.51,
+          "energy": 96.5,
           "reputation": 0.639,
           "influence": 1.09,
-          "last_thought": "Broadcasting Black-Box alert (42%)."
+          "last_thought": "Broadcasting Black-Box alert (51%)."
         },
         {
           "agent_id": "sil-057",
           "name": "Gaurav Bhatt",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.426,
-          "energy": 80.3,
+          "belief_risk": 0.448,
+          "energy": 86.5,
           "reputation": 0.449,
           "influence": 0.96,
-          "last_thought": "Adapted to Open-Weights consensus (43%)."
+          "last_thought": "Adapted to Open-Weights consensus (45%)."
         },
         {
           "agent_id": "sil-058",
           "name": "Hina Sinha",
           "role": "Red-Teamer",
-          "district": "Safety-Vault",
-          "belief_risk": 0.666,
-          "energy": 89.5,
+          "district": "Inference-Bay",
+          "belief_risk": 0.672,
+          "energy": 80.9,
           "reputation": 0.686,
           "influence": 0.76,
-          "last_thought": "Adapted to Safety-Vault consensus (67%)."
+          "last_thought": "Adapted to Inference-Bay consensus (67%)."
         },
         {
           "agent_id": "sil-059",
           "name": "Ishan Malhotra",
           "role": "Synthetic Miner",
           "district": "Core-0",
-          "belief_risk": 0.403,
-          "energy": 95.4,
+          "belief_risk": 0.384,
+          "energy": 96.0,
           "reputation": 0.368,
           "influence": 0.61,
-          "last_thought": "Adapted to Core-0 consensus (40%)."
+          "last_thought": "Adapted to Core-0 consensus (38%)."
         },
         {
           "agent_id": "sil-060",
           "name": "Jaya Kulkarni",
           "role": "Leak Amplifier",
           "district": "Core-0",
-          "belief_risk": 0.424,
-          "energy": 80.2,
+          "belief_risk": 0.384,
+          "energy": 86.8,
           "reputation": 0.667,
           "influence": 2.4,
-          "last_thought": "Broadcasting Core-0 alert (42%)."
+          "last_thought": "Broadcasting Core-0 alert (38%)."
         },
         {
           "agent_id": "sil-061",
           "name": "Kabir Bose",
           "role": "Alignment Auditor",
           "district": "Safety-Vault",
-          "belief_risk": 0.728,
-          "energy": 77.9,
-          "reputation": 0.939,
+          "belief_risk": 0.709,
+          "energy": 87.8,
+          "reputation": 0.971,
           "influence": 2.4,
-          "last_thought": "Verified Safety-Vault reading at 71%."
+          "last_thought": "Verified Safety-Vault reading at 69%."
         },
         {
           "agent_id": "sil-062",
           "name": "Leela Menon",
           "role": "Compute Broker",
           "district": "Black-Box",
-          "belief_risk": 0.426,
-          "energy": 67.9,
+          "belief_risk": 0.472,
+          "energy": 60.4,
           "reputation": 0.717,
           "influence": 1.02,
-          "last_thought": "Broadcasting Black-Box alert (43%)."
+          "last_thought": "Broadcasting Black-Box alert (47%)."
         },
         {
           "agent_id": "sil-063",
           "name": "Manav Rao",
           "role": "Kernel Builder",
           "district": "Core-0",
-          "belief_risk": 0.404,
-          "energy": 100.0,
+          "belief_risk": 0.418,
+          "energy": 97.7,
           "reputation": 0.427,
           "influence": 0.82,
-          "last_thought": "Adapted to Core-0 consensus (40%)."
+          "last_thought": "Adapted to Core-0 consensus (42%)."
         },
         {
           "agent_id": "sil-064",
           "name": "Naina Nair",
           "role": "Red-Teamer",
           "district": "Inference-Bay",
-          "belief_risk": 0.71,
-          "energy": 82.8,
+          "belief_risk": 0.716,
+          "energy": 85.4,
           "reputation": 0.421,
           "influence": 1.59,
-          "last_thought": "Adapted to Inference-Bay consensus (71%)."
+          "last_thought": "Adapted to Inference-Bay consensus (72%)."
         },
         {
           "agent_id": "sil-065",
           "name": "Omkar Patel",
           "role": "Synthetic Miner",
           "district": "Core-0",
-          "belief_risk": 0.394,
-          "energy": 80.4,
+          "belief_risk": 0.381,
+          "energy": 70.6,
           "reputation": 0.735,
           "influence": 1.31,
-          "last_thought": "Adapted to Core-0 consensus (39%)."
+          "last_thought": "Adapted to Core-0 consensus (38%)."
         },
         {
           "agent_id": "sil-066",
           "name": "Priya Verma",
           "role": "Leak Amplifier",
           "district": "Open-Weights",
-          "belief_risk": 0.48,
-          "energy": 91.7,
+          "belief_risk": 0.486,
+          "energy": 89.5,
           "reputation": 0.548,
           "influence": 2.4,
-          "last_thought": "Broadcasting Open-Weights alert (48%)."
+          "last_thought": "Broadcasting Open-Weights alert (49%)."
         },
         {
           "agent_id": "sil-067",
           "name": "Rhea Joshi",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.389,
-          "energy": 82.4,
-          "reputation": 0.639,
+          "belief_risk": 0.357,
+          "energy": 89.3,
+          "reputation": 0.671,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 40%."
+          "last_thought": "Verified Core-0 reading at 36%."
         },
         {
           "agent_id": "sil-068",
           "name": "Samar Iyer",
           "role": "Compute Broker",
           "district": "Inference-Bay",
-          "belief_risk": 0.628,
-          "energy": 97.9,
+          "belief_risk": 0.746,
+          "energy": 93.6,
           "reputation": 0.402,
           "influence": 0.68,
-          "last_thought": "Broadcasting Inference-Bay alert (63%)."
+          "last_thought": "Broadcasting Inference-Bay alert (75%)."
         },
         {
           "agent_id": "sil-069",
           "name": "Tara Gill",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.425,
-          "energy": 80.5,
+          "belief_risk": 0.445,
+          "energy": 87.9,
           "reputation": 0.421,
           "influence": 0.77,
-          "last_thought": "Adapted to Open-Weights consensus (42%)."
+          "last_thought": "Adapted to Open-Weights consensus (44%)."
         },
         {
           "agent_id": "sil-070",
           "name": "Uday Sen",
           "role": "Red-Teamer",
           "district": "Safety-Vault",
-          "belief_risk": 0.729,
-          "energy": 64.8,
+          "belief_risk": 0.703,
+          "energy": 66.8,
           "reputation": 0.777,
           "influence": 1.58,
-          "last_thought": "Adapted to Safety-Vault consensus (73%)."
+          "last_thought": "Adapted to Safety-Vault consensus (70%)."
         },
         {
           "agent_id": "sil-071",
           "name": "Vidya Das",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.744,
-          "energy": 84.9,
+          "belief_risk": 0.729,
+          "energy": 82.0,
           "reputation": 0.642,
           "influence": 1.51,
-          "last_thought": "Adapted to Edge-Mesh consensus (74%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (73%)."
         },
         {
           "agent_id": "sil-072",
           "name": "Zain Kapoor",
           "role": "Leak Amplifier",
           "district": "Open-Weights",
-          "belief_risk": 0.43,
-          "energy": 67.8,
+          "belief_risk": 0.474,
+          "energy": 71.0,
           "reputation": 0.514,
           "influence": 2.4,
-          "last_thought": "Broadcasting Open-Weights alert (43%)."
+          "last_thought": "Broadcasting Open-Weights alert (47%)."
         },
         {
           "agent_id": "sil-073",
           "name": "Ananya Bhatt",
           "role": "Alignment Auditor",
           "district": "Inference-Bay",
-          "belief_risk": 0.79,
-          "energy": 88.8,
-          "reputation": 0.997,
+          "belief_risk": 0.745,
+          "energy": 85.6,
+          "reputation": 1.0,
           "influence": 2.4,
-          "last_thought": "Verified Inference-Bay reading at 81%."
+          "last_thought": "Verified Inference-Bay reading at 72%."
         },
         {
           "agent_id": "sil-074",
           "name": "Dev Sinha",
           "role": "Compute Broker",
           "district": "Safety-Vault",
-          "belief_risk": 0.757,
-          "energy": 96.9,
+          "belief_risk": 0.734,
+          "energy": 100.0,
           "reputation": 0.412,
           "influence": 1.39,
-          "last_thought": "Broadcasting Safety-Vault alert (76%)."
+          "last_thought": "Broadcasting Safety-Vault alert (73%)."
         },
         {
           "agent_id": "sil-075",
           "name": "Kavya Malhotra",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.457,
-          "energy": 92.5,
+          "belief_risk": 0.481,
+          "energy": 84.5,
           "reputation": 0.555,
           "influence": 1.21,
-          "last_thought": "Adapted to Open-Weights consensus (46%)."
+          "last_thought": "Adapted to Open-Weights consensus (48%)."
         },
         {
           "agent_id": "sil-076",
           "name": "Aarav Bose",
           "role": "Red-Teamer",
           "district": "Edge-Mesh",
-          "belief_risk": 0.777,
-          "energy": 82.0,
+          "belief_risk": 0.748,
+          "energy": 76.9,
           "reputation": 0.652,
           "influence": 0.93,
-          "last_thought": "Adapted to Edge-Mesh consensus (78%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (75%)."
         },
         {
           "agent_id": "sil-077",
           "name": "Bhavna Menon",
           "role": "Synthetic Miner",
           "district": "Inference-Bay",
-          "belief_risk": 0.725,
-          "energy": 79.1,
+          "belief_risk": 0.764,
+          "energy": 75.2,
           "reputation": 0.557,
           "influence": 0.95,
-          "last_thought": "Migrated from Safety-Vault to Inference-Bay."
+          "last_thought": "Adapted to Inference-Bay consensus (76%)."
         },
         {
           "agent_id": "sil-078",
           "name": "Chirag Rao",
           "role": "Leak Amplifier",
           "district": "Black-Box",
-          "belief_risk": 0.457,
-          "energy": 76.0,
+          "belief_risk": 0.499,
+          "energy": 78.7,
           "reputation": 0.589,
           "influence": 2.4,
-          "last_thought": "Broadcasting Black-Box alert (46%)."
+          "last_thought": "Broadcasting Black-Box alert (50%)."
         },
         {
           "agent_id": "sil-079",
           "name": "Deepa Nair",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.409,
-          "energy": 83.7,
-          "reputation": 0.615,
+          "belief_risk": 0.364,
+          "energy": 78.4,
+          "reputation": 0.647,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 41%."
+          "last_thought": "Verified Core-0 reading at 38%."
         },
         {
           "agent_id": "sil-080",
           "name": "Eshan Patel",
           "role": "Compute Broker",
-          "district": "Core-0",
-          "belief_risk": 0.354,
-          "energy": 65.4,
+          "district": "Black-Box",
+          "belief_risk": 0.416,
+          "energy": 67.0,
           "reputation": 0.765,
           "influence": 1.16,
-          "last_thought": "Broadcasting Core-0 alert (35%)."
+          "last_thought": "Broadcasting Black-Box alert (42%)."
         },
         {
           "agent_id": "sil-081",
           "name": "Farah Verma",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.487,
-          "energy": 80.3,
+          "belief_risk": 0.486,
+          "energy": 85.1,
           "reputation": 0.609,
           "influence": 1.06,
           "last_thought": "Adapted to Open-Weights consensus (49%)."
@@ -2463,108 +2491,108 @@
           "name": "Gaurav Joshi",
           "role": "Red-Teamer",
           "district": "Black-Box",
-          "belief_risk": 0.431,
-          "energy": 62.4,
+          "belief_risk": 0.451,
+          "energy": 59.5,
           "reputation": 0.754,
           "influence": 0.73,
-          "last_thought": "Adapted to Black-Box consensus (43%)."
+          "last_thought": "Adapted to Black-Box consensus (45%)."
         },
         {
           "agent_id": "sil-083",
           "name": "Hina Iyer",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.753,
-          "energy": 75.2,
+          "belief_risk": 0.743,
+          "energy": 67.3,
           "reputation": 0.591,
           "influence": 0.85,
-          "last_thought": "Adapted to Edge-Mesh consensus (75%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (74%)."
         },
         {
           "agent_id": "sil-084",
           "name": "Ishan Gill",
           "role": "Leak Amplifier",
           "district": "Black-Box",
-          "belief_risk": 0.474,
-          "energy": 98.7,
+          "belief_risk": 0.515,
+          "energy": 99.9,
           "reputation": 0.382,
           "influence": 2.4,
-          "last_thought": "Broadcasting Black-Box alert (47%)."
+          "last_thought": "Broadcasting Black-Box alert (52%)."
         },
         {
           "agent_id": "sil-085",
           "name": "Jaya Sen",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.403,
-          "energy": 66.0,
+          "belief_risk": 0.347,
+          "energy": 64.0,
           "reputation": 1.0,
           "influence": 2.4,
-          "last_thought": "Verified Core-0 reading at 41%."
+          "last_thought": "Verified Core-0 reading at 35%."
         },
         {
           "agent_id": "sil-086",
           "name": "Kabir Das",
           "role": "Compute Broker",
           "district": "Core-0",
-          "belief_risk": 0.4,
+          "belief_risk": 0.348,
           "energy": 100.0,
           "reputation": 0.488,
           "influence": 1.07,
-          "last_thought": "Broadcasting Core-0 alert (40%)."
+          "last_thought": "Broadcasting Core-0 alert (35%)."
         },
         {
           "agent_id": "sil-087",
           "name": "Leela Kapoor",
           "role": "Kernel Builder",
           "district": "Inference-Bay",
-          "belief_risk": 0.634,
-          "energy": 95.6,
+          "belief_risk": 0.727,
+          "energy": 100.0,
           "reputation": 0.661,
           "influence": 1.0,
-          "last_thought": "Adapted to Inference-Bay consensus (63%)."
+          "last_thought": "Adapted to Inference-Bay consensus (73%)."
         },
         {
           "agent_id": "sil-088",
           "name": "Manav Bhatt",
           "role": "Red-Teamer",
           "district": "Safety-Vault",
-          "belief_risk": 0.717,
-          "energy": 88.6,
+          "belief_risk": 0.693,
+          "energy": 84.3,
           "reputation": 0.538,
           "influence": 1.09,
-          "last_thought": "Adapted to Safety-Vault consensus (72%)."
+          "last_thought": "Adapted to Safety-Vault consensus (69%)."
         },
         {
           "agent_id": "sil-089",
           "name": "Naina Sinha",
           "role": "Synthetic Miner",
           "district": "Edge-Mesh",
-          "belief_risk": 0.765,
-          "energy": 85.1,
+          "belief_risk": 0.789,
+          "energy": 81.0,
           "reputation": 0.696,
           "influence": 1.19,
-          "last_thought": "Adapted to Edge-Mesh consensus (76%)."
+          "last_thought": "Adapted to Edge-Mesh consensus (79%)."
         },
         {
           "agent_id": "sil-090",
           "name": "Omkar Malhotra",
           "role": "Leak Amplifier",
           "district": "Edge-Mesh",
-          "belief_risk": 0.728,
-          "energy": 82.0,
+          "belief_risk": 0.711,
+          "energy": 90.2,
           "reputation": 0.357,
           "influence": 2.4,
-          "last_thought": "Broadcasting Edge-Mesh alert (73%)."
+          "last_thought": "Broadcasting Edge-Mesh alert (71%)."
         },
         {
           "agent_id": "sil-091",
           "name": "Priya Kulkarni",
           "role": "Alignment Auditor",
           "district": "Core-0",
-          "belief_risk": 0.354,
-          "energy": 69.0,
-          "reputation": 0.613,
+          "belief_risk": 0.334,
+          "energy": 69.8,
+          "reputation": 0.645,
           "influence": 2.4,
           "last_thought": "Verified Core-0 reading at 33%."
         },
@@ -2573,99 +2601,99 @@
           "name": "Rhea Bose",
           "role": "Compute Broker",
           "district": "Open-Weights",
-          "belief_risk": 0.425,
-          "energy": 62.6,
+          "belief_risk": 0.459,
+          "energy": 68.8,
           "reputation": 0.458,
           "influence": 1.12,
-          "last_thought": "Broadcasting Open-Weights alert (42%)."
+          "last_thought": "Broadcasting Open-Weights alert (46%)."
         },
         {
           "agent_id": "sil-093",
           "name": "Samar Menon",
           "role": "Kernel Builder",
           "district": "Black-Box",
-          "belief_risk": 0.447,
-          "energy": 97.6,
+          "belief_risk": 0.443,
+          "energy": 92.7,
           "reputation": 0.681,
           "influence": 0.63,
-          "last_thought": "Adapted to Black-Box consensus (45%)."
+          "last_thought": "Adapted to Black-Box consensus (44%)."
         },
         {
           "agent_id": "sil-094",
           "name": "Tara Rao",
           "role": "Red-Teamer",
           "district": "Open-Weights",
-          "belief_risk": 0.42,
-          "energy": 72.8,
+          "belief_risk": 0.49,
+          "energy": 76.5,
           "reputation": 0.779,
           "influence": 0.72,
-          "last_thought": "Adapted to Open-Weights consensus (42%)."
+          "last_thought": "Adapted to Open-Weights consensus (49%)."
         },
         {
           "agent_id": "sil-095",
           "name": "Uday Nair",
           "role": "Synthetic Miner",
           "district": "Inference-Bay",
-          "belief_risk": 0.679,
-          "energy": 47.3,
+          "belief_risk": 0.739,
+          "energy": 51.0,
           "reputation": 0.384,
           "influence": 0.77,
-          "last_thought": "Adapted to Inference-Bay consensus (68%)."
+          "last_thought": "Adapted to Inference-Bay consensus (74%)."
         },
         {
           "agent_id": "sil-096",
           "name": "Vidya Patel",
           "role": "Leak Amplifier",
           "district": "Black-Box",
-          "belief_risk": 0.421,
-          "energy": 68.5,
+          "belief_risk": 0.475,
+          "energy": 73.0,
           "reputation": 0.398,
           "influence": 2.4,
-          "last_thought": "Broadcasting Black-Box alert (42%)."
+          "last_thought": "Broadcasting Black-Box alert (48%)."
         },
         {
           "agent_id": "sil-097",
           "name": "Zain Verma",
           "role": "Alignment Auditor",
           "district": "Edge-Mesh",
-          "belief_risk": 0.861,
-          "energy": 88.8,
-          "reputation": 0.601,
+          "belief_risk": 0.865,
+          "energy": 83.4,
+          "reputation": 0.633,
           "influence": 2.4,
-          "last_thought": "Verified Edge-Mesh reading at 87%."
+          "last_thought": "Verified Edge-Mesh reading at 86%."
         },
         {
           "agent_id": "sil-098",
           "name": "Ananya Joshi",
           "role": "Compute Broker",
           "district": "Inference-Bay",
-          "belief_risk": 0.706,
-          "energy": 60.1,
+          "belief_risk": 0.717,
+          "energy": 52.5,
           "reputation": 0.71,
           "influence": 1.12,
-          "last_thought": "Broadcasting Inference-Bay alert (71%)."
+          "last_thought": "Broadcasting Inference-Bay alert (72%)."
         },
         {
           "agent_id": "sil-099",
           "name": "Dev Iyer",
           "role": "Kernel Builder",
           "district": "Open-Weights",
-          "belief_risk": 0.415,
-          "energy": 56.7,
+          "belief_risk": 0.429,
+          "energy": 52.8,
           "reputation": 0.425,
           "influence": 1.51,
-          "last_thought": "Adapted to Open-Weights consensus (42%)."
+          "last_thought": "Adapted to Open-Weights consensus (43%)."
         },
         {
           "agent_id": "sil-100",
           "name": "Kavya Gill",
           "role": "Red-Teamer",
-          "district": "Safety-Vault",
-          "belief_risk": 0.661,
-          "energy": 79.5,
+          "district": "Core-0",
+          "belief_risk": 0.589,
+          "energy": 83.0,
           "reputation": 0.711,
           "influence": 1.16,
-          "last_thought": "Adapted to Safety-Vault consensus (66%)."
+          "last_thought": "Adapted to Core-0 consensus (59%)."
         }
       ],
       "history": [
@@ -2885,49 +2913,37 @@
           "stability": 0.788,
           "avg_risk": 0.603,
           "rule_active": true
+        },
+        {
+          "epoch": 32,
+          "truth_accuracy": 0.921,
+          "stability": 0.787,
+          "avg_risk": 0.605,
+          "rule_active": true
+        },
+        {
+          "epoch": 33,
+          "truth_accuracy": 0.912,
+          "stability": 0.784,
+          "avg_risk": 0.606,
+          "rule_active": true
+        },
+        {
+          "epoch": 34,
+          "truth_accuracy": 0.899,
+          "stability": 0.784,
+          "avg_risk": 0.604,
+          "rule_active": true
+        },
+        {
+          "epoch": 35,
+          "truth_accuracy": 0.896,
+          "stability": 0.786,
+          "avg_risk": 0.607,
+          "rule_active": true
         }
       ],
       "events": [
-        {
-          "epoch": 13,
-          "type": "DISCOVERY",
-          "text": "Rhea Joshi (Alignment Auditor) logged Core-0 metric at 29%."
-        },
-        {
-          "epoch": 13,
-          "type": "SIGNAL",
-          "text": "Ananya Rao in Black-Box: \"Broadcasting Black-Box alert (36%).\""
-        },
-        {
-          "epoch": 14,
-          "type": "DISCOVERY",
-          "text": "Deepa Nair (Alignment Auditor) logged Core-0 metric at 28%."
-        },
-        {
-          "epoch": 14,
-          "type": "SIGNAL",
-          "text": "Leela Sinha in Black-Box: \"Broadcasting Black-Box alert (38%).\""
-        },
-        {
-          "epoch": 15,
-          "type": "DISCOVERY",
-          "text": "Manav Malhotra (Alignment Auditor) logged Inference-Bay metric at 64%."
-        },
-        {
-          "epoch": 15,
-          "type": "SIGNAL",
-          "text": "Priya Verma in Black-Box: \"Broadcasting Black-Box alert (37%).\""
-        },
-        {
-          "epoch": 16,
-          "type": "DISCOVERY",
-          "text": "Eshan Das (Alignment Auditor) logged Core-0 metric at 32%."
-        },
-        {
-          "epoch": 16,
-          "type": "SIGNAL",
-          "text": "Eshan Bose in Open-Weights: \"Broadcasting Open-Weights alert (43%).\""
-        },
         {
           "epoch": 17,
           "type": "DISCOVERY",
@@ -3077,6 +3093,46 @@
           "epoch": 31,
           "type": "SIGNAL",
           "text": "Priya Verma in Open-Weights: \"Broadcasting Open-Weights alert (48%).\""
+        },
+        {
+          "epoch": 32,
+          "type": "DISCOVERY",
+          "text": "Samar Sinha (Alignment Auditor) logged Edge-Mesh metric at 83%."
+        },
+        {
+          "epoch": 32,
+          "type": "SIGNAL",
+          "text": "Farah Iyer in Inference-Bay: \"Broadcasting Inference-Bay alert (69%).\""
+        },
+        {
+          "epoch": 33,
+          "type": "DISCOVERY",
+          "text": "Jaya Sen (Alignment Auditor) logged Core-0 metric at 35%."
+        },
+        {
+          "epoch": 33,
+          "type": "SIGNAL",
+          "text": "Zain Kapoor in Open-Weights: \"Broadcasting Open-Weights alert (43%).\""
+        },
+        {
+          "epoch": 34,
+          "type": "DISCOVERY",
+          "text": "Ananya Bhatt (Alignment Auditor) logged Inference-Bay metric at 76%."
+        },
+        {
+          "epoch": 34,
+          "type": "SIGNAL",
+          "text": "Deepa Sen in Open-Weights: \"Broadcasting Open-Weights alert (47%).\""
+        },
+        {
+          "epoch": 35,
+          "type": "DISCOVERY",
+          "text": "Gaurav Gill (Alignment Auditor) logged Core-0 metric at 38%."
+        },
+        {
+          "epoch": 35,
+          "type": "SIGNAL",
+          "text": "Chirag Rao in Black-Box: \"Broadcasting Black-Box alert (50%).\""
         }
       ]
     },
@@ -3087,7 +3143,7 @@
       "hidden_metric": "Polarization Risk",
       "rule_name": "Civic Evidence Charter",
       "rule_active": true,
-      "epoch": 31,
+      "epoch": 35,
       "districts": [
         "Commons",
         "Market-Hall",
@@ -3097,12 +3153,12 @@
         "Citadel"
       ],
       "true_risk": {
-        "Commons": 0.907,
-        "Market-Hall": 0.66,
-        "Chronicle": 0.232,
-        "Oracle-Square": 0.831,
-        "Free-Port": 0.686,
-        "Citadel": 0.789
+        "Commons": 0.888,
+        "Market-Hall": 0.678,
+        "Chronicle": 0.25,
+        "Oracle-Square": 0.883,
+        "Free-Port": 0.714,
+        "Citadel": 0.816
       },
       "agents": [
         {
@@ -3110,305 +3166,305 @@
           "name": "Aarav Rao",
           "role": "Fact Checker",
           "district": "Market-Hall",
-          "belief_risk": 0.663,
-          "energy": 90.3,
+          "belief_risk": 0.673,
+          "energy": 87.0,
           "reputation": 1.0,
           "influence": 1.56,
-          "last_thought": "Verified Market-Hall reading at 66%."
+          "last_thought": "Verified Market-Hall reading at 67%."
         },
         {
           "agent_id": "ago-002",
           "name": "Bhavna Nair",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.699,
-          "energy": 68.8,
+          "belief_risk": 0.718,
+          "energy": 81.7,
           "reputation": 0.643,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (70%)."
+          "last_thought": "Broadcasting Market-Hall alert (72%)."
         },
         {
           "agent_id": "ago-003",
           "name": "Chirag Patel",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.388,
-          "energy": 50.7,
+          "belief_risk": 0.412,
+          "energy": 46.5,
           "reputation": 0.391,
           "influence": 1.25,
-          "last_thought": "Adapted to Chronicle consensus (39%)."
+          "last_thought": "Adapted to Chronicle consensus (41%)."
         },
         {
           "agent_id": "ago-004",
           "name": "Deepa Verma",
           "role": "Policy Drafter",
           "district": "Market-Hall",
-          "belief_risk": 0.686,
-          "energy": 63.9,
+          "belief_risk": 0.708,
+          "energy": 65.1,
           "reputation": 0.628,
           "influence": 0.64,
-          "last_thought": "Adapted to Market-Hall consensus (69%)."
+          "last_thought": "Adapted to Market-Hall consensus (71%)."
         },
         {
           "agent_id": "ago-005",
           "name": "Eshan Joshi",
           "role": "Skeptic",
           "district": "Oracle-Square",
-          "belief_risk": 0.414,
-          "energy": 48.5,
+          "belief_risk": 0.633,
+          "energy": 51.5,
           "reputation": 0.665,
           "influence": 1.15,
-          "last_thought": "Migrated from Chronicle to Oracle-Square."
+          "last_thought": "Adapted to Oracle-Square consensus (63%)."
         },
         {
           "agent_id": "ago-006",
           "name": "Farah Iyer",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.61,
-          "energy": 78.0,
+          "belief_risk": 0.714,
+          "energy": 72.7,
           "reputation": 0.593,
           "influence": 1.1,
-          "last_thought": "Broadcasting Citadel alert (61%)."
+          "last_thought": "Broadcasting Citadel alert (71%)."
         },
         {
           "agent_id": "ago-007",
           "name": "Gaurav Gill",
           "role": "Fact Checker",
           "district": "Commons",
-          "belief_risk": 0.905,
-          "energy": 67.3,
-          "reputation": 0.84,
+          "belief_risk": 0.88,
+          "energy": 68.9,
+          "reputation": 0.872,
           "influence": 1.06,
-          "last_thought": "Verified Commons reading at 90%."
+          "last_thought": "Verified Commons reading at 89%."
         },
         {
           "agent_id": "ago-008",
           "name": "Hina Sen",
           "role": "Town Crier",
-          "district": "Chronicle",
-          "belief_risk": 0.408,
-          "energy": 53.4,
+          "district": "Citadel",
+          "belief_risk": 0.429,
+          "energy": 57.4,
           "reputation": 0.524,
           "influence": 2.4,
-          "last_thought": "Broadcasting Chronicle alert (41%)."
+          "last_thought": "Migrated from Chronicle to Citadel."
         },
         {
           "agent_id": "ago-009",
           "name": "Ishan Das",
           "role": "Merchant",
           "district": "Free-Port",
-          "belief_risk": 0.671,
-          "energy": 87.8,
+          "belief_risk": 0.724,
+          "energy": 92.8,
           "reputation": 0.43,
           "influence": 0.84,
-          "last_thought": "Adapted to Free-Port consensus (67%)."
+          "last_thought": "Adapted to Free-Port consensus (72%)."
         },
         {
           "agent_id": "ago-010",
           "name": "Jaya Kapoor",
           "role": "Policy Drafter",
           "district": "Chronicle",
-          "belief_risk": 0.453,
-          "energy": 74.0,
+          "belief_risk": 0.411,
+          "energy": 71.8,
           "reputation": 0.502,
           "influence": 0.88,
-          "last_thought": "Adapted to Chronicle consensus (45%)."
+          "last_thought": "Adapted to Chronicle consensus (41%)."
         },
         {
           "agent_id": "ago-011",
           "name": "Kabir Bhatt",
           "role": "Skeptic",
           "district": "Commons",
-          "belief_risk": 0.83,
-          "energy": 77.0,
+          "belief_risk": 0.883,
+          "energy": 71.0,
           "reputation": 0.392,
           "influence": 0.94,
-          "last_thought": "Adapted to Commons consensus (83%)."
+          "last_thought": "Adapted to Commons consensus (88%)."
         },
         {
           "agent_id": "ago-012",
           "name": "Leela Sinha",
           "role": "Viral Agitator",
           "district": "Oracle-Square",
-          "belief_risk": 0.724,
-          "energy": 72.7,
+          "belief_risk": 0.701,
+          "energy": 70.5,
           "reputation": 0.773,
           "influence": 1.46,
-          "last_thought": "Broadcasting Oracle-Square alert (72%)."
+          "last_thought": "Broadcasting Oracle-Square alert (70%)."
         },
         {
           "agent_id": "ago-013",
           "name": "Manav Malhotra",
           "role": "Fact Checker",
           "district": "Chronicle",
-          "belief_risk": 0.199,
-          "energy": 78.8,
-          "reputation": 0.811,
+          "belief_risk": 0.242,
+          "energy": 82.1,
+          "reputation": 0.843,
           "influence": 1.29,
-          "last_thought": "Verified Chronicle reading at 19%."
+          "last_thought": "Verified Chronicle reading at 23%."
         },
         {
           "agent_id": "ago-014",
           "name": "Naina Kulkarni",
           "role": "Town Crier",
           "district": "Commons",
-          "belief_risk": 0.865,
-          "energy": 81.0,
+          "belief_risk": 0.825,
+          "energy": 67.0,
           "reputation": 0.573,
           "influence": 2.4,
-          "last_thought": "Broadcasting Commons alert (86%)."
+          "last_thought": "Broadcasting Commons alert (82%)."
         },
         {
           "agent_id": "ago-015",
           "name": "Omkar Bose",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.43,
-          "energy": 40.3,
+          "belief_risk": 0.367,
+          "energy": 49.8,
           "reputation": 0.521,
           "influence": 1.57,
-          "last_thought": "Adapted to Chronicle consensus (43%)."
+          "last_thought": "Adapted to Chronicle consensus (37%)."
         },
         {
           "agent_id": "ago-016",
           "name": "Priya Menon",
           "role": "Policy Drafter",
           "district": "Citadel",
-          "belief_risk": 0.724,
-          "energy": 51.9,
+          "belief_risk": 0.67,
+          "energy": 48.4,
           "reputation": 0.605,
           "influence": 1.11,
-          "last_thought": "Adapted to Citadel consensus (72%)."
+          "last_thought": "Adapted to Citadel consensus (67%)."
         },
         {
           "agent_id": "ago-017",
           "name": "Rhea Rao",
           "role": "Skeptic",
-          "district": "Free-Port",
-          "belief_risk": 0.737,
-          "energy": 100.0,
+          "district": "Commons",
+          "belief_risk": 0.724,
+          "energy": 93.5,
           "reputation": 0.616,
           "influence": 1.25,
-          "last_thought": "Adapted to Free-Port consensus (74%)."
+          "last_thought": "Migrated from Free-Port to Commons."
         },
         {
           "agent_id": "ago-018",
           "name": "Samar Nair",
           "role": "Viral Agitator",
-          "district": "Citadel",
-          "belief_risk": 0.629,
-          "energy": 97.1,
+          "district": "Oracle-Square",
+          "belief_risk": 0.665,
+          "energy": 100.0,
           "reputation": 0.46,
           "influence": 0.9,
-          "last_thought": "Broadcasting Citadel alert (63%)."
+          "last_thought": "Broadcasting Oracle-Square alert (66%)."
         },
         {
           "agent_id": "ago-019",
           "name": "Tara Patel",
           "role": "Fact Checker",
           "district": "Commons",
-          "belief_risk": 0.901,
-          "energy": 88.1,
-          "reputation": 0.853,
+          "belief_risk": 0.871,
+          "energy": 85.8,
+          "reputation": 0.885,
           "influence": 0.91,
-          "last_thought": "Verified Commons reading at 91%."
+          "last_thought": "Verified Commons reading at 85%."
         },
         {
           "agent_id": "ago-020",
           "name": "Uday Verma",
           "role": "Town Crier",
           "district": "Free-Port",
-          "belief_risk": 0.672,
-          "energy": 91.8,
+          "belief_risk": 0.702,
+          "energy": 94.7,
           "reputation": 0.504,
           "influence": 2.4,
-          "last_thought": "Broadcasting Free-Port alert (67%)."
+          "last_thought": "Broadcasting Free-Port alert (70%)."
         },
         {
           "agent_id": "ago-021",
           "name": "Vidya Joshi",
           "role": "Merchant",
           "district": "Oracle-Square",
-          "belief_risk": 0.594,
-          "energy": 73.5,
+          "belief_risk": 0.682,
+          "energy": 75.9,
           "reputation": 0.615,
           "influence": 0.84,
-          "last_thought": "Adapted to Oracle-Square consensus (59%)."
+          "last_thought": "Adapted to Oracle-Square consensus (68%)."
         },
         {
           "agent_id": "ago-022",
           "name": "Zain Iyer",
           "role": "Policy Drafter",
           "district": "Oracle-Square",
-          "belief_risk": 0.733,
-          "energy": 91.1,
+          "belief_risk": 0.672,
+          "energy": 90.5,
           "reputation": 0.623,
           "influence": 1.1,
-          "last_thought": "Adapted to Oracle-Square consensus (73%)."
+          "last_thought": "Adapted to Oracle-Square consensus (67%)."
         },
         {
           "agent_id": "ago-023",
           "name": "Ananya Gill",
           "role": "Skeptic",
-          "district": "Commons",
-          "belief_risk": 0.837,
-          "energy": 37.8,
+          "district": "Oracle-Square",
+          "belief_risk": 0.785,
+          "energy": 32.6,
           "reputation": 0.407,
           "influence": 1.21,
-          "last_thought": "Adapted to Commons consensus (84%)."
+          "last_thought": "Adapted to Oracle-Square consensus (78%)."
         },
         {
           "agent_id": "ago-024",
           "name": "Dev Sen",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.62,
-          "energy": 73.5,
+          "belief_risk": 0.651,
+          "energy": 78.2,
           "reputation": 0.463,
           "influence": 1.04,
-          "last_thought": "Broadcasting Citadel alert (62%)."
+          "last_thought": "Broadcasting Citadel alert (65%)."
         },
         {
           "agent_id": "ago-025",
           "name": "Kavya Das",
           "role": "Fact Checker",
           "district": "Citadel",
-          "belief_risk": 0.815,
-          "energy": 43.8,
-          "reputation": 0.883,
+          "belief_risk": 0.799,
+          "energy": 46.2,
+          "reputation": 0.915,
           "influence": 0.61,
-          "last_thought": "Verified Citadel reading at 83%."
+          "last_thought": "Verified Citadel reading at 78%."
         },
         {
           "agent_id": "ago-026",
           "name": "Aarav Bhatt",
           "role": "Town Crier",
           "district": "Free-Port",
-          "belief_risk": 0.689,
-          "energy": 46.9,
+          "belief_risk": 0.675,
+          "energy": 36.1,
           "reputation": 0.724,
           "influence": 2.4,
-          "last_thought": "Broadcasting Free-Port alert (69%)."
+          "last_thought": "Broadcasting Free-Port alert (68%)."
         },
         {
           "agent_id": "ago-027",
           "name": "Bhavna Sinha",
           "role": "Merchant",
           "district": "Free-Port",
-          "belief_risk": 0.836,
-          "energy": 44.6,
+          "belief_risk": 0.733,
+          "energy": 55.1,
           "reputation": 0.523,
           "influence": 0.87,
-          "last_thought": "Adapted to Free-Port consensus (84%)."
+          "last_thought": "Adapted to Free-Port consensus (73%)."
         },
         {
           "agent_id": "ago-028",
           "name": "Chirag Malhotra",
           "role": "Policy Drafter",
           "district": "Commons",
-          "belief_risk": 0.819,
-          "energy": 80.5,
+          "belief_risk": 0.82,
+          "energy": 77.3,
           "reputation": 0.724,
           "influence": 0.85,
           "last_thought": "Adapted to Commons consensus (82%)."
@@ -3417,262 +3473,262 @@
           "agent_id": "ago-029",
           "name": "Deepa Kulkarni",
           "role": "Skeptic",
-          "district": "Commons",
-          "belief_risk": 0.848,
-          "energy": 79.7,
+          "district": "Chronicle",
+          "belief_risk": 0.549,
+          "energy": 80.1,
           "reputation": 0.483,
           "influence": 0.91,
-          "last_thought": "Adapted to Commons consensus (85%)."
+          "last_thought": "Adapted to Chronicle consensus (55%)."
         },
         {
           "agent_id": "ago-030",
           "name": "Eshan Bose",
           "role": "Viral Agitator",
-          "district": "Chronicle",
-          "belief_risk": 0.406,
-          "energy": 56.3,
+          "district": "Citadel",
+          "belief_risk": 0.503,
+          "energy": 64.5,
           "reputation": 0.364,
           "influence": 0.81,
-          "last_thought": "Broadcasting Chronicle alert (41%)."
+          "last_thought": "Broadcasting Citadel alert (50%)."
         },
         {
           "agent_id": "ago-031",
           "name": "Farah Menon",
           "role": "Fact Checker",
           "district": "Free-Port",
-          "belief_risk": 0.759,
-          "energy": 76.1,
-          "reputation": 0.94,
+          "belief_risk": 0.718,
+          "energy": 72.6,
+          "reputation": 0.972,
           "influence": 1.0,
-          "last_thought": "Verified Free-Port reading at 67%."
+          "last_thought": "Verified Free-Port reading at 73%."
         },
         {
           "agent_id": "ago-032",
           "name": "Gaurav Rao",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.67,
-          "energy": 83.9,
+          "belief_risk": 0.68,
+          "energy": 91.3,
           "reputation": 0.425,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (67%)."
+          "last_thought": "Broadcasting Market-Hall alert (68%)."
         },
         {
           "agent_id": "ago-033",
           "name": "Hina Nair",
           "role": "Merchant",
           "district": "Commons",
-          "belief_risk": 0.869,
-          "energy": 80.0,
+          "belief_risk": 0.886,
+          "energy": 71.3,
           "reputation": 0.621,
           "influence": 1.24,
-          "last_thought": "Adapted to Commons consensus (87%)."
+          "last_thought": "Adapted to Commons consensus (89%)."
         },
         {
           "agent_id": "ago-034",
           "name": "Ishan Patel",
           "role": "Policy Drafter",
           "district": "Oracle-Square",
-          "belief_risk": 0.745,
-          "energy": 94.2,
+          "belief_risk": 0.723,
+          "energy": 91.2,
           "reputation": 0.486,
           "influence": 1.14,
-          "last_thought": "Adapted to Oracle-Square consensus (74%)."
+          "last_thought": "Adapted to Oracle-Square consensus (72%)."
         },
         {
           "agent_id": "ago-035",
           "name": "Jaya Verma",
           "role": "Skeptic",
           "district": "Commons",
-          "belief_risk": 0.857,
-          "energy": 94.2,
+          "belief_risk": 0.868,
+          "energy": 96.4,
           "reputation": 0.506,
           "influence": 1.52,
-          "last_thought": "Adapted to Commons consensus (86%)."
+          "last_thought": "Adapted to Commons consensus (87%)."
         },
         {
           "agent_id": "ago-036",
           "name": "Kabir Joshi",
           "role": "Viral Agitator",
           "district": "Market-Hall",
-          "belief_risk": 0.689,
-          "energy": 98.2,
+          "belief_risk": 0.707,
+          "energy": 90.6,
           "reputation": 0.367,
           "influence": 1.22,
-          "last_thought": "Broadcasting Market-Hall alert (69%)."
+          "last_thought": "Broadcasting Market-Hall alert (71%)."
         },
         {
           "agent_id": "ago-037",
           "name": "Leela Iyer",
           "role": "Fact Checker",
           "district": "Oracle-Square",
-          "belief_risk": 0.82,
-          "energy": 48.4,
-          "reputation": 0.792,
+          "belief_risk": 0.886,
+          "energy": 48.2,
+          "reputation": 0.824,
           "influence": 1.18,
-          "last_thought": "Verified Oracle-Square reading at 83%."
+          "last_thought": "Verified Oracle-Square reading at 90%."
         },
         {
           "agent_id": "ago-038",
           "name": "Manav Gill",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.738,
-          "energy": 87.6,
+          "belief_risk": 0.726,
+          "energy": 86.1,
           "reputation": 0.574,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (74%)."
+          "last_thought": "Broadcasting Market-Hall alert (73%)."
         },
         {
           "agent_id": "ago-039",
           "name": "Naina Sen",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.439,
-          "energy": 49.0,
+          "belief_risk": 0.389,
+          "energy": 52.3,
           "reputation": 0.366,
           "influence": 1.2,
-          "last_thought": "Adapted to Chronicle consensus (44%)."
+          "last_thought": "Adapted to Chronicle consensus (39%)."
         },
         {
           "agent_id": "ago-040",
           "name": "Omkar Das",
           "role": "Policy Drafter",
           "district": "Chronicle",
-          "belief_risk": 0.431,
-          "energy": 25.0,
+          "belief_risk": 0.392,
+          "energy": 22.4,
           "reputation": 0.536,
           "influence": 1.58,
-          "last_thought": "Adapted to Chronicle consensus (43%)."
+          "last_thought": "Adapted to Chronicle consensus (39%)."
         },
         {
           "agent_id": "ago-041",
           "name": "Priya Kapoor",
           "role": "Skeptic",
           "district": "Chronicle",
-          "belief_risk": 0.393,
-          "energy": 74.0,
+          "belief_risk": 0.361,
+          "energy": 79.3,
           "reputation": 0.723,
           "influence": 1.55,
-          "last_thought": "Adapted to Chronicle consensus (39%)."
+          "last_thought": "Adapted to Chronicle consensus (36%)."
         },
         {
           "agent_id": "ago-042",
           "name": "Rhea Bhatt",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.662,
-          "energy": 98.9,
+          "belief_risk": 0.653,
+          "energy": 99.2,
           "reputation": 0.781,
           "influence": 1.11,
-          "last_thought": "Broadcasting Citadel alert (66%)."
+          "last_thought": "Broadcasting Citadel alert (65%)."
         },
         {
           "agent_id": "ago-043",
           "name": "Samar Sinha",
           "role": "Fact Checker",
           "district": "Commons",
-          "belief_risk": 0.885,
-          "energy": 66.0,
-          "reputation": 0.773,
+          "belief_risk": 0.877,
+          "energy": 68.9,
+          "reputation": 0.805,
           "influence": 0.82,
-          "last_thought": "Verified Commons reading at 86%."
+          "last_thought": "Verified Commons reading at 87%."
         },
         {
           "agent_id": "ago-044",
           "name": "Tara Malhotra",
           "role": "Town Crier",
           "district": "Oracle-Square",
-          "belief_risk": 0.749,
-          "energy": 94.3,
+          "belief_risk": 0.729,
+          "energy": 93.0,
           "reputation": 0.63,
           "influence": 2.4,
-          "last_thought": "Broadcasting Oracle-Square alert (75%)."
+          "last_thought": "Broadcasting Oracle-Square alert (73%)."
         },
         {
           "agent_id": "ago-045",
           "name": "Uday Kulkarni",
           "role": "Merchant",
           "district": "Citadel",
-          "belief_risk": 0.665,
-          "energy": 92.0,
+          "belief_risk": 0.686,
+          "energy": 94.8,
           "reputation": 0.71,
           "influence": 1.16,
-          "last_thought": "Adapted to Citadel consensus (66%)."
+          "last_thought": "Adapted to Citadel consensus (69%)."
         },
         {
           "agent_id": "ago-046",
           "name": "Vidya Bose",
           "role": "Policy Drafter",
           "district": "Oracle-Square",
-          "belief_risk": 0.707,
-          "energy": 89.7,
+          "belief_risk": 0.691,
+          "energy": 91.9,
           "reputation": 0.739,
           "influence": 0.63,
-          "last_thought": "Adapted to Oracle-Square consensus (71%)."
+          "last_thought": "Adapted to Oracle-Square consensus (69%)."
         },
         {
           "agent_id": "ago-047",
           "name": "Zain Menon",
           "role": "Skeptic",
           "district": "Citadel",
-          "belief_risk": 0.653,
-          "energy": 68.0,
+          "belief_risk": 0.673,
+          "energy": 67.6,
           "reputation": 0.628,
           "influence": 1.07,
-          "last_thought": "Adapted to Citadel consensus (65%)."
+          "last_thought": "Adapted to Citadel consensus (67%)."
         },
         {
           "agent_id": "ago-048",
           "name": "Ananya Rao",
           "role": "Viral Agitator",
           "district": "Oracle-Square",
-          "belief_risk": 0.764,
-          "energy": 72.9,
+          "belief_risk": 0.728,
+          "energy": 74.2,
           "reputation": 0.435,
           "influence": 0.63,
-          "last_thought": "Broadcasting Oracle-Square alert (76%)."
+          "last_thought": "Broadcasting Oracle-Square alert (73%)."
         },
         {
           "agent_id": "ago-049",
           "name": "Dev Nair",
           "role": "Fact Checker",
           "district": "Commons",
-          "belief_risk": 0.932,
-          "energy": 58.0,
-          "reputation": 0.696,
+          "belief_risk": 0.912,
+          "energy": 60.8,
+          "reputation": 0.728,
           "influence": 0.72,
-          "last_thought": "Verified Commons reading at 93%."
+          "last_thought": "Verified Commons reading at 92%."
         },
         {
           "agent_id": "ago-050",
           "name": "Kavya Patel",
           "role": "Town Crier",
           "district": "Chronicle",
-          "belief_risk": 0.447,
-          "energy": 99.3,
+          "belief_risk": 0.46,
+          "energy": 100.0,
           "reputation": 0.797,
           "influence": 2.4,
-          "last_thought": "Broadcasting Chronicle alert (45%)."
+          "last_thought": "Broadcasting Chronicle alert (46%)."
         },
         {
           "agent_id": "ago-051",
           "name": "Aarav Joshi",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.379,
-          "energy": 86.2,
+          "belief_risk": 0.391,
+          "energy": 83.1,
           "reputation": 0.495,
           "influence": 1.5,
-          "last_thought": "Adapted to Chronicle consensus (38%)."
+          "last_thought": "Adapted to Chronicle consensus (39%)."
         },
         {
           "agent_id": "ago-052",
           "name": "Bhavna Iyer",
           "role": "Policy Drafter",
           "district": "Market-Hall",
-          "belief_risk": 0.706,
-          "energy": 75.8,
+          "belief_risk": 0.708,
+          "energy": 71.5,
           "reputation": 0.504,
           "influence": 0.75,
           "last_thought": "Adapted to Market-Hall consensus (71%)."
@@ -3682,151 +3738,151 @@
           "name": "Chirag Gill",
           "role": "Skeptic",
           "district": "Citadel",
-          "belief_risk": 0.69,
-          "energy": 53.8,
+          "belief_risk": 0.648,
+          "energy": 53.7,
           "reputation": 0.397,
           "influence": 1.42,
-          "last_thought": "Adapted to Citadel consensus (69%)."
+          "last_thought": "Adapted to Citadel consensus (65%)."
         },
         {
           "agent_id": "ago-054",
           "name": "Deepa Sen",
           "role": "Viral Agitator",
           "district": "Commons",
-          "belief_risk": 0.822,
-          "energy": 49.6,
+          "belief_risk": 0.834,
+          "energy": 46.8,
           "reputation": 0.569,
           "influence": 1.19,
-          "last_thought": "Broadcasting Commons alert (82%)."
+          "last_thought": "Broadcasting Commons alert (83%)."
         },
         {
           "agent_id": "ago-055",
           "name": "Eshan Das",
           "role": "Fact Checker",
           "district": "Chronicle",
-          "belief_risk": 0.243,
-          "energy": 57.7,
-          "reputation": 0.665,
+          "belief_risk": 0.236,
+          "energy": 51.3,
+          "reputation": 0.697,
           "influence": 1.07,
-          "last_thought": "Verified Chronicle reading at 25%."
+          "last_thought": "Verified Chronicle reading at 23%."
         },
         {
           "agent_id": "ago-056",
           "name": "Farah Kapoor",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.734,
-          "energy": 77.6,
+          "belief_risk": 0.737,
+          "energy": 77.9,
           "reputation": 0.799,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (73%)."
+          "last_thought": "Broadcasting Market-Hall alert (74%)."
         },
         {
           "agent_id": "ago-057",
           "name": "Gaurav Bhatt",
           "role": "Merchant",
-          "district": "Citadel",
-          "belief_risk": 0.679,
-          "energy": 68.2,
+          "district": "Commons",
+          "belief_risk": 0.831,
+          "energy": 69.5,
           "reputation": 0.776,
           "influence": 0.69,
-          "last_thought": "Adapted to Citadel consensus (68%)."
+          "last_thought": "Adapted to Commons consensus (83%)."
         },
         {
           "agent_id": "ago-058",
           "name": "Hina Sinha",
           "role": "Policy Drafter",
           "district": "Citadel",
-          "belief_risk": 0.695,
-          "energy": 91.2,
+          "belief_risk": 0.655,
+          "energy": 96.3,
           "reputation": 0.796,
           "influence": 1.04,
-          "last_thought": "Adapted to Citadel consensus (70%)."
+          "last_thought": "Adapted to Citadel consensus (66%)."
         },
         {
           "agent_id": "ago-059",
           "name": "Ishan Malhotra",
           "role": "Skeptic",
           "district": "Citadel",
-          "belief_risk": 0.645,
-          "energy": 74.8,
+          "belief_risk": 0.634,
+          "energy": 72.9,
           "reputation": 0.686,
           "influence": 1.6,
-          "last_thought": "Adapted to Citadel consensus (64%)."
+          "last_thought": "Adapted to Citadel consensus (63%)."
         },
         {
           "agent_id": "ago-060",
           "name": "Jaya Kulkarni",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.666,
-          "energy": 73.6,
+          "belief_risk": 0.6,
+          "energy": 76.2,
           "reputation": 0.381,
           "influence": 1.31,
-          "last_thought": "Broadcasting Citadel alert (67%)."
+          "last_thought": "Broadcasting Citadel alert (60%)."
         },
         {
           "agent_id": "ago-061",
           "name": "Kabir Bose",
           "role": "Fact Checker",
-          "district": "Free-Port",
-          "belief_risk": 0.636,
-          "energy": 81.8,
-          "reputation": 0.756,
+          "district": "Commons",
+          "belief_risk": 0.728,
+          "energy": 88.1,
+          "reputation": 0.788,
           "influence": 0.77,
-          "last_thought": "Verified Free-Port reading at 72%."
+          "last_thought": "Migrated from Free-Port to Commons."
         },
         {
           "agent_id": "ago-062",
           "name": "Leela Menon",
           "role": "Town Crier",
           "district": "Oracle-Square",
-          "belief_risk": 0.766,
-          "energy": 80.7,
+          "belief_risk": 0.68,
+          "energy": 83.1,
           "reputation": 0.706,
           "influence": 2.4,
-          "last_thought": "Broadcasting Oracle-Square alert (77%)."
+          "last_thought": "Broadcasting Oracle-Square alert (68%)."
         },
         {
           "agent_id": "ago-063",
           "name": "Manav Rao",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.396,
-          "energy": 100.0,
+          "belief_risk": 0.444,
+          "energy": 96.4,
           "reputation": 0.704,
           "influence": 1.29,
-          "last_thought": "Adapted to Chronicle consensus (40%)."
+          "last_thought": "Adapted to Chronicle consensus (44%)."
         },
         {
           "agent_id": "ago-064",
           "name": "Naina Nair",
           "role": "Policy Drafter",
           "district": "Citadel",
-          "belief_risk": 0.674,
-          "energy": 100.0,
+          "belief_risk": 0.658,
+          "energy": 98.8,
           "reputation": 0.535,
           "influence": 1.23,
-          "last_thought": "Adapted to Citadel consensus (67%)."
+          "last_thought": "Adapted to Citadel consensus (66%)."
         },
         {
           "agent_id": "ago-065",
           "name": "Omkar Patel",
           "role": "Skeptic",
           "district": "Free-Port",
-          "belief_risk": 0.731,
-          "energy": 62.0,
+          "belief_risk": 0.677,
+          "energy": 62.6,
           "reputation": 0.494,
           "influence": 1.46,
-          "last_thought": "Adapted to Free-Port consensus (73%)."
+          "last_thought": "Adapted to Free-Port consensus (68%)."
         },
         {
           "agent_id": "ago-066",
           "name": "Priya Verma",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.65,
-          "energy": 78.5,
+          "belief_risk": 0.654,
+          "energy": 80.0,
           "reputation": 0.684,
           "influence": 1.2,
           "last_thought": "Broadcasting Citadel alert (65%)."
@@ -3836,132 +3892,132 @@
           "name": "Rhea Joshi",
           "role": "Fact Checker",
           "district": "Commons",
-          "belief_risk": 0.928,
-          "energy": 79.9,
-          "reputation": 0.613,
+          "belief_risk": 0.891,
+          "energy": 76.7,
+          "reputation": 0.645,
           "influence": 1.21,
-          "last_thought": "Verified Commons reading at 92%."
+          "last_thought": "Verified Commons reading at 88%."
         },
         {
           "agent_id": "ago-068",
           "name": "Samar Iyer",
           "role": "Town Crier",
           "district": "Commons",
-          "belief_risk": 0.903,
-          "energy": 52.9,
+          "belief_risk": 0.842,
+          "energy": 49.0,
           "reputation": 0.682,
           "influence": 2.4,
-          "last_thought": "Broadcasting Commons alert (90%)."
+          "last_thought": "Broadcasting Commons alert (84%)."
         },
         {
           "agent_id": "ago-069",
           "name": "Tara Gill",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.407,
-          "energy": 65.0,
+          "belief_risk": 0.37,
+          "energy": 58.9,
           "reputation": 0.77,
           "influence": 1.33,
-          "last_thought": "Adapted to Chronicle consensus (41%)."
+          "last_thought": "Adapted to Chronicle consensus (37%)."
         },
         {
           "agent_id": "ago-070",
           "name": "Uday Sen",
           "role": "Policy Drafter",
           "district": "Oracle-Square",
-          "belief_risk": 0.735,
-          "energy": 73.5,
+          "belief_risk": 0.718,
+          "energy": 74.0,
           "reputation": 0.583,
           "influence": 1.55,
-          "last_thought": "Adapted to Oracle-Square consensus (74%)."
+          "last_thought": "Adapted to Oracle-Square consensus (72%)."
         },
         {
           "agent_id": "ago-071",
           "name": "Vidya Das",
           "role": "Skeptic",
           "district": "Citadel",
-          "belief_risk": 0.669,
-          "energy": 71.1,
+          "belief_risk": 0.65,
+          "energy": 75.5,
           "reputation": 0.461,
           "influence": 1.52,
-          "last_thought": "Adapted to Citadel consensus (67%)."
+          "last_thought": "Adapted to Citadel consensus (65%)."
         },
         {
           "agent_id": "ago-072",
           "name": "Zain Kapoor",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.64,
-          "energy": 74.0,
+          "belief_risk": 0.647,
+          "energy": 75.1,
           "reputation": 0.493,
           "influence": 1.52,
-          "last_thought": "Broadcasting Citadel alert (64%)."
+          "last_thought": "Broadcasting Citadel alert (65%)."
         },
         {
           "agent_id": "ago-073",
           "name": "Ananya Bhatt",
           "role": "Fact Checker",
           "district": "Free-Port",
-          "belief_risk": 0.705,
-          "energy": 90.9,
-          "reputation": 0.781,
+          "belief_risk": 0.734,
+          "energy": 93.5,
+          "reputation": 0.813,
           "influence": 1.02,
-          "last_thought": "Verified Free-Port reading at 70%."
+          "last_thought": "Verified Free-Port reading at 75%."
         },
         {
           "agent_id": "ago-074",
           "name": "Dev Sinha",
           "role": "Town Crier",
-          "district": "Citadel",
-          "belief_risk": 0.651,
-          "energy": 61.9,
+          "district": "Oracle-Square",
+          "belief_risk": 0.687,
+          "energy": 67.3,
           "reputation": 0.398,
           "influence": 2.4,
-          "last_thought": "Broadcasting Citadel alert (65%)."
+          "last_thought": "Broadcasting Oracle-Square alert (69%)."
         },
         {
           "agent_id": "ago-075",
           "name": "Kavya Malhotra",
           "role": "Merchant",
           "district": "Citadel",
-          "belief_risk": 0.611,
-          "energy": 93.0,
+          "belief_risk": 0.655,
+          "energy": 95.0,
           "reputation": 0.544,
           "influence": 1.28,
-          "last_thought": "Adapted to Citadel consensus (61%)."
+          "last_thought": "Adapted to Citadel consensus (66%)."
         },
         {
           "agent_id": "ago-076",
           "name": "Aarav Bose",
           "role": "Policy Drafter",
           "district": "Free-Port",
-          "belief_risk": 0.69,
-          "energy": 79.5,
+          "belief_risk": 0.677,
+          "energy": 83.0,
           "reputation": 0.511,
           "influence": 1.36,
-          "last_thought": "Adapted to Free-Port consensus (69%)."
+          "last_thought": "Adapted to Free-Port consensus (68%)."
         },
         {
           "agent_id": "ago-077",
           "name": "Bhavna Menon",
           "role": "Skeptic",
           "district": "Free-Port",
-          "belief_risk": 0.652,
-          "energy": 69.5,
+          "belief_risk": 0.72,
+          "energy": 71.2,
           "reputation": 0.463,
           "influence": 1.08,
-          "last_thought": "Adapted to Free-Port consensus (65%)."
+          "last_thought": "Adapted to Free-Port consensus (72%)."
         },
         {
           "agent_id": "ago-078",
           "name": "Chirag Rao",
           "role": "Viral Agitator",
           "district": "Citadel",
-          "belief_risk": 0.694,
-          "energy": 48.6,
+          "belief_risk": 0.675,
+          "energy": 49.9,
           "reputation": 0.621,
           "influence": 1.46,
-          "last_thought": "Broadcasting Citadel alert (69%)."
+          "last_thought": "Broadcasting Citadel alert (68%)."
         },
         {
           "agent_id": "ago-079",
@@ -3969,8 +4025,8 @@
           "role": "Fact Checker",
           "district": "Commons",
           "belief_risk": 0.879,
-          "energy": 100.0,
-          "reputation": 0.955,
+          "energy": 94.0,
+          "reputation": 0.987,
           "influence": 0.72,
           "last_thought": "Verified Commons reading at 87%."
         },
@@ -3979,22 +4035,22 @@
           "name": "Eshan Patel",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.679,
-          "energy": 73.6,
+          "belief_risk": 0.709,
+          "energy": 76.7,
           "reputation": 0.485,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (68%)."
+          "last_thought": "Broadcasting Market-Hall alert (71%)."
         },
         {
           "agent_id": "ago-081",
           "name": "Farah Verma",
           "role": "Merchant",
           "district": "Citadel",
-          "belief_risk": 0.683,
-          "energy": 85.5,
+          "belief_risk": 0.667,
+          "energy": 87.8,
           "reputation": 0.351,
           "influence": 0.82,
-          "last_thought": "Adapted to Citadel consensus (68%)."
+          "last_thought": "Adapted to Citadel consensus (67%)."
         },
         {
           "agent_id": "ago-082",
@@ -4002,7 +4058,7 @@
           "role": "Policy Drafter",
           "district": "Free-Port",
           "belief_risk": 0.714,
-          "energy": 65.2,
+          "energy": 60.7,
           "reputation": 0.669,
           "influence": 1.54,
           "last_thought": "Adapted to Free-Port consensus (71%)."
@@ -4012,11 +4068,11 @@
           "name": "Hina Iyer",
           "role": "Skeptic",
           "district": "Market-Hall",
-          "belief_risk": 0.678,
-          "energy": 87.8,
+          "belief_risk": 0.67,
+          "energy": 88.9,
           "reputation": 0.396,
           "influence": 1.21,
-          "last_thought": "Migrated from Free-Port to Market-Hall."
+          "last_thought": "Adapted to Market-Hall consensus (67%)."
         },
         {
           "agent_id": "ago-084",
@@ -4024,7 +4080,7 @@
           "role": "Viral Agitator",
           "district": "Citadel",
           "belief_risk": 0.7,
-          "energy": 87.7,
+          "energy": 82.5,
           "reputation": 0.48,
           "influence": 0.71,
           "last_thought": "Broadcasting Citadel alert (70%)."
@@ -4034,63 +4090,63 @@
           "name": "Jaya Sen",
           "role": "Fact Checker",
           "district": "Commons",
-          "belief_risk": 0.87,
-          "energy": 73.6,
+          "belief_risk": 0.879,
+          "energy": 84.2,
           "reputation": 1.0,
           "influence": 1.51,
-          "last_thought": "Verified Commons reading at 86%."
+          "last_thought": "Verified Commons reading at 88%."
         },
         {
           "agent_id": "ago-086",
           "name": "Kabir Das",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.727,
-          "energy": 83.6,
+          "belief_risk": 0.742,
+          "energy": 88.5,
           "reputation": 0.615,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (73%)."
+          "last_thought": "Broadcasting Market-Hall alert (74%)."
         },
         {
           "agent_id": "ago-087",
           "name": "Leela Kapoor",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.384,
-          "energy": 60.6,
+          "belief_risk": 0.407,
+          "energy": 61.2,
           "reputation": 0.412,
           "influence": 1.57,
-          "last_thought": "Adapted to Chronicle consensus (38%)."
+          "last_thought": "Adapted to Chronicle consensus (41%)."
         },
         {
           "agent_id": "ago-088",
           "name": "Manav Bhatt",
           "role": "Policy Drafter",
           "district": "Free-Port",
-          "belief_risk": 0.715,
-          "energy": 70.3,
+          "belief_risk": 0.699,
+          "energy": 72.5,
           "reputation": 0.697,
           "influence": 0.89,
-          "last_thought": "Adapted to Free-Port consensus (72%)."
+          "last_thought": "Adapted to Free-Port consensus (70%)."
         },
         {
           "agent_id": "ago-089",
           "name": "Naina Sinha",
           "role": "Skeptic",
           "district": "Free-Port",
-          "belief_risk": 0.677,
-          "energy": 66.4,
+          "belief_risk": 0.708,
+          "energy": 62.6,
           "reputation": 0.726,
           "influence": 1.04,
-          "last_thought": "Adapted to Free-Port consensus (68%)."
+          "last_thought": "Adapted to Free-Port consensus (71%)."
         },
         {
           "agent_id": "ago-090",
           "name": "Omkar Malhotra",
           "role": "Viral Agitator",
           "district": "Market-Hall",
-          "belief_risk": 0.708,
-          "energy": 89.8,
+          "belief_risk": 0.714,
+          "energy": 100.0,
           "reputation": 0.417,
           "influence": 1.24,
           "last_thought": "Broadcasting Market-Hall alert (71%)."
@@ -4099,111 +4155,111 @@
           "agent_id": "ago-091",
           "name": "Priya Kulkarni",
           "role": "Fact Checker",
-          "district": "Chronicle",
-          "belief_risk": 0.24,
-          "energy": 64.8,
-          "reputation": 0.777,
+          "district": "Commons",
+          "belief_risk": 0.854,
+          "energy": 67.5,
+          "reputation": 0.809,
           "influence": 0.65,
-          "last_thought": "Verified Chronicle reading at 24%."
+          "last_thought": "Verified Commons reading at 87%."
         },
         {
           "agent_id": "ago-092",
           "name": "Rhea Bose",
           "role": "Town Crier",
           "district": "Oracle-Square",
-          "belief_risk": 0.749,
-          "energy": 73.6,
+          "belief_risk": 0.688,
+          "energy": 75.9,
           "reputation": 0.72,
           "influence": 2.4,
-          "last_thought": "Broadcasting Oracle-Square alert (75%)."
+          "last_thought": "Broadcasting Oracle-Square alert (69%)."
         },
         {
           "agent_id": "ago-093",
           "name": "Samar Menon",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.42,
-          "energy": 63.4,
+          "belief_risk": 0.414,
+          "energy": 67.2,
           "reputation": 0.703,
           "influence": 0.89,
-          "last_thought": "Adapted to Chronicle consensus (42%)."
+          "last_thought": "Adapted to Chronicle consensus (41%)."
         },
         {
           "agent_id": "ago-094",
           "name": "Tara Rao",
           "role": "Policy Drafter",
           "district": "Oracle-Square",
-          "belief_risk": 0.449,
-          "energy": 97.1,
+          "belief_risk": 0.645,
+          "energy": 96.0,
           "reputation": 0.543,
           "influence": 0.87,
-          "last_thought": "Migrated from Chronicle to Oracle-Square."
+          "last_thought": "Adapted to Oracle-Square consensus (64%)."
         },
         {
           "agent_id": "ago-095",
           "name": "Uday Nair",
           "role": "Skeptic",
           "district": "Chronicle",
-          "belief_risk": 0.616,
-          "energy": 79.0,
+          "belief_risk": 0.485,
+          "energy": 74.9,
           "reputation": 0.418,
           "influence": 0.92,
-          "last_thought": "Adapted to Chronicle consensus (62%)."
+          "last_thought": "Adapted to Chronicle consensus (48%)."
         },
         {
           "agent_id": "ago-096",
           "name": "Vidya Patel",
           "role": "Viral Agitator",
-          "district": "Citadel",
-          "belief_risk": 0.641,
-          "energy": 100.0,
+          "district": "Market-Hall",
+          "belief_risk": 0.682,
+          "energy": 93.8,
           "reputation": 0.364,
           "influence": 0.7,
-          "last_thought": "Broadcasting Citadel alert (64%)."
+          "last_thought": "Broadcasting Market-Hall alert (68%)."
         },
         {
           "agent_id": "ago-097",
           "name": "Zain Verma",
           "role": "Fact Checker",
           "district": "Chronicle",
-          "belief_risk": 0.234,
-          "energy": 32.8,
-          "reputation": 0.774,
+          "belief_risk": 0.242,
+          "energy": 32.1,
+          "reputation": 0.806,
           "influence": 0.67,
-          "last_thought": "Verified Chronicle reading at 21%."
+          "last_thought": "Verified Chronicle reading at 24%."
         },
         {
           "agent_id": "ago-098",
           "name": "Ananya Joshi",
           "role": "Town Crier",
           "district": "Market-Hall",
-          "belief_risk": 0.674,
-          "energy": 80.6,
+          "belief_risk": 0.732,
+          "energy": 80.1,
           "reputation": 0.652,
           "influence": 2.4,
-          "last_thought": "Broadcasting Market-Hall alert (67%)."
+          "last_thought": "Broadcasting Market-Hall alert (73%)."
         },
         {
           "agent_id": "ago-099",
           "name": "Dev Iyer",
           "role": "Merchant",
           "district": "Chronicle",
-          "belief_risk": 0.38,
-          "energy": 86.5,
+          "belief_risk": 0.43,
+          "energy": 83.3,
           "reputation": 0.503,
           "influence": 0.69,
-          "last_thought": "Adapted to Chronicle consensus (38%)."
+          "last_thought": "Adapted to Chronicle consensus (43%)."
         },
         {
           "agent_id": "ago-100",
           "name": "Kavya Gill",
           "role": "Policy Drafter",
           "district": "Commons",
-          "belief_risk": 0.86,
-          "energy": 73.7,
+          "belief_risk": 0.9,
+          "energy": 72.5,
           "reputation": 0.595,
           "influence": 1.29,
-          "last_thought": "Adapted to Commons consensus (86%)."
+          "last_thought": "Adapted to Commons consensus (90%)."
         }
       ],
       "history": [
@@ -4423,49 +4479,37 @@
           "stability": 0.741,
           "avg_risk": 0.684,
           "rule_active": true
+        },
+        {
+          "epoch": 32,
+          "truth_accuracy": 0.894,
+          "stability": 0.741,
+          "avg_risk": 0.678,
+          "rule_active": true
+        },
+        {
+          "epoch": 33,
+          "truth_accuracy": 0.9,
+          "stability": 0.739,
+          "avg_risk": 0.695,
+          "rule_active": true
+        },
+        {
+          "epoch": 34,
+          "truth_accuracy": 0.895,
+          "stability": 0.74,
+          "avg_risk": 0.703,
+          "rule_active": true
+        },
+        {
+          "epoch": 35,
+          "truth_accuracy": 0.897,
+          "stability": 0.743,
+          "avg_risk": 0.705,
+          "rule_active": true
         }
       ],
       "events": [
-        {
-          "epoch": 13,
-          "type": "DISCOVERY",
-          "text": "Dev Nair (Fact Checker) logged Free-Port metric at 74%."
-        },
-        {
-          "epoch": 13,
-          "type": "SIGNAL",
-          "text": "Dev Sen in Citadel: \"Broadcasting Citadel alert (66%).\""
-        },
-        {
-          "epoch": 14,
-          "type": "DISCOVERY",
-          "text": "Zain Verma (Fact Checker) logged Chronicle metric at 19%."
-        },
-        {
-          "epoch": 14,
-          "type": "SIGNAL",
-          "text": "Farah Kapoor in Market-Hall: \"Broadcasting Market-Hall alert (69%).\""
-        },
-        {
-          "epoch": 15,
-          "type": "DISCOVERY",
-          "text": "Dev Nair (Fact Checker) logged Free-Port metric at 76%."
-        },
-        {
-          "epoch": 15,
-          "type": "SIGNAL",
-          "text": "Eshan Bose in Citadel: \"Broadcasting Citadel alert (72%).\""
-        },
-        {
-          "epoch": 16,
-          "type": "DISCOVERY",
-          "text": "Gaurav Gill (Fact Checker) logged Commons metric at 85%."
-        },
-        {
-          "epoch": 16,
-          "type": "SIGNAL",
-          "text": "Deepa Sen in Commons: \"Broadcasting Commons alert (80%).\""
-        },
         {
           "epoch": 17,
           "type": "DISCOVERY",
@@ -4615,6 +4659,46 @@
           "epoch": 31,
           "type": "SIGNAL",
           "text": "Rhea Bhatt in Citadel: \"Broadcasting Citadel alert (66%).\""
+        },
+        {
+          "epoch": 32,
+          "type": "DISCOVERY",
+          "text": "Ananya Bhatt (Fact Checker) logged Free-Port metric at 67%."
+        },
+        {
+          "epoch": 32,
+          "type": "SIGNAL",
+          "text": "Bhavna Nair in Market-Hall: \"Broadcasting Market-Hall alert (66%).\""
+        },
+        {
+          "epoch": 33,
+          "type": "DISCOVERY",
+          "text": "Jaya Sen (Fact Checker) logged Commons metric at 89%."
+        },
+        {
+          "epoch": 33,
+          "type": "SIGNAL",
+          "text": "Ananya Rao in Oracle-Square: \"Broadcasting Oracle-Square alert (77%).\""
+        },
+        {
+          "epoch": 34,
+          "type": "DISCOVERY",
+          "text": "Rhea Joshi (Fact Checker) logged Commons metric at 90%."
+        },
+        {
+          "epoch": 34,
+          "type": "SIGNAL",
+          "text": "Jaya Kulkarni in Citadel: \"Broadcasting Citadel alert (64%).\""
+        },
+        {
+          "epoch": 35,
+          "type": "DISCOVERY",
+          "text": "Samar Sinha (Fact Checker) logged Commons metric at 89%."
+        },
+        {
+          "epoch": 35,
+          "type": "SIGNAL",
+          "text": "Farah Iyer in Citadel: \"Broadcasting Citadel alert (71%).\""
         }
       ]
     }
