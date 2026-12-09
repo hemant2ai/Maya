@@ -42,3 +42,18 @@ python maya.py serve --port 8765
 # Run the full backend unit & acceptance test suite
 python -m unittest discover -s tests -v
 ```
+
+## Repository Structure
+
+- [`index.html`](index.html) — Live Matrix Multiverse Watchtower (3 parallel universes, interactive canvas, God's-eye controls)
+- [`simple.html`](simple.html) — Scenario Sandbox for testing custom briefs
+- [`observatory.html`](observatory.html) — Technical Proofs & `RUN_REPORT.md` dashboard
+- [`maya.py`](maya.py) — CLI entrypoint (`serve`, `run`, `verify`, `seed`, `interview`)
+- [`maya_prime/`](maya_prime) — Ed25519 signed ledger, deterministic cassette replay, and `N0..N3` null baselines
+- [`universe/`](universe) — Multiverse state generator and district/agent models
+- [`tests/`](tests) — 12 acceptance & unit tests (`12/12` passing)
+
+## Contributing
+
+Found an interesting universe divergence, belief-propagation anomaly, or metric bug? Open an issue using the **[Simulation Observation / Anomaly](.github/ISSUE_TEMPLATE/simulation-observation.yml)** template.
+
