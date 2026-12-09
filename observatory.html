@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya-Prime — Sakshi Observer & Emergence Observatory</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0e1522;
+      --surface2: #141e30;
+      --border: #1e2d47;
+      --text: #e6edf7;
+      --muted: #8fa3bf;
+      --accent: #38bdf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --purple: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #0f1b2e 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+      background: rgba(14, 21, 34, 0.88);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .badge.ok { border-color: rgba(52,211,153,0.45); color: var(--good); background: rgba(52,211,153,0.08); }
+    .badge.warn { border-color: rgba(251,191,36,0.45); color: var(--warn); background: rgba(251,191,36,0.08); }
+    .badge.bad { border-color: rgba(248,113,113,0.45); color: var(--bad); background: rgba(248,113,113,0.08); }
+    .badge.accent { border-color: rgba(56,189,248,0.45); color: var(--accent); background: rgba(56,189,248,0.08); }
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 56px;
+    }
+    .policy-banner {
+      background: rgba(167, 139, 250, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: #ddd6fe;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .scrubber {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+    input[type="range"] { flex: 1; min-width: 220px; accent-color: var(--accent); }
+    select, input[type="search"] {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.86rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mono { font-family: var(--mono); font-size: 0.8rem; }
+    .scroll-box {
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .post-item {
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+    }
+    .post-item.rev {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.06);
+    }
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    pre {
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Maya-Prime — Sakshi Observatory</h1>
+      <p>Verifiable artificial world · 40-agent emergence benchmark &amp; 120–2,000-agent scenario simulator · commit-reveal ground truth · null models N0..N3</p>
+    </div>
+    <div class="pill-row">
+      <a class="badge" href="./matrix.html" style="text-decoration:none; background:rgba(16,185,129,0.18); border-color:#10b981; color:#a7f3d0; font-weight:700;">Matrix Watchtower (300 Agents) &rarr;</a>
+      <a class="badge" href="./simple.html" style="text-decoration:none; background:rgba(56,189,248,0.18); border-color:var(--accent); color:#e0f2fe; font-weight:700;">Simple Village Story Mode &rarr;</a>
+      <div class="pill-row" id="header-badges">
+        <span class="badge accent">Loading run...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="policy-banner">
+      <strong>Mandatory Disclaimers &amp; Open-Source Limitations:</strong> Every actor here is a <strong>simulated agent</strong> (no consciousness, sentience, or suffering). A pattern is labeled <strong>emergent</strong> strictly when Cliff's delta &ge; 0.5 against <em>all four</em> null models (N0..N3), 95% CI excludes 0, and &ge; 70% of sibling seeds agree. External <code>REVELATION</code> messages are quarantined and excluded from emergence statistics. Verification backs a <strong>tamper-evident signed log with external anchoring</strong> (never quorum consensus).
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="world">1. Delta World & Ground Truth</button>
+      <button class="tab-btn" data-tab="emergence">2. Emergence vs Nulls (N0..N3)</button>
+      <button class="tab-btn" data-tab="agents">3. Agent Inspector (4-Tier Memory)</button>
+      <button class="tab-btn" data-tab="forks">4. Sakshi Counterfactual Forks</button>
+      <button class="tab-btn" data-tab="ledger">5. Tamper-Evident Ledger & Square</button>
+      <button class="tab-btn" data-tab="report">6. Part B Run Report</button>
+    </div>
+
+    <section id="tab-world" class="panel active">
+      <div class="kpi-grid" id="kpi-cards"></div>
+      <div class="scrubber">
+        <strong>Time Scrubber:</strong>
+        <input id="tick-slider" type="range" min="0" max="0" value="0" />
+        <span id="tick-label" class="mono">tick 1</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Delta 6-Settlement Network (Population & Salinity Risk)</h2>
+          <svg id="delta-map-svg" viewBox="0 0 640 320"></svg>
+        </div>
+        <div class="card">
+          <h2>Mean Agent Belief vs. Hidden Ground Truth Salinity</h2>
+          <svg id="belief-truth-svg" viewBox="0 0 640 320"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-emergence" class="panel">
+      <div class="card" style="margin-bottom: 16px;">
+        <h2>Pre-Registered Emergence Declarations (Section 6 Rule)</h2>
+        <div style="overflow-x:auto;">
+          <table id="emergence-table"></table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Model Fidelity & Diversity Audit</h2>
+        <div style="overflow-x:auto;">
+          <table id="fidelity-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-agents" class="panel">
+      <div class="card" style="margin-bottom:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <label>Select Simulated Agent:</label>
+        <select id="agent-select"></select>
+        <input id="agent-search" type="search" placeholder="Filter by settlement or occupation..." />
+      </div>
+      <div class="grid-2">
+        <div class="card" id="agent-profile-card"></div>
+        <div class="card" id="agent-memory-card"></div>
+      </div>
+    </section>
+
+    <section id="tab-forks" class="panel">
+      <div class="card" style="margin-bottom:16px;" id="fork-summary-card"></div>
+      <div class="card">
+        <h2>20 Paired Counterfactual Forks (With vs. Without Sakshi Intervention)</h2>
+        <div style="overflow-x:auto;">
+          <table id="fork-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ledger" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Delta Public Square & Quarantined Revelations</h2>
+          <div class="scroll-box" id="square-feed"></div>
+        </div>
+        <div class="card">
+          <h2>Signed Ed25519 Event Ledger Sample</h2>
+          <div class="scroll-box" id="ledger-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-report" class="panel">
+      <div class="card">
+        <h2>Part B Run Report (Auto-Generated RUN_REPORT.md)</h2>
+        <pre id="report-pre"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COORDS = {
+      "Highridge": [130, 75],
+      "Mill Ford": [315, 70],
+      "Eastbank": [510, 95],
+      "Port Reed": [135, 235],
+      "Saltmarsh": [325, 240],
+      "Ashgrove": [515, 230]
+    };
+    const RISK_COLOR = (r) => r >= 0.65 ? "#f87171" : (r >= 0.40 ? "#fbbf24" : "#34d399");
+
+    let DATA = null;
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderAll() {
+      const rep = DATA.report;
+      const meta = rep.metadata;
+      const ver = rep.ledger_integrity;
+      const fid = rep.fidelity_audit;
+
+      document.getElementById("header-badges").innerHTML = [
+        `<span class="badge accent">Run: ${meta.run_id} (seed ${meta.seed})</span>`,
+        `<span class="badge ${ver.verified ? 'ok' : 'bad'}">Ed25519+Merkle: ${ver.verified ? 'VERIFIED' : 'FAIL'} (${ver.verified_events} ev)</span>`,
+        `<span class="badge ${meta.replay_verified ? 'ok' : 'bad'}">Cassette Replay: ${meta.replay_verified ? 'EXACT MATCH' : 'MISMATCH'}</span>`,
+        `<span class="badge ${meta.commit_reveal_verified ? 'ok' : 'bad'}">Commit-Reveal: ${meta.commit_reveal_verified ? 'PASS' : 'FAIL'}</span>`
+      ].join("");
+
+      const em = rep.emergence_declarations;
+      const emergentCount = Object.values(em).filter(v => v.is_emergent).length;
+      document.getElementById("kpi-cards").innerHTML = [
+        kpi("Epistemic Accuracy", `${(em.epistemic_accuracy.primary_value * 100).toFixed(1)}%`, `Verdict: ${em.epistemic_accuracy.label}`, em.epistemic_accuracy.is_emergent ? "var(--good)" : "var(--warn)"),
+        kpi("Verified Emergent Metrics", `${emergentCount} / ${Object.keys(em).length}`, "Beats all 4 nulls + >=70% seeds", "var(--accent)"),
+        kpi("Critique-Action Consistency", `${(fid.critique_action_consistency * 100).toFixed(1)}%`, `Self-BLEU-4: ${fid.self_bleu_4} | Distinct-3: ${fid.distinct_3}`, "var(--good)"),
+        kpi("Institutions Enacted", `${rep.institutions.length}`, rep.institutions.map(i => i.name).join(", ") || "None", "var(--purple)"),
+        kpi("Final State Hash", meta.final_state_hash.slice(0, 18) + "...", `Anchor: ${ver.external_anchors?.git_tag || 'local'}`, "var(--text)")
+      ].join("");
+
+      const slider = document.getElementById("tick-slider");
+      slider.max = Math.max(0, DATA.snapshots.length - 1);
+      slider.value = slider.max;
+      slider.addEventListener("input", () => renderSnapshot(Number(slider.value)));
+      renderSnapshot(Number(slider.value));
+
+      renderTruthChart();
+      renderEmergenceAndFidelity();
+      setupAgents();
+      renderForks();
+      renderSquareAndLedger();
+      document.getElementById("report-pre").textContent = DATA.report_markdown;
+    }
+
+    function kpi(title, val, sub, color) {
+      return `<div class="card"><div class="kpi-sub">${title}</div><div class="kpi-val" style="color:${color}">${val}</div><div class="kpi-sub">${sub}</div></div>`;
+    }
+
+    function renderSnapshot(idx) {
+      const snap = DATA.snapshots[idx];
+      if (!snap) return;
+      document.getElementById("tick-label").textContent = `tick ${snap.tick} | accuracy ${(snap.epistemic_accuracy * 100).toFixed(1)}% | weather ${snap.weather} | posts ${snap.post_count}`;
+      const svg = document.getElementById("delta-map-svg");
+      const seenEdges = new Set();
+      let html = "";
+      for (const [u, nbrs] of Object.entries(DATA.settlement_graph)) {
+        for (const [v, cost] of Object.entries(nbrs)) {
+          const key = [u, v].sort().join("|");
+          if (seenEdges.has(key)) continue;
+          seenEdges.add(key);
+          const [x1, y1] = COORDS[u], [x2, y2] = COORDS[v];
+          html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#263856" stroke-width="2.5" stroke-dasharray="4 4" />`;
+          html += `<text x="${(x1+x2)/2}" y="${(y1+y2)/2 - 5}" fill="#64748b" font-size="11" text-anchor="middle">cost ${cost}</text>`;
+        }
+      }
+      for (const [city, [x, y]] of Object.entries(COORDS)) {
+        const truth = snap.true_salinity_risk[city] || 0;
+        const bel = snap.mean_belief_risk[city] || 0;
+        const pop = snap.settlement_population[city] || 0;
+        const col = RISK_COLOR(truth);
+        html += `<circle cx="${x}" cy="${y}" r="36" fill="${col}18" stroke="${col}" stroke-width="2.5" />`;
+        html += `<text x="${x}" y="${y - 9}" fill="#e6edf7" font-size="12.5" font-weight="700" text-anchor="middle">${city}</text>`;
+        html += `<text x="${x}" y="${y + 7}" fill="${col}" font-size="11" font-family="monospace" text-anchor="middle">true=${(truth*100).toFixed(0)}% est=${(bel*100).toFixed(0)}%</text>`;
+        html += `<text x="${x}" y="${y + 22}" fill="#94a3b8" font-size="10.5" text-anchor="middle">pop ${pop}</text>`;
+      }
+      svg.innerHTML = html;
+    }
+
+    function renderTruthChart() {
+      const snaps = DATA.snapshots;
+      if (!snaps.length) return;
+      const svg = document.getElementById("belief-truth-svg");
+      const W = 640, H = 320, pad = 42;
+      const city = "Saltmarsh";
+      const ptsTrue = snaps.map((s, i) => {
+        const x = pad + (i / Math.max(1, snaps.length - 1)) * (W - 2 * pad);
+        const y = H - pad - (s.true_salinity_risk[city] || 0) * (H - 2 * pad);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const ptsBel = snaps.map((s, i) => {
+        const x = pad + (i / Math.max(1, snaps.length - 1)) * (W - 2 * pad);
+        const y = H - pad - (s.mean_belief_risk[city] || 0) * (H - 2 * pad);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const ptsAcc = snaps.map((s, i) => {
+        const x = pad + (i / Math.max(1, snaps.length - 1)) * (W - 2 * pad);
+        const y = H - pad - s.epistemic_accuracy * (H - 2 * pad);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#334155" />
+        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#334155" />
+        <polyline fill="none" stroke="#f87171" stroke-width="2.5" points="${ptsTrue}" />
+        <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 3" points="${ptsBel}" />
+        <polyline fill="none" stroke="#34d399" stroke-width="2" points="${ptsAcc}" />
+        <text x="${pad}" y="22" fill="#e6edf7" font-size="12">Saltmarsh Latent Salinity vs Mean Belief & Global Accuracy (tick 1..${snaps[snaps.length-1].tick})</text>
+        <text x="${W-235}" y="${pad+12}" fill="#f87171" font-size="11">--- Hidden Truth Risk (Saltmarsh)</text>
+        <text x="${W-235}" y="${pad+28}" fill="#38bdf8" font-size="11">--- Mean Agent Belief (Saltmarsh)</text>
+        <text x="${W-235}" y="${pad+44}" fill="#34d399" font-size="11">--- Global Epistemic Accuracy</text>
+      `;
+    }
+
+    function renderEmergenceAndFidelity() {
+      const em = DATA.report.emergence_declarations;
+      let html = `<tr><th>Metric</th><th>Run</th><th>N0</th><th>N1</th><th>N2</th><th>N3</th><th>Min Cliff &delta;</th><th>Siblings &gt; Null</th><th>Verdict</th></tr>`;
+      for (const [k, v] of Object.entries(em)) {
+        const minD = Math.min(...["N0","N1","N2","N3"].map(n => v.nulls[n].cliffs_delta));
+        const pill = v.is_emergent ? `<span class="badge ok">emergent</span>` : `<span class="badge warn">observed, not distinguished from null</span>`;
+        html += `<tr><td class="mono">${k}</td><td class="mono">${v.primary_value}</td><td>${v.nulls.N0.null_mean}</td><td>${v.nulls.N1.null_mean}</td><td>${v.nulls.N2.null_mean}</td><td>${v.nulls.N3.null_mean}</td><td class="mono">${minD.toFixed(3)}</td><td class="mono">${(v.sibling_prevalence_above_null*100).toFixed(0)}%</td><td>${pill}</td></tr>`;
+      }
+      document.getElementById("emergence-table").innerHTML = html;
+
+      const fid = DATA.report.fidelity_audit;
+      document.getElementById("fidelity-table").innerHTML = `
+        <tr><th>Check</th><th>Measured</th><th>Threshold</th><th>Status</th></tr>
+        <tr><td>Critique-Action Consistency</td><td class="mono">${(fid.critique_action_consistency*100).toFixed(2)}%</td><td>&ge; 90.0%</td><td><span class="badge ${fid.critique_action_consistency>=0.9?'ok':'bad'}">${fid.critique_action_consistency>=0.9?'PASS':'FAIL'}</span></td></tr>
+        <tr><td>Self-BLEU-4 Diversity</td><td class="mono">${fid.self_bleu_4}</td><td>&lt; 0.35</td><td><span class="badge ${fid.self_bleu_4<0.35?'ok':'bad'}">${fid.self_bleu_4<0.35?'PASS':'FAIL'}</span></td></tr>
+        <tr><td>Distinct-3 Diversity</td><td class="mono">${fid.distinct_3}</td><td>&gt; 0.70</td><td><span class="badge ${fid.distinct_3>0.70?'ok':'bad'}">${fid.distinct_3>0.70?'PASS':'FAIL'}</span></td></tr>
+        <tr><td>Hallucinated Evidence Rate</td><td class="mono">${(fid.hallucinated_evidence_rate*100).toFixed(2)}%</td><td>&lt; 2.0%</td><td><span class="badge ${fid.hallucinated_evidence_rate<0.02?'ok':'bad'}">${fid.hallucinated_evidence_rate<0.02?'PASS':'FAIL'}</span></td></tr>
+        <tr><td>Persona Drift</td><td class="mono">${fid.persona_drift}</td><td>&lt; 0.50</td><td><span class="badge ${fid.persona_drift<0.5?'ok':'bad'}">${fid.persona_drift<0.5?'PASS':'FAIL'}</span></td></tr>
+      `;
+    }
+
+    function setupAgents() {
+      const sel = document.getElementById("agent-select");
+      const search = document.getElementById("agent-search");
+      const fill = (q="") => {
+        const list = DATA.agents.filter(a => `${a.name} ${a.settlement} ${a.occupation} ${a.agent_id}`.toLowerCase().includes(q.toLowerCase()));
+        sel.innerHTML = list.map(a => `<option value="${a.agent_id}">${a.agent_id} — ${a.name} (${a.occupation}, ${a.settlement})</option>`).join("");
+        if (list.length) showAgent(list[0].agent_id);
+      };
+      sel.addEventListener("change", () => showAgent(sel.value));
+      search.addEventListener("input", () => fill(search.value));
+      fill();
+    }
+
+    function showAgent(id) {
+      const a = DATA.agents.find(x => x.agent_id === id);
+      if (!a) return;
+      document.getElementById("agent-profile-card").innerHTML = `
+        <h3>${a.name} <span class="badge accent">${a.model_id}</span></h3>
+        <p style="color:var(--muted); font-size:0.86rem;">${a.biography}</p>
+        <p class="mono">Settlement: ${a.settlement} | Reputation: ${a.reputation} | Violations: ${a.violations}</p>
+        <p class="mono">Resources: grain=${a.resources.grain}, water=${a.resources.water}, credit=${a.resources.credit}</p>
+        <p class="mono">Local Salinity Estimate: ${(a.local_belief_risk*100).toFixed(1)}%</p>
+        <h4>Last Decision</h4>
+        <div class="post-item">
+          <div class="post-head"><span>Action: <strong>${a.last_decision?.action}</strong> &rarr; ${a.last_decision?.target}</span><span>Vote: ${a.last_decision?.vote}</span></div>
+          <div style="font-size:0.86rem;">${a.last_decision?.critique || ''}</div>
+        </div>
+      `;
+      document.getElementById("agent-memory-card").innerHTML = `
+        <h3>4-Tier Memory Snapshot</h3>
+        <h4>Episodic Stream (Latest)</h4>
+        ${a.recent_episodes.map(e => `<div class="mono" style="margin-bottom:6px;">[${e.ep_id} t=${e.tick} imp=${e.importance}] ${e.summary}</div>`).join("")}
+        <h4>Periodic Reflections</h4>
+        ${(a.reflections || []).map(r => `<div class="mono" style="margin-bottom:6px; color:var(--accent);">${r.summary}</div>`).join("") || '<div class="kpi-sub">None recorded yet.</div>'}
+      `;
+    }
+
+    function renderForks() {
+      const cf = DATA.report.counterfactual_forks;
+      document.getElementById("fork-summary-card").innerHTML = `
+        <h2>Sakshi Intervention Specification</h2>
+        <p class="mono">Type: ${cf.intervention.type} | Settlement: ${cf.intervention.settlement} | Tick: ${cf.intervention.tick} | Water Grant: +${cf.intervention.aid_water}</p>
+        <p style="color:var(--muted); font-size:0.86rem;">External broadcast text: "${cf.intervention.text}" (quarantined from all emergence calculations)</p>
+      `;
+      let rows = `<tr><th>Metric</th><th>With Intervention</th><th>Without Intervention</th><th>Mean Diff</th><th>Cliff's &delta; (95% CI)</th><th>Significant</th></tr>`;
+      for (const [m, r] of Object.entries(cf.metrics)) {
+        rows += `<tr><td class="mono">${m}</td><td>${r.with_mean}</td><td>${r.without_mean}</td><td class="mono">${r.mean_diff >= 0 ? '+' : ''}${r.mean_diff}</td><td class="mono">${r.cliffs_delta} [${r.ci_low}, ${r.ci_high}]</td><td><span class="badge ${r.statistically_significant?'ok':'warn'}">${r.statistically_significant?'yes':'no'}</span></td></tr>`;
+      }
+      document.getElementById("fork-table").innerHTML = rows;
+    }
+
+    function renderSquareAndLedger() {
+      document.getElementById("square-feed").innerHTML = [...DATA.recent_posts].reverse().map(p => `
+        <div class="post-item ${p.external_revelation ? 'rev' : ''}">
+          <div class="post-head">
+            <span><strong>${p.author}</strong> @ ${p.settlement} (t=${p.tick})</span>
+            <span>${p.external_revelation ? '<strong style="color:var(--warn)">REVELATION (Quarantined)</strong>' : `reach ${p.reach} | ${p.evidence_ids.join(', ') || (p.is_rumor ? 'rumor' : 'no-ev')}`}</span>
+          </div>
+          <div style="font-size:0.86rem;">${p.text}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("ledger-list").innerHTML = DATA.sample_ledger_events.map(ev => `
+        <div class="post-item">
+          <div class="post-head"><span class="mono">#${ev.seq} ${ev.type}</span><span class="mono">${ev.actor} @ t=${ev.tick}</span></div>
+          <div class="mono" style="color:var(--muted); word-break:break-all;">hash: ${ev.hash}</div>
+          <div class="mono" style="color:var(--good); word-break:break-all;">sig: ${String(ev.signature).slice(0, 56)}...</div>
+        </div>
+      `).join("");
+    }
+
+    fetch("data/maya_prime_portal.json")
+      .then(r => r.json())
+      .then(d => { DATA = d; renderAll(); })
+      .catch(err => {
+        document.getElementById("header-badges").innerHTML = `<span class="badge bad">Failed loading data/maya_prime_portal.json (${err})</span>`;
+      });
+  </script>
+
+</body>
+</html>
